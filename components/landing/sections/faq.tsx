@@ -9,12 +9,12 @@ import { Container, SectionHeader } from "@/components/landing/ui/primitives"
 type FaqItem = LandingLocaleMessages["faq"]["items"][number]
 
 type FaqSectionProps = {
-  copy: Pick<LandingLocaleMessages["faq"], "eyebrow" | "title">
+  title: string
   /** Confirmed answers only; the page filters out unconfirmed placeholders. */
   items: FaqItem[]
 }
 
-export function FaqSection({ copy, items }: FaqSectionProps) {
+export function FaqSection({ title, items }: FaqSectionProps) {
   const handleChange = (value: string) => {
     if (!value) return
     const index = Number(value)
@@ -22,9 +22,9 @@ export function FaqSection({ copy, items }: FaqSectionProps) {
   }
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="rv-section border-t border-rv-border">
+    <section id="faq" aria-labelledby="faq-heading" className="rv-section bg-rv-surface">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <SectionHeader id="faq-heading" eyebrow={copy.eyebrow} title={copy.title} className="lg:col-span-4" />
+        <SectionHeader id="faq-heading" title={title} className="lg:col-span-4" />
         <Accordion.Root
           type="single"
           collapsible
@@ -34,7 +34,7 @@ export function FaqSection({ copy, items }: FaqSectionProps) {
           {items.map((item, index) => (
             <Accordion.Item key={item.question} value={String(index)}>
               <Accordion.Header>
-                <Accordion.Trigger className="group flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-lg font-medium">
+                <Accordion.Trigger className="group flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left font-display text-lg font-bold tracking-[-0.015em] md:text-xl">
                   {item.question}
                   <Plus
                     aria-hidden="true"

@@ -1,9 +1,9 @@
 "use client"
 
-import { useId, useState, type FormEvent, type ReactNode } from "react"
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
 import { track } from "@/lib/analytics"
-import { CONTACT_EMAIL, CONTACT_NEEDS, type ContactNeed } from "@/lib/landing-content"
+import { CONTACT_EMAIL, CONTACT_NEED_EVENT, CONTACT_NEEDS, type ContactNeed } from "@/lib/landing-content"
 import type { LandingLocale } from "@/lib/landing-locale"
 import type { LandingLocaleMessages } from "@/lib/landing-translations/types"
 import { Button } from "@/components/landing/ui/button"
@@ -52,6 +52,17 @@ export function ContactForm({ copy, locale }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle")
   const [errors, setErrors] = useState<FieldErrors>({})
   const [submitError, setSubmitError] = useState("")
+  const needRef = useRef<HTMLSelectElement>(null)
+
+  // Links elsewhere on the page can preselect what the visitor needs help with.
+  useEffect(() => {
+    const onNeed = (e: Event) => {
+      const need = (e as CustomEvent<string>).detail
+      if (needRef.current && isContactNeed(need)) needRef.current.value = need
+    }
+    window.addEventListener(CONTACT_NEED_EVENT, onNeed)
+    return () => window.removeEventListener(CONTACT_NEED_EVENT, onNeed)
+  }, [])
 
   const fieldId = (field: Field) => `${formId}-${field}`
   const errorId = (field: Field) => `${formId}-${field}-error`
@@ -108,7 +119,7 @@ export function ContactForm({ copy, locale }: ContactFormProps) {
   if (status === "success") {
     return (
       <div role="status" className="flex h-full flex-col items-start justify-center gap-4 py-8">
-        <CheckCircle2 className="size-8 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+        <CheckCircle2 className="size-8 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
         <h3 className="text-xl font-semibold">{copy.successTitle}</h3>
         <p className="text-rv-muted">{copy.success}</p>
         <Button variant="outline" onClick={() => setStatus("idle")}>
@@ -153,6 +164,7 @@ export function ContactForm({ copy, locale }: ContactFormProps) {
 
       <FormField id={fieldId("need")} label={copy.need} error={errors.need} errorId={errorId("need")}>
         <select
+          ref={needRef}
           id={fieldId("need")}
           name="need"
           required
@@ -162,7 +174,7 @@ export function ContactForm({ copy, locale }: ContactFormProps) {
           className={cn(inputClass, "h-12 appearance-none bg-[length:16px] bg-[position:right_1rem_center] bg-no-repeat pr-10")}
           style={{
             backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C877E' stroke-width='1.75'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23506279' stroke-width='1.75'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
           }}
         >
           <option value="" disabled>
@@ -197,13 +209,13 @@ export function ContactForm({ copy, locale }: ContactFormProps) {
       </div>
 
       {status === "error" ? (
-        <p role="alert" className="flex gap-2 rounded-rv border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+        <p role="alert" className="flex gap-2 rounded-rv border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700">
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {submitError}
         </p>
       ) : null}
 
-      <Button type="submit" variant="outline" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
+      <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
         {isSubmitting ? (
           <>
             <Loader2 className="animate-spin" aria-hidden="true" />
@@ -233,7 +245,7 @@ function FormField({ id, label, error, errorId, children }: FormFieldProps) {
       </label>
       {children}
       {error ? (
-        <p id={errorId} className="text-sm text-red-700 dark:text-red-400">
+        <p id={errorId} className="text-sm text-red-700">
           {error}
         </p>
       ) : null}

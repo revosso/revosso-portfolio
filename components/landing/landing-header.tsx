@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState, useTransition, type MouseEvent } from "react"
+import { useEffect, useRef, useState, useTransition, type MouseEvent, type ReactNode } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import * as Accordion from "@radix-ui/react-accordion"
 import * as Dialog from "@radix-ui/react-dialog"
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Globe, Menu, X } from "lucide-react"
+import { ArrowRight, ArrowUpRight, ChevronDown, Globe, Menu, X } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,17 +16,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { BrandMark } from "@/components/landing/brand-mark"
 import { LandingThemeToggle } from "@/components/landing/landing-theme-toggle"
-import {
-  ProductMenuCard,
-  ProductsMegaMenu,
-  type MegaMenuCopy,
-  type MenuProduct,
-  type MenuService,
-} from "@/components/landing/products-mega-menu"
+import { SERVICE_ICONS, SiteMenus, SubProductLinks, type MenuProduct, type MenuServices, type SiteMenuCopy } from "@/components/landing/site-menus"
 import { buttonVariants } from "@/components/landing/ui/button"
-import { CalendlyCta } from "@/components/landing/ui/calendly-cta"
+import { TrackedLink } from "@/components/landing/ui/tracked-link"
 import { LANDING_LOCALES, persistLandingLocale, type LandingLocale } from "@/lib/landing-locale"
 import type { LandingLocaleMessages } from "@/lib/landing-translations/types"
+import { track } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 
 const LOCALE_LABELS: Record<LandingLocale, string> = {
@@ -35,8 +31,8 @@ const LOCALE_LABELS: Record<LandingLocale, string> = {
   es: "ES",
 }
 
-/** Matches Tailwind `xl`; the full nav doesn't fit translated labels below it. */
-const DESKTOP_NAV_QUERY = "(min-width: 1280px)"
+/** Matches Tailwind `lg`, where the full nav fits in every language. */
+const DESKTOP_NAV_QUERY = "(min-width: 1024px)"
 
 const LOCALE_NAMES: Record<LandingLocale, string> = {
   en: "English",
@@ -48,37 +44,31 @@ const LOCALE_NAMES: Record<LandingLocale, string> = {
 type LandingHeaderProps = {
   nav: LandingLocaleMessages["nav"]
   a11y: LandingLocaleMessages["a11y"]
-  megaMenu: MegaMenuCopy
+  megaMenu: SiteMenuCopy
   locale: LandingLocale
   products: MenuProduct[]
-  services: MenuService[]
+  services: MenuServices
 }
 
 const desktopLinkClass =
-  "inline-flex min-h-11 items-center rounded-rv px-3 text-[15px] text-rv-muted transition-colors hover:text-rv-text aria-[current=page]:text-rv-text"
+  "inline-flex min-h-11 items-center rounded-rv px-3.5 text-[15px] font-medium text-rv-text transition-colors hover:text-rv-accent aria-[current=page]:text-rv-accent"
 
 export function LandingHeader({ nav, a11y, megaMenu, locale, products, services }: LandingHeaderProps) {
   const pathname = usePathname()
   const router = useRouter()
   const [isScrolled, setIsScrolled] = useState(false)
-  const [ctaZoneVisible, setCtaZoneVisible] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [drawerView, setDrawerView] = useState<"main" | "products">("main")
   const [isSwitchingLocale, startTransition] = useTransition()
   const pendingAnchor = useRef<string | null>(null)
-  const drawerProductsRef = useRef<HTMLButtonElement>(null)
-  const sheetBackRef = useRef<HTMLButtonElement>(null)
-  const lastDrawerView = useRef(drawerView)
 
-  const before = [{ label: nav.services, href: "/#services" }]
-  const after = [
+  const links = [
     { label: nav.about, href: "/about" },
-    { label: nav.careers, href: "/careers" },
     { label: nav.contact, href: "/#contact" },
   ]
+  // On desktop, careers is linked from the footer and the About page.
+  const drawerLinks = [links[0], { label: nav.careers, href: "/careers" }, links[1]]
   const isCurrent = (href: string) => (!href.startsWith("/#") && pathname === href ? "page" : undefined)
   const productsActive = pathname === "/products" || pathname.startsWith("/products/")
-  const categories = [...new Set(products.map((p) => p.category))]
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8)
@@ -96,44 +86,11 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
     return () => desktop.removeEventListener("change", onChange)
   }, [])
 
-  // Sections marked `data-cta-zone` own a primary CTA; the header CTA steps down while they are visible.
-  useEffect(() => {
-    const zones = document.querySelectorAll("[data-cta-zone]")
-    if (zones.length === 0) {
-      setCtaZoneVisible(false)
-      return
-    }
-    const visible = new Set<Element>()
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target)
-        else visible.delete(entry.target)
-      }
-      setCtaZoneVisible(visible.size > 0)
-    })
-    zones.forEach((zone) => io.observe(zone))
-    return () => io.disconnect()
-  }, [pathname])
-
-  // Switching drawer views unmounts the focused control; keep focus on the matching control in the new view.
-  useEffect(() => {
-    if (lastDrawerView.current === drawerView) return
-    lastDrawerView.current = drawerView
-    if (!menuOpen) return
-    if (drawerView === "products") sheetBackRef.current?.focus()
-    else drawerProductsRef.current?.focus()
-  }, [drawerView, menuOpen])
-
   const changeLocale = (next: string) => {
     const nextLocale = next as LandingLocale
     if (nextLocale === locale) return
     persistLandingLocale(nextLocale)
     startTransition(() => router.refresh())
-  }
-
-  const onDrawerOpenChange = (open: boolean) => {
-    setMenuOpen(open)
-    if (!open) setDrawerView("main")
   }
 
   // The drawer's scroll lock swallows in-page navigation, so same-page anchors scroll once it has closed.
@@ -142,7 +99,7 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
       e.preventDefault()
       pendingAnchor.current = href.slice(1)
     }
-    onDrawerOpenChange(false)
+    setMenuOpen(false)
   }
 
   const scrollToPendingAnchor = () => {
@@ -154,8 +111,6 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
       window.history.replaceState(null, "", hash)
     })
   }
-
-  const ctaVariant = isScrolled && !ctaZoneVisible ? "primary" : "outline"
 
   const drawerLink = (href: string, label: string) => (
     <Link
@@ -180,26 +135,17 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
           <BrandMark />
         </Link>
 
-        <nav aria-label={a11y.primaryNav} className="hidden xl:block">
+        <nav aria-label={a11y.primaryNav} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {before.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={desktopLinkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <ProductsMegaMenu
-                label={nav.products}
-                copy={megaMenu}
-                products={products}
-                services={services}
-                newTabLabel={a11y.opensInNewTab}
-                active={productsActive}
-              />
-            </li>
-            {after.map((link) => (
+            <SiteMenus
+              labels={{ products: nav.products, services: nav.services }}
+              copy={megaMenu}
+              products={products}
+              services={services}
+              newTabLabel={a11y.opensInNewTab}
+              productsActive={productsActive}
+            />
+            {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} aria-current={isCurrent(link.href)} className={desktopLinkClass}>
                   {link.label}
@@ -209,10 +155,10 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
-              aria-label={a11y.changeLanguage}
+              aria-label={`${LOCALE_LABELS[locale]}, ${a11y.changeLanguage}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-rv px-3 text-sm text-rv-muted outline-none transition-colors hover:bg-rv-text/5 hover:text-rv-text data-[state=open]:text-rv-text"
             >
               <Globe className="size-4" aria-hidden="true" strokeWidth={1.75} />
@@ -230,173 +176,183 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
             </DropdownMenuContent>
           </DropdownMenu>
           <LandingThemeToggle label={a11y.toggleTheme} />
-          <CalendlyCta
-            label={nav.cta}
-            section="header"
-            ctaId="book_call"
-            newTabLabel={a11y.opensInNewTab}
-            variant={ctaVariant}
-            size="sm"
-            className="ml-2"
-          />
+          <TrackedLink
+            href="/#contact"
+            event="cta_click"
+            eventProps={{ section: "header", cta: "start_project" }}
+            className={cn(buttonVariants({ size: "md" }), "ml-2")}
+          >
+            {nav.cta}
+          </TrackedLink>
         </div>
 
-        <Dialog.Root open={menuOpen} onOpenChange={onDrawerOpenChange}>
+        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <Dialog.Trigger
             aria-label={a11y.openMenu}
-            className="inline-flex size-11 items-center justify-center rounded-rv text-rv-text hover:bg-rv-text/5 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-rv text-rv-text hover:bg-rv-text/5 lg:hidden"
           >
             <Menu className="size-6" aria-hidden="true" strokeWidth={1.5} />
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-[60] bg-rv-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none xl:hidden" />
+            <Dialog.Overlay className="fixed inset-0 z-[60] bg-rv-scrim data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none lg:hidden" />
             <Dialog.Content
               aria-describedby={undefined}
               onCloseAutoFocus={scrollToPendingAnchor}
-              className="rv-portal fixed inset-y-0 right-0 z-[60] flex h-dvh w-full flex-col overflow-y-auto border-l border-rv-border bg-rv-chrome px-4 pb-6 text-rv-text data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right motion-reduce:animate-none sm:max-w-md sm:px-6 xl:hidden"
+              className="rv-portal fixed inset-y-0 right-0 z-[60] flex h-dvh w-full flex-col overflow-y-auto border-l border-rv-border bg-rv-chrome px-4 pb-6 text-rv-text data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right motion-reduce:animate-none sm:max-w-md sm:px-6 lg:hidden"
             >
-              {drawerView === "main" ? (
-                <>
-                  <div className="flex h-16 shrink-0 items-center justify-between">
-                    <Dialog.Title className="rv-eyebrow">{a11y.menuTitle}</Dialog.Title>
-                    <Dialog.Close
-                      aria-label={a11y.closeMenu}
-                      className="inline-flex size-11 items-center justify-center rounded-rv hover:bg-rv-text/5"
-                    >
-                      <X className="size-6" aria-hidden="true" strokeWidth={1.5} />
-                    </Dialog.Close>
-                  </div>
+              <div className="flex h-16 shrink-0 items-center justify-between">
+                <Dialog.Title className="rv-eyebrow">{a11y.menuTitle}</Dialog.Title>
+                <Dialog.Close
+                  aria-label={a11y.closeMenu}
+                  className="inline-flex size-11 items-center justify-center rounded-rv hover:bg-rv-text/5"
+                >
+                  <X className="size-6" aria-hidden="true" strokeWidth={1.5} />
+                </Dialog.Close>
+              </div>
 
-                  <nav aria-label={a11y.primaryNav} className="mt-2">
-                    <ul className="divide-y divide-rv-border border-y border-rv-border">
-                      {before.map((link) => (
-                        <li key={link.href}>{drawerLink(link.href, link.label)}</li>
-                      ))}
-                      <li>
-                        <button
-                          ref={drawerProductsRef}
-                          type="button"
-                          onClick={() => setDrawerView("products")}
-                          className="flex min-h-14 w-full items-center justify-between text-left text-lg font-medium"
-                        >
-                          {nav.products}
-                          <ChevronRight className="size-5" aria-hidden="true" strokeWidth={1.5} />
-                        </button>
-                      </li>
-                      {after.map((link) => (
-                        <li key={link.href}>{drawerLink(link.href, link.label)}</li>
+              <nav aria-label={a11y.primaryNav} className="mt-2">
+                <Accordion.Root type="single" collapsible className="border-t border-rv-border">
+                  <DrawerSection value="products" label={nav.products}>
+                    <ul className="divide-y divide-rv-border">
+                      {products.map((product) => (
+                        <li key={product.slug} className="relative flex gap-3.5 py-3.5">
+                          <Image src={product.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-rv border border-rv-border bg-rv-logo-tile object-contain" />
+                          <div className="min-w-0 flex-1">
+                            {/* Stretched over the row; the live-site link sits above it. */}
+                            <Link
+                              href={`/products/${product.slug}`}
+                              onClick={() => setMenuOpen(false)}
+                              aria-label={product.explore}
+                              className="block font-display text-lg font-bold leading-tight tracking-[-0.025em] after:absolute after:inset-0"
+                            >
+                              {product.name}
+                            </Link>
+                            <p className="mt-0.5 text-[13px] leading-tight text-rv-muted">{megaMenu.categories[product.category]}</p>
+                            <p className="mt-1.5 text-[15px] leading-snug">{product.description}</p>
+                            <a
+                              href={product.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => track("platform_click", { platform: product.slug, section: "mega_menu" })}
+                              className="relative z-10 -mb-2 flex min-h-11 w-fit items-center gap-1 text-sm text-rv-muted"
+                            >
+                              <span className="sr-only">{megaMenu.visitLive}: </span>
+                              {product.host}
+                              <ArrowUpRight className="size-3.5" aria-hidden="true" strokeWidth={1.75} />
+                              <span className="sr-only">{a11y.opensInNewTab}</span>
+                            </a>
+                            {product.subProducts.length > 0 ? (
+                              <SubProductLinks product={product} copy={megaMenu} newTabLabel={a11y.opensInNewTab} className="relative z-10 -mb-2 w-fit" />
+                            ) : null}
+                          </div>
+                        </li>
                       ))}
                     </ul>
-                  </nav>
-
-                  <div className="mt-8 space-y-3">
-                    <p id="mobile-language-label" className="text-sm font-medium text-rv-muted">
-                      {a11y.language}
-                    </p>
-                    <div role="group" aria-labelledby="mobile-language-label" className="flex flex-wrap items-center gap-2">
-                      {LANDING_LOCALES.map((l) => (
-                        <button
-                          key={l}
-                          type="button"
-                          aria-pressed={locale === l}
-                          aria-label={LOCALE_NAMES[l]}
-                          lang={l}
-                          disabled={isSwitchingLocale}
-                          onClick={() => changeLocale(l)}
-                          className={cn(
-                            "inline-flex min-h-11 min-w-12 items-center justify-center rounded-rv border px-4 text-sm font-medium transition-colors",
-                            locale === l ? "border-rv-text text-rv-text" : "border-rv-border text-rv-muted hover:text-rv-text",
-                          )}
-                        >
-                          {LOCALE_LABELS[l]}
-                        </button>
-                      ))}
-                      <LandingThemeToggle label={a11y.toggleTheme} />
-                    </div>
-                  </div>
-
-                  <div className="mt-auto pt-8">
-                    <CalendlyCta
-                      label={nav.cta}
-                      section="mobile_menu"
-                      ctaId="book_call"
-                      newTabLabel={a11y.opensInNewTab}
-                      size="lg"
-                      className="w-full"
-                      onClick={() => onDrawerOpenChange(false)}
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex h-16 shrink-0 items-center justify-between">
-                    <button
-                      ref={sheetBackRef}
-                      type="button"
-                      onClick={() => setDrawerView("main")}
-                      className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-rv px-2 text-sm font-medium hover:bg-rv-text/5"
-                    >
-                      <ArrowLeft className="size-4" aria-hidden="true" strokeWidth={1.75} />
-                      {megaMenu.back}
-                    </button>
-                    <Dialog.Close
-                      aria-label={a11y.closeMenu}
-                      className="inline-flex size-11 items-center justify-center rounded-rv hover:bg-rv-text/5"
-                    >
-                      <X className="size-6" aria-hidden="true" strokeWidth={1.5} />
-                    </Dialog.Close>
-                  </div>
-                  <Dialog.Title className="rv-h2 mt-2">{nav.products}</Dialog.Title>
-
-                  <Accordion.Root type="single" collapsible className="mt-6 border-t border-rv-border" aria-label={megaMenu.categoriesLabel}>
-                    {categories.map((category) => (
-                      <Accordion.Item key={category} value={category} className="border-b border-rv-border">
-                        <Accordion.Header>
-                          <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between text-left text-base font-medium">
-                            {megaMenu.categories[category]}
-                            <ChevronDown
-                              aria-hidden="true"
-                              strokeWidth={1.5}
-                              className="size-5 transition-transform duration-150 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
-                            />
-                          </Accordion.Trigger>
-                        </Accordion.Header>
-                        <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none">
-                          <ul className="space-y-3 pb-4">
-                            {products
-                              .filter((p) => p.category === category)
-                              .map((product) => (
-                                <li key={product.slug}>
-                                  <ProductMenuCard
-                                    product={product}
-                                    copy={megaMenu}
-                                    newTabLabel={a11y.opensInNewTab}
-                                    onNavigate={() => onDrawerOpenChange(false)}
-                                  />
-                                </li>
-                              ))}
-                          </ul>
-                        </Accordion.Content>
-                      </Accordion.Item>
-                    ))}
-                  </Accordion.Root>
-
-                  <div className="mt-auto pt-8">
-                    <Link
-                      href="/products"
-                      onClick={() => onDrawerOpenChange(false)}
-                      className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
-                    >
+                    <Link href="/products" onClick={() => setMenuOpen(false)} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-3 w-full")}>
                       {megaMenu.exploreAll}
                       <ArrowRight aria-hidden="true" strokeWidth={1.75} />
                     </Link>
-                  </div>
-                </>
-              )}
+                  </DrawerSection>
+
+                  <DrawerSection value="services" label={nav.services}>
+                    <ul>
+                      {services.items.map(({ id, name, description }) => {
+                        const Icon = SERVICE_ICONS[id]
+                        return (
+                          <li key={id}>
+                            <Link href={`/#service-${id}`} onClick={(e) => handleDrawerLinkClick(e, `/#service-${id}`)} className="flex gap-4 py-3">
+                              <Icon className="mt-0.5 size-5 shrink-0 text-rv-accent" aria-hidden="true" strokeWidth={1.75} />
+                              <span>
+                                <span className="block font-display text-[17px] font-bold leading-tight tracking-[-0.02em]">{name}</span>
+                                <span className="mt-1 block text-[15px] leading-snug text-rv-muted">{description}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                    <p className="mt-2 text-[15px] text-rv-muted">
+                      {services.alsoTitle} <span className="ml-1 font-medium text-rv-text">{services.also.join(", ")}</span>
+                    </p>
+                    <Link
+                      href="/#services"
+                      onClick={(e) => handleDrawerLinkClick(e, "/#services")}
+                      className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-4 w-full")}
+                    >
+                      {megaMenu.allServices}
+                      <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+                    </Link>
+                  </DrawerSection>
+                </Accordion.Root>
+
+                <ul className="divide-y divide-rv-border border-b border-rv-border">
+                  {drawerLinks.map((link) => (
+                    <li key={link.href}>{drawerLink(link.href, link.label)}</li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="mt-8 space-y-3">
+                <p id="mobile-language-label" className="text-sm font-medium text-rv-muted">
+                  {a11y.language}
+                </p>
+                <div role="group" aria-labelledby="mobile-language-label" className="flex flex-wrap items-center gap-2">
+                  {LANDING_LOCALES.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      aria-pressed={locale === l}
+                      aria-label={`${LOCALE_LABELS[l]}, ${LOCALE_NAMES[l]}`}
+                      lang={l}
+                      disabled={isSwitchingLocale}
+                      onClick={() => changeLocale(l)}
+                      className={cn(
+                        "inline-flex min-h-11 min-w-12 items-center justify-center rounded-rv border px-4 text-sm font-medium transition-colors",
+                        locale === l ? "border-rv-text text-rv-text" : "border-rv-border text-rv-muted hover:text-rv-text",
+                      )}
+                    >
+                      {LOCALE_LABELS[l]}
+                    </button>
+                  ))}
+                  <LandingThemeToggle label={a11y.toggleTheme} />
+                </div>
+              </div>
+
+              <div className="mt-auto pt-8">
+                <TrackedLink
+                  href="/#contact"
+                  event="cta_click"
+                  eventProps={{ section: "mobile_menu", cta: "start_project" }}
+                  onClick={(e) => handleDrawerLinkClick(e, "/#contact")}
+                  className={cn(buttonVariants({ size: "lg" }), "w-full")}
+                >
+                  {nav.cta}
+                </TrackedLink>
+              </div>
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
       </div>
     </header>
+  )
+}
+
+function DrawerSection({ value, label, children }: { value: string; label: string; children: ReactNode }) {
+  return (
+    <Accordion.Item value={value} className="border-b border-rv-border">
+      <Accordion.Header>
+        <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between text-left text-lg font-medium data-[state=open]:text-rv-accent">
+          {label}
+          <ChevronDown
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="size-5 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          />
+        </Accordion.Trigger>
+      </Accordion.Header>
+      <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none">
+        <div className="pb-6">{children}</div>
+      </Accordion.Content>
+    </Accordion.Item>
   )
 }

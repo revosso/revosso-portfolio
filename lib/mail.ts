@@ -150,6 +150,16 @@ function buildEmailWrapper(bodyContent: string, lang = "en"): string {
 </html>`
 }
 
+/** Lead fields are visitor input; escape them before they go into an HTML email. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 function row(label: string, value: string): string {
   return `<tr>
     <td style="padding:6px 12px 6px 0;color:#94a3b8;font-size:13px;white-space:nowrap;vertical-align:top;">${label}</td>
@@ -178,27 +188,28 @@ export async function sendInternalNotification(lead: Lead): Promise<void> {
 
   const bodyContent = `
     <h2 style="margin:0 0 4px;font-size:20px;font-weight:700;color:#f8fafc;">New Lead</h2>
-    <p style="margin:0 0 28px;font-size:14px;color:#64748b;">Submitted via ${lead.sourcePage ?? "website"}</p>
+    <p style="margin:0 0 28px;font-size:14px;color:#64748b;">Submitted via ${escapeHtml(lead.sourcePage ?? "website")}</p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #334155;margin-bottom:28px;">
       <tbody>
         <tr><td colspan="2" style="padding-top:16px;font-size:0;line-height:0;">&nbsp;</td></tr>
-        ${row("Name", lead.name)}
-        ${row("Email", `<a href="mailto:${lead.email}" style="color:#3b82f6;text-decoration:none;">${lead.email}</a>`)}
-        ${lead.company            ? row("Company",   lead.company)            : ""}
-        ${productInterestLabel    ? row("Interest",  productInterestLabel)    : ""}
-        ${lead.userLanguage       ? row("Language",  lead.userLanguage)       : ""}
+        ${row("Name", escapeHtml(lead.name))}
+        ${row("Email", `<a href="mailto:${escapeHtml(lead.email)}" style="color:#3b82f6;text-decoration:none;">${escapeHtml(lead.email)}</a>`)}
+        ${lead.company            ? row("Company",   escapeHtml(lead.company))            : ""}
+        ${productInterestLabel    ? row("Interest",  escapeHtml(productInterestLabel))    : ""}
+        ${lead.userLanguage       ? row("Language",  escapeHtml(lead.userLanguage))       : ""}
         ${row("Submitted", timestamp)}
       </tbody>
     </table>
 
+    ${lead.message ? `
     <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;">Message</p>
     <div style="background-color:#0f172a;border-radius:8px;padding:16px 20px;border-left:3px solid #3b82f6;">
-      <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.6;">${lead.message.replace(/\n/g, "<br>")}</p>
-    </div>
+      <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.6;">${escapeHtml(lead.message).replace(/\n/g, "<br>")}</p>
+    </div>` : ""}
 
     <p style="margin:24px 0 0;font-size:11px;color:#334155;">
-      ID: ${lead.id} &nbsp;·&nbsp; IP: ${lead.ipAddress ?? "unknown"} &nbsp;·&nbsp; UA: ${lead.userAgent ?? "unknown"}
+      ID: ${lead.id} &nbsp;·&nbsp; IP: ${escapeHtml(lead.ipAddress ?? "unknown")} &nbsp;·&nbsp; UA: ${escapeHtml(lead.userAgent ?? "unknown")}
     </p>
   `
 
@@ -211,10 +222,7 @@ export async function sendInternalNotification(lead: Lead): Promise<void> {
     productInterestLabel  ? `Interest:  ${productInterestLabel}`   : null,
     lead.userLanguage     ? `Language:  ${lead.userLanguage}`      : null,
     `Submitted: ${timestamp}`,
-    ``,
-    `Message`,
-    `-------`,
-    lead.message,
+    ...(lead.message ? [``, `Message`, `-------`, lead.message] : []),
     ``,
     `---`,
     `ID: ${lead.id}  |  IP: ${lead.ipAddress ?? "unknown"}`,
@@ -249,11 +257,11 @@ export async function sendConfirmationEmail(lead: Lead): Promise<void> {
 
   const bodyContent = `
     <h2 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#f8fafc;">${t.heading}</h2>
-    <p style="margin:0 0 16px;font-size:15px;color:#cbd5e1;line-height:1.6;">${t.greeting(lead.name)}</p>
+    <p style="margin:0 0 16px;font-size:15px;color:#cbd5e1;line-height:1.6;">${t.greeting(escapeHtml(lead.name))}</p>
     <p style="margin:0 0 16px;font-size:15px;color:#cbd5e1;line-height:1.6;">${t.body}</p>
     ${productInterestLabel ? `
     <div style="background-color:#0f172a;border-radius:8px;padding:14px 20px;border-left:3px solid #3b82f6;margin:0 0 20px;">
-      <p style="margin:0;font-size:14px;color:#94a3b8;">${t.interestPrefix} <strong style="color:#f1f5f9;">${productInterestLabel}</strong>.</p>
+      <p style="margin:0;font-size:14px;color:#94a3b8;">${t.interestPrefix} <strong style="color:#f1f5f9;">${escapeHtml(productInterestLabel)}</strong>.</p>
     </div>` : ""}
     <p style="margin:24px 0 0;font-size:14px;color:#94a3b8;line-height:1.6;border-top:1px solid #334155;padding-top:24px;">${t.closing}</p>
   `

@@ -16,12 +16,12 @@ type SectionHeaderProps = {
 
 export function SectionHeader({ id, eyebrow, title, intro, className }: SectionHeaderProps) {
   return (
-    <div className={cn("max-w-2xl", className)}>
+    <div className={cn("max-w-3xl", className)}>
       {eyebrow ? <p className="rv-eyebrow">{eyebrow}</p> : null}
       <h2 id={id} className={cn("rv-h2 text-balance", eyebrow && "mt-2")}>
         {title}
       </h2>
-      {intro ? <p className="mt-4 text-rv-muted">{intro}</p> : null}
+      {intro ? <p className="mt-5 max-w-2xl text-lg text-rv-muted md:text-xl md:leading-relaxed">{intro}</p> : null}
     </div>
   )
 }

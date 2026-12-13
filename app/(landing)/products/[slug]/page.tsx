@@ -7,11 +7,13 @@ import { translations } from "@/lib/landing-data"
 import { COMPANY } from "@/lib/landing-content"
 import { getLandingLocale } from "@/lib/landing-locale.server"
 import { PLATFORM_SCREENSHOTS, type PlatformScreenshotKey } from "@/lib/platform-screenshots"
-import { SITE_NAME, getSiteUrl } from "@/lib/site"
+import { SITE_NAME, getSiteUrl, socialMetadata } from "@/lib/site"
 import { LandingSiteShell } from "@/components/landing/landing-site-shell"
 import { buttonVariants } from "@/components/landing/ui/button"
 import { CalendlyCta } from "@/components/landing/ui/calendly-cta"
-import { BrowserFrame, PhoneFrame, Screenshot } from "@/components/landing/ui/media"
+import { RevofinCounter } from "@/components/landing/sections/revofin-counter"
+import { KitCredit } from "@/components/landing/ui/kit-credit"
+import { BrowserFrame, Screenshot } from "@/components/landing/ui/media"
 import { Container, SectionHeader } from "@/components/landing/ui/primitives"
 import { ProductCard } from "@/components/landing/ui/product-card"
 import { TrackedLink } from "@/components/landing/ui/tracked-link"
@@ -40,13 +42,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title: copy.seo.title,
     description: copy.seo.description,
     alternates: { canonical: path },
-    openGraph: {
+    ...socialMetadata({
       title: copy.seo.title,
       description: copy.seo.description,
-      url: path,
-      images: [{ url: image.src, width: image.width, height: image.height, alt: copy.alt.desktop }],
-    },
-    twitter: { card: "summary_large_image", images: [image.src] },
+      path,
+      image: { url: image.src, width: image.width, height: image.height, alt: copy.alt.desktop },
+    }),
   }
 }
 
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <LandingSiteShell>
       <main id="main-content" className="flex-1">
-        <section aria-labelledby="product-title" className="rv-band border-b border-rv-border">
+        <section aria-labelledby="product-title" className="rv-band">
           <Container className="pb-12 pt-10 md:pb-16 md:pt-14">
             <nav aria-label={page.breadcrumb}>
               <ol className="flex items-center gap-1.5 text-sm text-rv-muted">
@@ -106,8 +107,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </ol>
             </nav>
 
-            <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-3xl">
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+              <div>
                 <p className="rv-eyebrow inline-flex items-center gap-2">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                   {page.status}
@@ -117,42 +118,31 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </h1>
                 <p className="mt-4 text-lg md:text-xl">{item.tagline}</p>
                 {item.languageNote ? <p className="mt-3 text-base text-rv-muted">{item.languageNote}</p> : null}
+                <TrackedLink
+                  href={product.url}
+                  external
+                  event="platform_click"
+                  eventProps={{ platform: product.slug, section: "product_page" }}
+                  className={buttonVariants({ variant: "primary", size: "lg", className: "mt-7" })}
+                >
+                  {page.visitLive}
+                  <ArrowUpRight aria-hidden="true" strokeWidth={1.75} />
+                  <span className="sr-only">{copy.a11y.opensInNewTab}</span>
+                </TrackedLink>
               </div>
-              <TrackedLink
-                href={product.url}
-                external
-                event="platform_click"
-                eventProps={{ platform: product.slug, section: "product_page" }}
-                className={buttonVariants({ variant: "primary", size: "lg" })}
-              >
-                {page.visitLive}
-                <ArrowUpRight aria-hidden="true" strokeWidth={1.75} />
-                <span className="sr-only">{copy.a11y.opensInNewTab}</span>
-              </TrackedLink>
+              <BrowserFrame host={product.host}>
+                <Screenshot shot={product.shots.desktop} alt={item.alt.desktop} sizes="(min-width: 1296px) 575px, (min-width: 1024px) 46vw, 92vw" priority />
+              </BrowserFrame>
             </div>
-          </Container>
-        </section>
-
-        <section aria-label={page.gallery} className="border-b border-rv-border bg-rv-surface">
-          <Container className="grid items-end gap-8 py-12 md:py-16 lg:grid-cols-12">
-            <BrowserFrame host={product.host} className="lg:col-span-9">
-              <Screenshot
-                shot={product.shots.desktop}
-                alt={item.alt.desktop}
-                sizes="(min-width: 1280px) 860px, (min-width: 1024px) 72vw, 90vw"
-                priority
-              />
-            </BrowserFrame>
-            <PhoneFrame className="mx-auto w-[46%] max-w-[240px] lg:col-span-3 lg:w-full">
-              <Screenshot shot={product.shots.mobile} alt={item.alt.mobile} sizes="(min-width: 1024px) 240px, 46vw" />
-            </PhoneFrame>
           </Container>
         </section>
 
         <section aria-labelledby="overview-heading" className="rv-section">
           <Container className="grid gap-8 lg:grid-cols-12 lg:gap-14">
             <SectionHeader id="overview-heading" title={page.overview} className="lg:col-span-4" />
-            <p className="text-lg lg:col-span-8">{item.overview}</p>
+            <div className="lg:col-span-8">
+              <p className="text-lg">{item.overview}</p>
+            </div>
           </Container>
         </section>
 
@@ -183,6 +173,47 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </Container>
         </section>
 
+        {product.slug === "revofin" ? (
+          <section aria-labelledby="counter-heading" className="rv-section bg-rv-tint dark:bg-[#2b517c] dark:[--rv-accent:160_205_248] dark:[--rv-border:74_112_156] dark:[--rv-muted:206_221_238]">
+            <Container className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+              <div>
+                <SectionHeader id="counter-heading" title={copy.products.counter.title} intro={copy.products.counter.body} />
+                <ol className="mt-8 space-y-5">
+                  {copy.products.counter.steps.map((step, index) => (
+                    <li key={step.title} className="flex gap-4">
+                      <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-rv-accent-fill font-display text-base font-bold text-rv-on-accent">
+                        {index + 1}
+                      </span>
+                      <div>
+                        <p className="font-semibold">{step.title}</p>
+                        <p className="text-base text-rv-muted">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <TrackedLink
+                  href="https://revofin.app/pos"
+                  external
+                  event="platform_click"
+                  eventProps={{ platform: product.slug, section: "product_page", sub: "pos" }}
+                  className="rv-link mt-5 inline-flex min-h-11 items-center gap-1 text-base"
+                >
+                  {copy.products.counter.link}
+                  <ArrowUpRight className="size-4" aria-hidden="true" strokeWidth={2} />
+                  <span className="sr-only">{copy.a11y.opensInNewTab}</span>
+                </TrackedLink>
+              </div>
+              <figure>
+                <RevofinCounter posAlt={copy.products.counter.posAlt} locale={locale} className="mx-auto max-w-[34rem]" />
+                <figcaption className="mt-6 space-y-1 text-sm text-rv-muted">
+                  <p>{copy.products.counter.note}</p>
+                  <KitCredit template={copy.products.counter.credit} newTabLabel={copy.a11y.opensInNewTab} />
+                </figcaption>
+              </figure>
+            </Container>
+          </section>
+        ) : null}
+
         {product.subProducts ? (
           <section aria-labelledby="subproducts-heading" className="rv-section border-t border-rv-border">
             <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -206,7 +237,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </Container>
         </section>
 
-        <section aria-labelledby="cta-heading" data-cta-zone="" className="border-t border-rv-border bg-rv-surface">
+        <section aria-labelledby="cta-heading" className="border-t border-rv-border bg-rv-surface">
           <Container className="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-20">
             <h2 id="cta-heading" className="rv-h2 max-w-xl text-balance">
               {page.ctaTitle}
@@ -225,7 +256,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <section aria-labelledby="others-heading" className="rv-section border-t border-rv-border">
           <Container>
             <SectionHeader id="others-heading" title={page.otherProducts} />
-            <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-3">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {others.map((other) => (
                 <li key={other.slug} className="flex">
                   <ProductCard
@@ -233,7 +264,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     locale={locale}
                     learnMore={copy.products.learnMore}
                     learnMoreAbout={copy.products.learnMoreAbout}
-                    sizes="(min-width: 1280px) 370px, (min-width: 640px) 30vw, 90vw"
                     className="w-full"
                   />
                 </li>

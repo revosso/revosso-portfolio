@@ -5,6 +5,7 @@ import { CAREERS_EMAIL } from "@/content/careers/jobs"
 import { getOpenJobs } from "@/lib/careers/jobs"
 import { translations } from "@/lib/landing-data"
 import { getLandingLocale } from "@/lib/landing-locale.server"
+import { socialMetadata } from "@/lib/site"
 import { EmailSentence, jobMetaLine } from "@/components/careers/careers-ui"
 import { LandingSiteShell } from "@/components/landing/landing-site-shell"
 import { PageHeader } from "@/components/landing/ui/page-header"
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: careers.seo.title,
     description: careers.seo.description,
     alternates: { canonical: "/careers" },
-    openGraph: { title: careers.seo.title, description: careers.seo.description, url: "/careers" },
+    ...socialMetadata({ title: careers.seo.title, description: careers.seo.description, path: "/careers" }),
   }
 }
 
