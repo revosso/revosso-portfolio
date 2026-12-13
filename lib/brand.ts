@@ -1,12 +1,9 @@
 /**
- * Official Revosso branding assets
+ * Official Revosso branding assets, served from /public.
  */
 
-export const REVOSSO_LOGO_URL =
-  "https://storage.revosso.com/logos/revosso_logo.png"
+/** Folded-R symbol, vector. Pair it with the "Revosso" wordmark set in text. */
+export const REVOSSO_MARK_SRC = "/brand/revosso-mark.svg"
 
-export const REVOSSO_LOGO_WHITE_TEXT_URL =
-  "https://pub-004cea375c914743a36ac9b14aa93eb6.r2.dev/logos/revosso_logo_white_text.png"
-
-export const REVOSSO_LOGO_NAVBAR_URL =
-  "https://storage.revosso.com/logos/revosso_logo_navbar-v2.png"
+/** Square PNG for structured data, which needs a raster logo of at least 112px. */
+export const REVOSSO_LOGO_PATH = "/brand/icon-512.png"

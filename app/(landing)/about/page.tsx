@@ -3,10 +3,13 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { translations } from "@/lib/landing-data"
 import { getLandingLocale } from "@/lib/landing-locale.server"
+import { PHOTOS } from "@/lib/photos"
+import { socialMetadata } from "@/lib/site"
 import { LandingSiteShell } from "@/components/landing/landing-site-shell"
 import { PrinciplesSection } from "@/components/landing/sections/principles"
 import { CalendlyCta } from "@/components/landing/ui/calendly-cta"
 import { CompanyFacts, visibleCompanyFacts } from "@/components/landing/ui/company-facts"
+import { Photo } from "@/components/landing/ui/media"
 import { PageHeader } from "@/components/landing/ui/page-header"
 import { Container, SectionHeader } from "@/components/landing/ui/primitives"
 import { ServiceCatalog } from "@/components/landing/ui/service-catalog"
@@ -18,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: aboutPage.seo.title,
     description: aboutPage.seo.description,
     alternates: { canonical: "/about" },
-    openGraph: { title: aboutPage.seo.title, description: aboutPage.seo.description, url: "/about" },
+    ...socialMetadata({ title: aboutPage.seo.title, description: aboutPage.seo.description, path: "/about" }),
   }
 }
 
@@ -30,40 +33,46 @@ export default async function AboutPage() {
   return (
     <LandingSiteShell>
       <main id="main-content" className="flex-1">
-        <section aria-labelledby="about-title" className="rv-band border-b border-rv-border">
+        <section aria-labelledby="about-title" className="rv-band">
           <Container className="pb-16 pt-12 md:pb-20 md:pt-20">
             <PageHeader id="about-title" eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
           </Container>
         </section>
 
         <section aria-labelledby="story-heading" className="rv-section">
-          <Container className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <SectionHeader id="story-heading" title={page.storyTitle} className="lg:col-span-4" />
-            <div className="space-y-5 lg:col-span-8">
-              {page.story.map((paragraph) => (
-                <p key={paragraph} className="text-lg">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        <section aria-labelledby="sides-heading" className="rv-section border-t border-rv-border">
           <Container>
-            <SectionHeader id="sides-heading" title={page.sidesTitle} />
-            <div className="mt-12 grid border-y border-rv-border md:grid-cols-2 md:divide-x md:divide-rv-border">
-              {page.sides.map((side, index) => (
-                <div key={side.title} className={index === 0 ? "py-8 md:pr-10" : "border-t border-rv-border py-8 md:border-t-0 md:pl-10"}>
-                  <h3 className="rv-h3">{side.title}</h3>
-                  <p className="mt-3 text-rv-muted">{side.body}</p>
-                </div>
-              ))}
+            <SectionHeader id="story-heading" title={page.storyTitle} />
+            <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-6">
+              <p className="rv-ink rounded-rv-frame p-6 text-lg sm:p-8 lg:p-10">{page.story[0]}</p>
+              <p className="rounded-rv-frame bg-rv-tint p-6 text-lg sm:p-8 lg:p-10">{page.story[1]}</p>
             </div>
           </Container>
         </section>
 
-        <section aria-labelledby="about-services-heading" className="rv-section border-t border-rv-border">
+        <section aria-labelledby="sides-heading" className="rv-section bg-rv-tint">
+          <Container className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] md:items-center lg:gap-20">
+            <Photo
+              photo="partner-session"
+              alt={PHOTOS["partner-session"].alt[locale]}
+              sizes="(min-width: 768px) 560px, 100vw"
+              className="aspect-[3/2] rounded-rv-frame md:aspect-[4/5]"
+              imageClassName="object-[48%_0%]"
+            />
+            <div>
+              <SectionHeader id="sides-heading" title={page.sidesTitle} />
+              <div className="mt-8 border-b border-rv-text/15 md:mt-10">
+                {page.sides.map((side) => (
+                  <div key={side.title} className="border-t border-rv-text/15 py-6 md:py-7">
+                    <h3 className="rv-h3">{side.title}</h3>
+                    <p className="mt-2 text-rv-muted">{side.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section aria-labelledby="about-services-heading" className="rv-section">
           <Container>
             <SectionHeader id="about-services-heading" title={page.servicesTitle} intro={copy.services.intro} />
             <ServiceCatalog catalog={copy.services.catalog} className="mt-12" />
@@ -81,7 +90,7 @@ export default async function AboutPage() {
           </section>
         ) : null}
 
-        <section aria-label={`${page.careersTitle} / ${page.contactTitle}`} data-cta-zone="" className="border-t border-rv-border bg-rv-surface">
+        <section aria-label={`${page.careersTitle} / ${page.contactTitle}`} className="border-t border-rv-border bg-rv-surface">
           <Container className="grid md:grid-cols-2 md:divide-x md:divide-rv-border">
             <div className="py-14 md:py-20 md:pr-10">
               <h2 className="rv-h2">{page.careersTitle}</h2>

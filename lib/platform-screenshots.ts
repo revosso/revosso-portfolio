@@ -8,6 +8,42 @@ export type PlatformScreenshot = {
 }
 
 export const PLATFORM_SCREENSHOTS = {
+  "cashlakay-signin": {
+    "src": "/platforms/cashlakay-signin.webp",
+    "width": 1170,
+    "height": 1992,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoQABsAPu1krU2ppaSiMAgBMB2JQBYheDdATRQEpE3+XTk3z5BIAAD+/fs7hFGykUpGagXN5vHYzR3bYOB/BRoPpNZguhv+EKwAJllPZnH+DyvzDy9NbDqI095oZI2xwB7hBGPg+CVDsoDBepULSIsb2575kJRbLnYwzJ8AAAA="
+  },
+  "cashlakay-wallet": {
+    "src": "/platforms/cashlakay-wallet.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoAA4BaJaQAAudF+pwAAP7oAPtXDEIRJyAaeydLVcTQf68+kAAA"
+  },
+  "cashlakay-wallet-1200": {
+    "src": "/platforms/cashlakay-wallet-1200.webp",
+    "width": 1200,
+    "height": 750,
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoAA4BaJaQAAudF+pwAAP7oAPtXDEIRJyAaeydLVcTQf68+kAAA"
+  },
+  "rechajem-app-amount": {
+    "src": "/platforms/rechajem-app-amount.webp",
+    "width": 900,
+    "height": 1612,
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwAwCdASoQAB0ALrV2u12jqampiYC0SyAABbnwweRCNB7AAP73QMH8rucgA/U7Dm0fbZ2xxtFQvjUVX3e2oi3bFmKyMZQS/xI8XchF8lrVfgrGcYpt6gYMklujQvBxp4sWkuoGE6i6fGTQ09+AtiG62MawYAAA"
+  },
+  "rechajem-app-countries": {
+    "src": "/platforms/rechajem-app-countries.webp",
+    "width": 900,
+    "height": 1746,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAwCdASoQAB8APu1kqU4ppaOiMAgBMB2JaQAAeSxtTgAA/vCYV+0leWDnz0Aj0bSdPNqjomUm0feHM9AuV+eGVaZFaeXjQh0osnJKaLm7efamKm08f9QOvBlrWKkepNkvAAAA"
+  },
+  "rechajem-app-home": {
+    "src": "/platforms/rechajem-app-home.webp",
+    "width": 900,
+    "height": 1746,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoQAB8APu1iqU2ppaOiMAgBMB2JbF2ATKAOoqZZcRB3jAAA/uf6hRIKegVz/X/vJvauiMdAXuwj/vAidhbIG2qYV9dkynWo4Ndg2zl83A4nBpih7AX/O8be7b2ArQ2c4Lf5XLkoeuWKnicI3hM5kF0JVWRIDAAA"
+  },
   "rechajem-desktop": {
     "src": "/platforms/rechajem-desktop.webp",
     "width": 2880,
@@ -38,53 +74,95 @@ export const PLATFORM_SCREENSHOTS = {
     "height": 1688,
     "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQACMAPu1mqU6ppaOiKqwBMB2JZwDNwBQ6SX66tuMnqtaZyAD+7+Luf33cD5wPNVfzWCid4lwb05BZT/AQ/KB/7h5eOC8wAPHFypdzOEMSy6D7Ldbce8YhMF9q2cC0ZqqBJa8ctBEe5vJBCJIz3bcd8AA="
   },
+  "relasyonm-features": {
+    "src": "/platforms/relasyonm-features.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoAA4BaJaQAAudH0K4AAP74tv1xYfN5ROjD71oh2sQK0OQAAA=="
+  },
+  "relasyonm-features-1200": {
+    "src": "/platforms/relasyonm-features-1200.webp",
+    "width": 1200,
+    "height": 750,
+    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoAA4BaJaQAAudH0K4AAP74tv1xYfN5ROjD71oh2sQK0OQAAA=="
+  },
+  "relasyonm-signin": {
+    "src": "/platforms/relasyonm-signin.webp",
+    "width": 1170,
+    "height": 1920,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAgCdASoQABoAPu1kqU2ppaOiMAgBMB2JQAAmh/Sd4AD++sDthQ6hU+FWX5n1H/Lbx2U2H9TwYAbEq5Ya8pm+SHNWTIroQn/LYWB9wHtB2BZXm9f4ZpnYXuxTLnLwWAAAAA=="
+  },
+  "revofin-app": {
+    "src": "/platforms/revofin-app.webp",
+    "width": 2400,
+    "height": 1640,
+    "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAAAwAQCdASoQAAsAA4BaJZwAA3AA/vOVbIkzBvZ2jf6HgZUMf54QAA=="
+  },
+  "revofin-app-1200": {
+    "src": "/platforms/revofin-app-1200.webp",
+    "width": 1200,
+    "height": 820,
+    "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAAAwAQCdASoQAAsAA4BaJZwAA3AA/vOVbIkzBvZ2jf6HgZUMf54QAA=="
+  },
   "revofin-desktop": {
     "src": "/platforms/revofin-desktop.webp",
     "width": 2880,
     "height": 1800,
-    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdAD1driFwOAA/vSdS6XdTumAV3pGeBdZ7eO8yedaUwsz5Czs0sh43BJrnC+AeS5Aqly6ekky6wmlsqcHRfbHVF/jQAA="
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAgCdASoQAAoAA4BaJZQCdAEf5y3gSy7IAAD+886b6kiFkcD09zGMBSg9Bz5utVHn8P5ZwAA="
   },
   "revofin-desktop-1200": {
     "src": "/platforms/revofin-desktop-1200.webp",
     "width": 1200,
     "height": 750,
-    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdAD1driFwOAA/vSdS6XdTumAV3pGeBdZ7eO8yedaUwsz5Czs0sh43BJrnC+AeS5Aqly6ekky6wmlsqcHRfbHVF/jQAA="
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAgCdASoQAAoAA4BaJZQCdAEf5y3gSy7IAAD+886b6kiFkcD09zGMBSg9Bz5utVHn8P5ZwAA="
   },
   "revofin-hero": {
     "src": "/platforms/revofin-hero.webp",
     "width": 2560,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAoAA4BaJQBOgCHpNb9v2gAA/vSgJsvzFxyvj6CpZHs4rfcixjbO+H227Twu4LCfVtM71ioWqwSNBsaAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAoAA4BaJZV2ARgAiwAA/vMil0GemMPZzaNuVm1JS/v+RmXyzFdbgAA="
   },
   "revofin-hero-1200": {
     "src": "/platforms/revofin-hero-1200.webp",
     "width": 1200,
     "height": 750,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAoAA4BaJQBOgCHpNb9v2gAA/vSgJsvzFxyvj6CpZHs4rfcixjbO+H227Twu4LCfVtM71ioWqwSNBsaAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAoAA4BaJZV2ARgAiwAA/vMil0GemMPZzaNuVm1JS/v+RmXyzFdbgAA="
   },
   "revofin-mobile": {
     "src": "/platforms/revofin-mobile.webp",
     "width": 780,
     "height": 1688,
-    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADwBACdASoQACMAPu1irE2ppaSiKqwBMB2JQBTkv/wPOLAHafrX+G93kle+UpmEH9gA/vWDgDNb2aafEEillBW4Rz9c1dPAi35lzUtuxOfZ7m7+dltw90CiqjuKC0LBNNjt476q/aKEkaEv/RLRn7RPQAnCKhQ4nJzyAFhCnqaSNWfOf113hf0UULN+KySNUYugsNeHTzFpB7Vv0oW7h00WKXVVdp1u00yVbw0EDkYmfTwuH8AAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoQACMAPt1Yo02opSMiNUgBEBuJY1efUI8YLbXVcNhvTEwAAP7wTgL/rPwqPTfm3MmzkdkfQwi/Ml3c9O+/c0+j5FxeGc4phAPV01y94TMUez2GPL5HLEeo/okNWNFhRMbSEAAA"
+  },
+  "revofin-pos": {
+    "src": "/platforms/revofin-pos.webp",
+    "width": 2048,
+    "height": 2648,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JZ2M+ADcs/6QJEAAA/vBN/DWTBng7VvIs2jkr7su+S4sJET7ZKimh/nfClBmb9l5Zt4XY5NIvE1dgjiGWAAAA"
+  },
+  "revofin-pos-1200": {
+    "src": "/platforms/revofin-pos-1200.webp",
+    "width": 1200,
+    "height": 1552,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JZ2M+ADcs/6QJEAAA/vBN/DWTBng7VvIs2jkr7su+S4sJET7ZKimh/nfClBmb9l5Zt4XY5NIvE1dgjiGWAAAA"
   },
   "revofin-ptbr-desktop": {
     "src": "/platforms/revofin-ptbr-desktop.webp",
     "width": 2880,
     "height": 1800,
-    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdAD1driFwOAA/vSdS6XdTumAV3pGeBdZ7eO8yedaUwsz5Czs0sh43BJrnC+AeS5Aqly6ekky6wmlsqcHRfbHVF/jQAA="
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAoAA4BaJZQCw7D1dTAkAAD+886b6ktzgBKqUsCxQpEYLDM3FPjiwuAmQwnrAAA="
   },
   "revofin-ptbr-desktop-1200": {
     "src": "/platforms/revofin-ptbr-desktop-1200.webp",
     "width": 1200,
     "height": 750,
-    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYgCdAD1driFwOAA/vSdS6XdTumAV3pGeBdZ7eO8yedaUwsz5Czs0sh43BJrnC+AeS5Aqly6ekky6wmlsqcHRfbHVF/jQAA="
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAoAA4BaJZQCw7D1dTAkAAD+886b6ktzgBKqUsCxQpEYLDM3FPjiwuAmQwnrAAA="
   },
   "revofin-ptbr-mobile": {
     "src": "/platforms/revofin-ptbr-mobile.webp",
     "width": 780,
     "height": 1688,
-    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADwBACdASoQACMAPu1irE2ppaSiKqwBMB2JQBTkv/wPOLAHafrX+G93kle+UpmEH9gA/vWDgDNb2aafEEillBW4Rz9c1dPAi35lzUtuxOfZ7m7+dltw90CiqjuKC0LBNNjt476q/aKEkaEv/RLRn7RPQAnCKhQ4nJzyAFhCnqaSNWfOf113hf0UULN+KySNUYugsNeHTzFpB7Vv0oW7h00WKXVVdp1u00yVbw0EDkYmfTwuH8AAAA=="
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoQACMAPt1Yo02opSMiNUgBEBuJQBOgBfUKd6edPhIEGUdGfPQAAP7x4R/l1+nmxRg3ROptlhUAVa4NenWbrV5Ps0doUOB/hbrWJ+htryAcWUgH7DP4Igwh1CKP1Nk7ooa84DJmUjZOErEY3jGAAA=="
   },
   "revokonek-desktop": {
     "src": "/platforms/revokonek-desktop.webp",
@@ -109,6 +187,18 @@ export const PLATFORM_SCREENSHOTS = {
     "width": 1200,
     "height": 750,
     "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAoAA4BaJZwAAp+4OyoNHAAA/vZGGePG1Kww/2NhdPO526agYEGHkAA="
+  },
+  "revokonek-inbox": {
+    "src": "/platforms/revokonek-inbox.webp",
+    "width": 1944,
+    "height": 1023,
+    "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoQAAgAA4BaJZwAAud+jPWBgAD+9hkVklHI3/8Am4cUAA=="
+  },
+  "revokonek-inbox-1200": {
+    "src": "/platforms/revokonek-inbox-1200.webp",
+    "width": 1200,
+    "height": 631,
+    "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoQAAgAA4BaJZwAAud+jPWBgAD+9hkVklHI3/8Am4cUAA=="
   },
   "revokonek-mobile": {
     "src": "/platforms/revokonek-mobile.webp",
@@ -139,6 +229,24 @@ export const PLATFORM_SCREENSHOTS = {
     "width": 1200,
     "height": 750,
     "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAoAA4BaJQBOgCHO/igAAP6jflvUUG+9hwMsHyrts2s6z4oV0L0BTdxLbyjKO+X4UGGcb6gBimoAAAA="
+  },
+  "revomaket-home": {
+    "src": "/platforms/revomaket-home.webp",
+    "width": 2850,
+    "height": 1520,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJQBdgCHhBdYLZAAA/qN8RpUu91HPl7ZGyG5T4jaz6ogfrAncchQKiCMBVQHiXpIAAA=="
+  },
+  "revomaket-home-1200": {
+    "src": "/platforms/revomaket-home-1200.webp",
+    "width": 1200,
+    "height": 640,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkAA4BaJQBdgCHhBdYLZAAA/qN8RpUu91HPl7ZGyG5T4jaz6ogfrAncchQKiCMBVQHiXpIAAA=="
+  },
+  "revomaket-home-mobile": {
+    "src": "/platforms/revomaket-home-mobile.webp",
+    "width": 1125,
+    "height": 1920,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoQABsAPu1kqU2ppaOiMAgBMB2JYgBURtgADnxR4bo8Q2HT2G1bgAD33/DM+5wi0T8kJXrtOK1M11j2JO3nFTmQBU/eoti5NgXOnfe+SaoYVJ6P4M7Qp2+mraw1mFc4NgO1C/mifBSywrcqAWIJf/z+h3LnYf/obIskvuZr3yLhUb/4mJ4FhjEDTwMrVGim+jLH4pXs+/kLLC2bS378nSTmcNWT/Bg43Uu9wbW8AAA="
   },
   "revomaket-mobile": {
     "src": "/platforms/revomaket-mobile.webp",

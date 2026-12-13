@@ -1,11 +1,11 @@
 import type React from "react"
 import { PRODUCTS } from "@/content/products"
 import { translations } from "@/lib/landing-data"
-import { SERVICE_IDS } from "@/lib/landing-content"
 import { getLandingLocale } from "@/lib/landing-locale.server"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import { LandingHeader } from "@/components/landing/landing-header"
 import { LandingSiteProvider } from "@/components/landing/landing-site-provider"
+import type { MenuService, MenuServices } from "@/components/landing/site-menus"
 
 type LandingSiteShellProps = {
   /** Pages render their own `<main id="main-content">`. */
@@ -21,10 +21,18 @@ export async function LandingSiteShell({ children }: LandingSiteShellProps) {
     category: p.category,
     logo: p.logo,
     url: p.url,
+    host: p.host,
+    explore: copy.products.explore.replace("{name}", p.name),
     description: p.copy[locale].menuDescription,
     subProducts: (p.subProducts ?? []).map((sub) => ({ tag: sub.tag, url: sub.url })),
   }))
-  const menuServices = SERVICE_IDS.map((id) => ({ id, ...copy.services.catalog[id] }))
+  const { features, catalog, alsoTitle } = copy.services
+  const menuServices: MenuServices = {
+    items: (Object.keys(features) as MenuService["id"][]).map((id) => ({ id, ...features[id] })),
+    alsoTitle,
+    also: [catalog.design.name, catalog.websites.name, catalog.email.name],
+    clientsLink: copy.positioning.clientsWorkLink,
+  }
 
   return (
     <LandingSiteProvider locale={locale}>

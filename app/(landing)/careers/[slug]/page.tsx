@@ -3,12 +3,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
-import { REVOSSO_LOGO_URL } from "@/lib/brand"
+import { REVOSSO_LOGO_PATH } from "@/lib/brand"
 import { buildJobPostingJsonLd } from "@/lib/careers/job-posting"
 import { applicationEmail, getOpenJobs, getPublicJob } from "@/lib/careers/jobs"
 import { translations } from "@/lib/landing-data"
 import { getLandingLocale } from "@/lib/landing-locale.server"
-import { getSiteUrl } from "@/lib/site"
+import { getSiteUrl, socialMetadata } from "@/lib/site"
 import { ApplyByEmail, jobSummaryItems } from "@/components/careers/careers-ui"
 import { LandingSiteShell } from "@/components/landing/landing-site-shell"
 import { Container } from "@/components/landing/ui/primitives"
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: JobPageProps): Promise<Metada
     title: seo.title,
     description: seo.description,
     alternates: { canonical: path },
-    openGraph: { title: seo.title, description: seo.description, url: path },
+    ...socialMetadata({ title: seo.title, description: seo.description, path }),
   }
 }
 
@@ -62,7 +62,7 @@ export default async function JobPage({ params }: JobPageProps) {
   const copy = translations[locale].careers
   const role = job.copy[locale]
   const email = applicationEmail(job)
-  const jsonLd = buildJobPostingJsonLd(job, locale, getSiteUrl(), REVOSSO_LOGO_URL)
+  const jsonLd = buildJobPostingJsonLd(job, locale, getSiteUrl(), `${getSiteUrl()}${REVOSSO_LOGO_PATH}`)
 
   return (
     <LandingSiteShell>

@@ -3,12 +3,11 @@ import type { Viewport } from "next"
 import Script from "next/script"
 import { ThemeProvider } from "@/components/theme-provider"
 import { THEME_COLORS } from "@/lib/site"
+import { getWebchatConfig } from "@/lib/webchat"
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
-  ],
+  // Light is the default theme; LandingSiteProvider updates this when a visitor switches.
+  themeColor: THEME_COLORS.light,
 }
 
 /**
@@ -18,17 +17,14 @@ export const viewport: Viewport = {
  * No authentication required.
  */
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      {children}
+  const webchat = getWebchatConfig()
 
-        <script
-          id="revocom-webchat"
-          src="https://revocom-api-dev.revosso.com/widget.js"
-          data-public-key="wc_live_afd020c8aed0184df93134db"
-          defer>
-        </script>
-    
+  return (
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      {children}
+      {webchat ? (
+        <Script id="revokonek-webchat" src={webchat.src} data-public-key={webchat.publicKey} strategy="lazyOnload" />
+      ) : null}
     </ThemeProvider>
   )
 }

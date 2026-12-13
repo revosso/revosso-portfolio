@@ -21,58 +21,81 @@ export const landingFr = {
     about: "À propos",
     careers: "Carrières",
     contact: "Contact",
-    cta: "Réserver un appel gratuit",
+    cta: "Démarrer un projet",
   },
   megaMenu: {
-    label: "Menu des produits",
-    productsTab: "Produits",
-    servicesTab: "Services",
+    productsLabel: "Menu des produits",
+    servicesLabel: "Menu des services",
+    allServices: "Voir tous les services",
     exploreAll: "Voir tous les produits",
-    close: "Fermer le menu",
-    categoriesLabel: "Catégories de produits",
     categories: {
-      all: "Tous les produits",
       business: "Gestion et finance",
       commerce: "Commerce",
       payments: "Paiements et mobile",
       communication: "Communication",
+      community: "Rencontres et communauté",
     },
-    learnMore: "En savoir plus",
     visitLive: "Voir le site",
     subProductsLabel: "Produits {name}",
-    servicesHeading: "Ce que nous construisons",
-    back: "Retour",
   },
   hero: {
-    eyebrow: "Entreprise de logiciels",
-    title: "Une entreprise de logiciels qui construit pour ses clients, et exploite ses propres produits.",
-    subtitle:
-      "Nous concevons, construisons et exploitons des logiciels pour nos clients. Nous exploitons aussi nos propres produits : Revofin, RevoMaket, Rechajem et Revokonek. Nous savons ce qu’il faut pour qu’un logiciel continue de fonctionner après son lancement.",
-    primaryCta: "Réserver un appel gratuit de 30\u00a0min",
-    secondaryCta: "Voir nos produits",
-    showcaseCaption: "Les produits que nous exploitons",
+    titleBuild: "Nous créons des produits numériques.",
+    titleRun: "Et nous les faisons fonctionner.",
+    subtitle: "Du logiciel sur mesure aux produits utilisés par de vraies entreprises, nous concevons, construisons et exploitons la technologie qui fait avancer les entreprises.",
+    primaryCta: "Démarrer un projet",
+    secondaryCta: "Découvrir nos produits",
+    showcaseLabel: "Deux produits construits et exploités par Revosso : le tableau de bord de Revofin sur un ordinateur portable et l’application Rechajem sur un téléphone.",
+    stripLabel: "Les produits que nous construisons et exploitons",
   },
-  about: {
-    eyebrow: "À propos",
-    title: "Qui est Revosso",
-    body: "Revosso est une entreprise de logiciels. Nous construisons des sites web, des plateformes web et des logiciels sur mesure pour les entreprises, et nous exploitons nos propres produits. Les faire tourner chaque jour façonne notre manière de construire pour nos clients.",
-    clientsTitle: "Nous construisons pour nos clients",
-    clientsBody:
-      "Sites web, plateformes web, applications mobiles et intégrations, conçus et construits pour votre entreprise, puis hébergés et maintenus si vous le souhaitez.",
-    productsTitle: "Nous exploitons nos propres produits",
-    productsBody:
-      "Revofin, RevoMaket, Rechajem et Revokonek nous appartiennent. Nous les construisons, les hébergeons et les réparons quand quelque chose casse.",
-    factsLabel: "L’entreprise en bref",
-    facts: {
-      founded: "Création",
-      team: "Équipe",
-    },
-    link: "En savoir plus sur nous",
+  about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
+  positioning: {
+    title: "Plus que du développement logiciel. Nous construisons et exploitons des activités numériques.",
+    clientsTitle: "Solutions logicielles",
+    clientsBody: "Nous aidons les entreprises à concevoir, construire et faire évoluer des solutions numériques qui règlent de vrais problèmes.",
+    clientsItems: [
+      "Plateformes sur mesure",
+      "Applications métier",
+      "Intégrations",
+      "Architecture logicielle",
+      "Solutions cloud",
+    ],
+    clientsLink: "Nos services",
+    clientsWorkLink: "Voir les projets clients",
+    productsTitle: "Nos propres produits",
+    productsBody: "Nous développons et exploitons des produits numériques pensés pour de vrais besoins du marché.",
+    productsLink: "Découvrir nos produits",
+    bridge: "Une seule équipe fait les deux. Ce que nous apprenons en exploitant nos produits profite aux logiciels que nous construisons pour vous.",
   },
   services: {
-    eyebrow: "Services",
-    title: "Ce que nous construisons",
-    intro: "Tout ce qui touche au logiciel, de la première maquette aux serveurs qui le font tourner.",
+    title: "Une ingénierie qui transforme les idées en logiciels fiables.",
+    intro: "Pour une première version, ou pour une meilleure version de ce que vous utilisez déjà.",
+    features: {
+      custom: {
+        name: "Développement de logiciels sur mesure",
+        description: "Des applications conçues autour de votre façon de travailler, pour que vos équipes n’aient plus à contourner leurs outils.",
+      },
+      apps: {
+        name: "Applications web et mobiles",
+        description: "Un même produit, à l’aise au bureau comme dans la main : sur le web, iOS et Android.",
+      },
+      architecture: {
+        name: "Architecture logicielle",
+        description: "Une structure qui permet d’ajouter des fonctions, des utilisateurs et des équipes sans repartir de zéro.",
+      },
+      integrations: {
+        name: "Développement d’API et intégrations",
+        description: "Vos systèmes échangent leurs données tout seuls, sans recopie d’un écran à l’autre.",
+      },
+      cloud: {
+        name: "Cloud et DevOps",
+        description: "Les mises en production deviennent routinières, sur une infrastructure supervisée et sauvegardée.",
+      },
+      modernization: {
+        name: "Modernisation et conseil technique",
+        description: "Un audit honnête de votre système, puis des améliorations par étapes plutôt qu’une réécriture risquée.",
+      },
+    },
+    alsoTitle: "Nous faisons aussi",
     catalog: {
       websites: {
         name: "Sites web et landing pages",
@@ -94,89 +117,174 @@ export const landingFr = {
         description: "Hébergement et configuration cloud, puis mises à jour et corrections après le lancement.",
       },
     },
-    engagementTitle: "Trois façons de travailler avec nous",
+  },
+  products: {
+    title: "Des produits conçus pour régler de vrais problèmes.",
+    intro: "Découvrez les produits numériques développés et exploités par Revosso.",
+    learnMore: "En savoir plus",
+    learnMoreAbout: "En savoir plus sur {name}",
+    explore: "Découvrir {name}",
+    visit: "Visiter {host}",
+    demo: "Données de démonstration",
+    counter: {
+      title: "Du tableau de bord au comptoir.",
+      body: "Revo POS est la partie de Revofin que votre caissier utilise. Cherchez ou scannez, composez la vente, encaissez.",
+      steps: [
+        { title: "Scannez", text: "Ajoutez les articles avec un lecteur de codes-barres de type clavier ou l’appareil photo du téléphone." },
+        { title: "Encaissez", text: "En espèces, ou par carte confirmée sur votre propre terminal. Le stock est mis à jour à chaque vente." },
+        { title: "Fermez la caisse", text: "Comptez les espèces. Revo POS indique ce que le tiroir doit contenir, et l’écart." },
+      ],
+      link: "Découvrir Revo POS",
+      posAlt: "La caisse Revo POS avec des données de démonstration : un catalogue de produits à côté d’une vente en cours.",
+      note: "Matériel montré comme exemple de comptoir de magasin. Revosso conçoit le logiciel, pas le matériel.",
+      credit: "Photos du matériel : {till} et {scanner}, {license}, modifiées. L’écran affiche la démo de Revo POS.",
+    },
+  },
+  clientProjects: {
+    title: "Projets clients sélectionnés",
+    intro: "Des logiciels que nous avons construits pour d’autres entreprises. Ces produits appartiennent à nos clients.",
+    tag: "Projet client",
+  },
+  capabilities: {
+    title: "Conçu pour la suite.",
+    intro: "Un système ne se résume pas à ses écrans. Choisissez un enjeu pour voir quelles parties du système s’en occupent.",
+    concernsLabel: "Enjeux techniques",
+    diagramLabel: "Exemple de système que nous concevons",
+    securityLink: "Notre approche de la sécurité",
+    tiers: {
+      people: "Utilisateurs",
+      entry: "Porte d’entrée",
+      services: "Services",
+      data: "Données",
+      operations: "Exploitation",
+    },
+    nodes: {
+      web: "Application web",
+      mobile: "Application mobile",
+      partners: "Systèmes partenaires",
+      gateway: "API",
+      access: "Contrôle d’accès",
+      accounts: "Comptes",
+      orders: "Commandes",
+      payments: "Paiements",
+      notifications: "Notifications",
+      queue: "File de tâches",
+      cache: "Cache",
+      database: "Base de données",
+      backups: "Sauvegardes",
+      pipeline: "Livraison automatisée",
+      monitoring: "Supervision",
+    },
+    concerns: {
+      architecture: {
+        name: "Architecture logicielle",
+        description: "Chaque partie a un rôle précis : elle peut changer ou grandir sans casser les autres.",
+      },
+      apis: {
+        name: "API et intégrations",
+        description: "Vos applications et vos partenaires passent par la même porte d’entrée documentée.",
+      },
+      security: {
+        name: "Sécurité applicative",
+        description: "Chaque requête est identifiée et vérifiée avant d’atteindre vos données.",
+      },
+      reliability: {
+        name: "Fiabilité",
+        description: "Les tâches sont mises en file, les données sauvegardées et l’équipe alertée en cas de panne.",
+      },
+      performance: {
+        name: "Performance",
+        description: "Les réponses fréquentes restent à portée de main et les traitements lents passent en arrière-plan.",
+      },
+      automation: {
+        name: "Cloud et automatisation",
+        description: "Chaque changement est testé et déployé de la même façon, puis suivi en production.",
+      },
+    },
+  },
+  process: {
+    title: "De la première idée à l’exploitation dans la durée.",
+    intro: "Vous voyez un logiciel qui fonctionne très tôt, et la même équipe reste après le lancement.",
     youGet: "Vous obtenez",
     steps: [
       {
-        title: "Construire",
-        description: "Un nouveau logiciel conçu autour du fonctionnement de votre entreprise.",
-        bullets: ["Architecture et conception technique", "Plateformes web et API", "Documentation dès le départ"],
-        deliverables: "Un plan d’architecture, un logiciel qui fonctionne et sa documentation.",
+        title: "Comprendre",
+        description: "Nous étudions vos objectifs, vos contraintes et les systèmes que vous avez déjà.",
+        deliverable: "Un plan cadré",
       },
       {
-        title: "Reprendre",
-        description: "Nous prenons en charge un système existant et le rendons fiable.",
-        bullets: [
-          "Audit et stabilisation du code",
-          "Correction des problèmes de performance et de sécurité",
-          "Réduction progressive de la dette technique",
-        ],
-        deliverables: "Un audit, un code stabilisé et un plan de modernisation.",
+        title: "Concevoir",
+        description: "Nous définissons l’architecture, l’expérience et la direction technique avant d’écrire le code.",
+        deliverable: "Un plan technique et un calendrier",
+      },
+      {
+        title: "Construire",
+        description: "Nous développons et testons par courtes itérations, et nous vous montrons chacune d’elles.",
+        deliverable: "Un logiciel qui fonctionne, tôt",
       },
       {
         title: "Exploiter",
-        description: "Nous l’hébergeons, le surveillons et le maintenons pendant votre croissance.",
-        bullets: ["Hébergement et déploiement", "Supervision et gestion des incidents", "Maintenance et montée en charge"],
-        deliverables: "Une seule équipe responsable de son bon fonctionnement.",
+        description: "Nous déployons, surveillons, maintenons et continuons d’améliorer.",
+        deliverable: "Un responsable technique sur la durée",
       },
     ],
   },
-  products: {
-    eyebrow: "Nos produits",
-    title: "Les produits que nous exploitons",
-    intro: "Nous les exploitons nous-mêmes. La même équipe travaille pour nos clients.",
-    learnMore: "En savoir plus",
-    learnMoreAbout: "En savoir plus sur {name}",
-    allProducts: "Tous les produits",
-  },
-  whoWeHelp: {
-    eyebrow: "Avec qui nous travaillons",
-    title: "Par où nos clients commencent",
+  why: {
+    title: "Un partenaire technologique au\u2060-\u2060delà de la livraison.",
     items: [
       {
-        title: "Un nouveau projet",
-        body: "Vous avez une idée et il vous faut un logiciel qui tienne quand les vrais clients arrivent. Nous le concevons et le construisons correctement dès le départ.",
-        cta: "Parler d’un nouveau projet",
+        title: "Nous exploitons nos propres produits",
+        description: "Il y en a cinq. Nous vivons avec nos choix techniques bien après le lancement.",
       },
       {
-        title: "Un système fragile",
-        body: "Le code est lent, instable, ou plus personne dans l’équipe ne le comprend. Nous le stabilisons sans réécriture risquée.",
-        cta: "Parler d’une reprise",
+        title: "Nous partons du problème métier",
+        description: "Nous demandons ce qui doit changer pour vos clients et votre équipe avant de parler technologie.",
       },
       {
-        title: "Quelqu’un pour l’exploiter",
-        body: "Vous préférez gérer votre entreprise plutôt que des serveurs. Nous hébergeons, surveillons et maintenons la plateforme pour vous.",
-        cta: "Parler d’exploitation",
+        title: "L’architecture d’abord",
+        description: "La structure est décidée avant le code, pour que la croissance n’impose pas une réécriture.",
+      },
+      {
+        title: "Nous restons après le lancement",
+        description: "L’hébergement, la supervision et les corrections peuvent rester entre les mains de ceux qui l’ont construit.",
+      },
+      {
+        title: "Un autre ingénieur peut reprendre",
+        description: "Un code lisible, et une documentation dès le départ.",
       },
     ],
   },
-  process: {
-    eyebrow: "Méthode",
-    title: "Notre méthode",
-    intro: "Quatre étapes. Vous voyez un logiciel qui fonctionne tôt et souvent.",
+  engagement: {
+    title: "Où en êtes\u2060-\u2060vous aujourd’hui\u00a0?",
+    intro: "Quatre points de départ courants, et notre façon de travailler dans chacun.",
     youGet: "Vous obtenez",
-    steps: [
-      {
-        title: "Découverte",
-        description: "Nous comprenons vos objectifs, vos contraintes et vos systèmes actuels.",
-        deliverable: "Un plan cadré.",
+    cta: "En parler",
+    items: {
+      build: {
+        situation: "J’ai une idée à concrétiser.",
+        name: "Construire une nouvelle solution",
+        description: "Nous la concevons autour de votre activité et la construisons correctement dès la première fois.",
+        deliverable: "Un plan d’architecture, un logiciel qui fonctionne et sa documentation",
       },
-      {
-        title: "Architecture",
-        description: "Nous concevons le système avant d’écrire le code.",
-        deliverable: "Un plan technique et un calendrier.",
+      improve: {
+        situation: "Notre système actuel nous freine.",
+        name: "Améliorer ou moderniser une plateforme",
+        description: "Nous l’auditons et la stabilisons, puis nous la modernisons par étapes.",
+        deliverable: "Un audit, un code stabilisé et un plan de modernisation",
       },
-      {
-        title: "Développement",
-        description: "Nous livrons par courtes itérations, avec des démos régulières.",
-        deliverable: "Un logiciel qui fonctionne tôt.",
+      consult: {
+        situation: "J’ai besoin d’un deuxième avis expérimenté.",
+        name: "Obtenir un conseil technique",
+        description: "Nous examinons votre architecture, vous aidons à choisir une direction ou épaulons vos ingénieurs.",
+        deliverable: "Des recommandations claires et applicables",
       },
-      {
-        title: "Exploitation",
-        description: "Nous restons pour surveiller, corriger et améliorer.",
-        deliverable: "Un responsable technique sur la durée.",
+      operate: {
+        situation: "J’ai besoin que quelqu’un le fasse tourner.",
+        name: "Ingénierie et exploitation continues",
+        description: "Nous l’hébergeons, le surveillons, le maintenons et le faisons grandir pendant que vous gérez l’entreprise.",
+        deliverable: "Une seule équipe responsable de son bon fonctionnement",
       },
-    ],
+    },
   },
   principles: {
     eyebrow: "Principes",
@@ -202,58 +310,52 @@ export const landingFr = {
       },
     ],
   },
-  security: {
-    eyebrow: "Sécurité et politiques",
-    title: "Sécurité",
-    body: "La sécurité fait partie de notre façon de concevoir, construire et exploiter les logiciels. Contrôle d’accès, supervision et sauvegardes sont prévus dès le départ, pas ajoutés après coup.",
-    link: "Notre approche de la sécurité",
-    policiesLabel: "Politiques",
-  },
   faq: {
     eyebrow: "FAQ",
     title: "Questions",
     items: [
       {
-        question: "Combien coûte un projet ?",
+        question: "Combien coûte un projet ?",
         answer:
           "Cela dépend du périmètre. Après un appel gratuit de 30 minutes, nous proposons un périmètre fixe ou un accompagnement continu, pour que vous connaissiez les coûts à l’avance.",
       },
       {
-        question: "Combien de temps cela prend-il ?",
+        question: "Combien de temps cela prend-il ?",
         answer: "Un projet ciblé prend généralement [durée]. Nous donnons un calendrier réaliste après la découverte.",
       },
       {
-        question: "Pouvez-vous reprendre notre code existant ?",
+        question: "Pouvez-vous reprendre notre code existant ?",
         answer: "Oui. Nous commençons par un audit, puis nous stabilisons et modernisons étape par étape au lieu de tout réécrire.",
       },
       {
-        question: "Serons-nous propriétaires du code ?",
+        question: "Serons-nous propriétaires du code ?",
         answer: "[À confirmer : vous êtes propriétaire de la PI et du code source de ce que nous construisons pour vous.]",
       },
       {
-        question: "Signez-vous des accords de confidentialité ?",
+        question: "Signez-vous des accords de confidentialité ?",
         answer: "Oui. Nous signons volontiers un NDA avant de parler de votre projet.",
       },
       {
-        question: "Assurez-vous un suivi après le lancement ?",
+        question: "Assurez-vous un suivi après le lancement ?",
         answer: "Oui. Après le lancement, nous pouvons héberger, surveiller et maintenir le logiciel pour vous.",
       },
       {
-        question: "Pouvez-vous travailler avec notre équipe interne ?",
+        question: "Pouvez-vous travailler avec notre équipe interne ?",
         answer: "Oui. Nous pouvons piloter le travail, épauler vos ingénieurs ou leur passer le relais.",
       },
       {
-        question: "Que se passe-t-il pendant l’appel gratuit ?",
+        question: "Que se passe-t-il pendant l’appel gratuit ?",
         answer: "Nous écoutons, posons des questions et vous disons honnêtement si nous pouvons vous aider, et comment. Sans engagement.",
       },
     ],
   },
   finalCta: {
-    eyebrow: "Contact",
-    title: "Parlons-en",
-    body: "Dites-nous sur quoi vous travaillez. Nous répondons avec des étapes concrètes.",
+    title: "Une idée\u00a0? Donnons-lui vie.",
+    body: "Parlons de votre prochain produit, de votre plateforme ou de votre défi logiciel.",
     primaryCta: "Réserver un appel gratuit de 30\u00a0min",
-    formIntro: "Ou envoyez-nous un court message.",
+    callIntro: "Vous préférez en parler\u00a0?",
+    formIntro: "Parlez-nous de votre projet",
+    emailIntro: "Ou écrivez à",
   },
   contactForm: {
     name: "Nom",
@@ -269,7 +371,7 @@ export const landingFr = {
     message: "Message",
     messagePlaceholder: "Quelques lignes sur votre projet, vos délais et votre configuration actuelle.",
     honeypot: "Laissez ce champ vide",
-    submit: "Envoyer le message",
+    submit: "Démarrer la conversation",
     sending: "Envoi…",
     successTitle: "Message envoyé",
     success: "Merci, nous avons bien reçu votre message. Nous vous répondrons par e-mail.",
@@ -285,13 +387,15 @@ export const landingFr = {
     },
   },
   footer: {
-    tagline: "Entreprise de logiciels. Nous construisons pour nos clients et exploitons nos propres produits.",
+    tagline: "Une entreprise technologique. Nous construisons des logiciels pour les entreprises et exploitons nos propres produits.",
+    productsTitle: "Produits",
     servicesTitle: "Services",
     companyTitle: "Entreprise",
     legalTitle: "Mentions légales",
     links: {
       about: "À propos",
       products: "Produits",
+      clientProjects: "Projets clients",
       howWeWork: "Notre méthode",
       faq: "FAQ",
       careers: "Carrières",
@@ -315,7 +419,6 @@ export const landingFr = {
     breadcrumb: "Produits",
     status: "En ligne",
     visitLive: "Voir le site",
-    gallery: "Captures d’écran",
     overview: "Présentation",
     whatItDoes: "Ce qu’il fait",
     whoFor: "Pour qui",
@@ -323,31 +426,31 @@ export const landingFr = {
     builtByTitle: "Construit et exploité par Revosso",
     builtByBody:
       "Revosso conçoit, construit, héberge et maintient {name}, avec la même méthode que pour les projets de nos clients.",
-    ctaTitle: "Vous voulez quelque chose de semblable pour votre entreprise ?",
+    ctaTitle: "Vous voulez quelque chose de semblable pour votre entreprise ?",
     ctaButton: "Parlons-en",
     otherProducts: "Autres produits",
   },
   productsPage: {
     eyebrow: "Produits",
     title: "Les produits que nous construisons et exploitons",
-    intro: "Quatre produits en ligne, construits et exploités par l’équipe Revosso.",
+    intro: "Cinq produits en ligne, construits et exploités par l’équipe Revosso.",
     howTitle: "Comment nous les construisons et les exploitons",
     howBody:
       "La même équipe conçoit, construit, héberge et maintient chaque produit. Ce que nous apprenons en les exploitant nourrit le travail que nous faisons pour nos clients.",
     seo: {
       title: "Produits",
-      description: "Revofin, RevoMaket, Rechajem et Revokonek : des produits en ligne construits et exploités par Revosso.",
+      description: "Revofin, RevoMaket, Rechajem, Revokonek et Relasyonm : des produits en ligne construits et exploités par Revosso.",
     },
   },
   aboutPage: {
     eyebrow: "À propos",
-    title: "Une entreprise de logiciels qui exploite aussi ses propres produits",
+    title: "Une entreprise technologique qui exploite aussi ses propres produits",
     intro:
-      "Revosso est une entreprise de logiciels. Nous construisons pour nos clients, et nous construisons et exploitons nos propres produits.",
+      "Revosso est une entreprise technologique. Nous construisons pour nos clients, et nous construisons et exploitons nos propres produits.",
     storyTitle: "Deux facettes d’une même entreprise",
     story: [
       "Pour nos clients, nous concevons et construisons des sites web, des plateformes web, des applications mobiles et des intégrations, et nous pouvons les héberger et les maintenir après le lancement.",
-      "Nous exploitons aussi quatre produits à nous : Revofin, RevoMaket, Rechajem et Revokonek. Nous en sommes responsables chaque jour, de la première maquette aux serveurs qui les font tourner.",
+      "Nous exploitons aussi cinq produits à nous : Revofin, RevoMaket, Rechajem, Revokonek et Relasyonm. Nous en sommes responsables chaque jour, de la première maquette aux serveurs qui les font tourner.",
     ],
     sidesTitle: "Comment les deux facettes se nourrissent",
     sides: [
@@ -371,24 +474,24 @@ export const landingFr = {
     seo: {
       title: "À propos",
       description:
-        "Revosso est une entreprise de logiciels. Nous construisons pour nos clients et exploitons nos propres produits.",
+        "Revosso est une entreprise technologique. Nous construisons pour nos clients et exploitons nos propres produits.",
     },
   },
   careers: {
     seo: {
       title: "Carrières",
-      description: "Postes ouverts chez Revosso, entreprise de logiciels. À distance, temps plein ou partiel.",
+      description: "Postes ouverts chez Revosso, entreprise technologique. À distance, temps plein ou partiel.",
     },
     eyebrow: "Carrières",
     title: "Construisez des logiciels avec Revosso",
-    intro: "Rejoignez l’équipe qui construit des logiciels pour ses clients et exploite Revofin, RevoMaket, Rechajem et Revokonek.",
+    intro: "Rejoignez l’équipe qui construit des logiciels pour ses clients et exploite Revofin, RevoMaket, Rechajem, Revokonek et Relasyonm.",
     seeRoles: "Voir les postes ouverts",
     why: {
       title: "Pourquoi Revosso",
       items: [
         {
           title: "Travailler sur des produits numériques",
-          description: "Aidez à construire et faire grandir Revofin, RevoMaket, Revokonek, Rechajem et des logiciels sur mesure pour nos clients.",
+          description: "Aidez à construire et faire grandir Revofin, RevoMaket, Revokonek, Rechajem, Relasyonm et des logiciels sur mesure pour nos clients.",
         },
         {
           title: "Contribuer à de vrais projets technologiques",
@@ -400,7 +503,7 @@ export const landingFr = {
         },
         {
           title: "Développer vos compétences",
-          description: "Apprenez en livrant un travail qui compte : stratégie, contenu, campagnes et les systèmes qui les soutiennent.",
+          description: "Apprenez en livrant un travail qui compte : stratégie, contenu, campagnes et les systèmes qui les soutiennent.",
         },
       ],
     },
@@ -410,7 +513,7 @@ export const landingFr = {
       empty: "Aucun poste n’est ouvert pour le moment. Vous pouvez quand même nous écrire à {email}. Nous lisons chaque candidature.",
     },
     general: {
-      title: "Vous ne trouvez pas votre poste ?",
+      title: "Vous ne trouvez pas votre poste ?",
       body: "Écrivez-nous à {email} et dites-nous comment vous pourriez aider. Nous lisons chaque candidature.",
     },
     labels: {

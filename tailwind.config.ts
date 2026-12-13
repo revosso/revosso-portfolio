@@ -57,6 +57,10 @@ const config = {
           bg: "rgb(var(--rv-bg) / <alpha-value>)",
           surface: "rgb(var(--rv-surface) / <alpha-value>)",
           "surface-raised": "rgb(var(--rv-surface-raised) / <alpha-value>)",
+          tint: "rgb(var(--rv-tint) / <alpha-value>)",
+          "tint-strong": "rgb(var(--rv-tint-strong) / <alpha-value>)",
+          ink: "rgb(var(--rv-ink) / <alpha-value>)",
+          "ink-raised": "rgb(var(--rv-ink-raised) / <alpha-value>)",
           chrome: "rgb(var(--rv-chrome) / <alpha-value>)",
           border: "rgb(var(--rv-border) / <alpha-value>)",
           text: "rgb(var(--rv-text) / <alpha-value>)",
@@ -72,13 +76,14 @@ const config = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-manrope)", "var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-        rv: "6px",
-        "rv-frame": "8px",
+        rv: "8px",
+        "rv-frame": "12px",
       },
       boxShadow: {
         "rv-frame": "var(--rv-shadow-frame)",

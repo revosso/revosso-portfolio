@@ -12,6 +12,10 @@
  *   pnpm capture:platforms --crops-only
  *     regenerate the headline crops from existing desktop captures without hitting the sites
  *
+ *   pnpm capture:platforms --interfaces
+ *     capture the product interfaces themselves (demo dashboard, register, inbox, app
+ *     screens) used by the hero and the product showcases; keeps every other entry
+ *
  *   pnpm capture:platforms --logos
  *     download each product's logo (override URL, then apple-touch-icon, icon, og:image)
  *     to public/platforms/logos/{id}.png as a 128x128 PNG
@@ -37,6 +41,10 @@ const PRODUCTS = [
   },
   { id: "rechajem", url: "https://rechajem.com" },
   { id: "revokonek", url: "https://www.revokonek.com" },
+  // Interfaces and logo only. Relasyonm's home page uses AI-generated photos, and CashLakay's
+  // shows figures that differ from page to page, so neither is captured whole.
+  { id: "relasyonm", url: "https://relasyonm.com", logoUrl: "https://relasyonm.com/icons/icon-512x512.svg", interfacesOnly: true },
+  { id: "cashlakay", url: "https://app.cashlakay.com", interfacesOnly: true },
 ]
 
 const DEVICES = {
@@ -61,6 +69,88 @@ const HERO_CROPS = {
   rechajem: { left: 0, top: 0, width: 1120, height: 700 },
   revokonek: { left: 140, top: 0, width: 1040, height: 650 },
 }
+
+/**
+ * Product interfaces shown without their marketing page. `contains` finds the smallest
+ * element holding every listed text; `hide` removes overlays that sit on top of it.
+ * All of these are demo data published on the product's own site.
+ */
+const INTERFACES = [
+  {
+    name: "revofin-app",
+    url: "https://revofin.app",
+    contains: ["Customers", "Money", "NEEDS YOU TODAY", "Cash this month"],
+    hide: [["To receive", "To pay"]],
+    scale: 4,
+  },
+  {
+    name: "revofin-pos",
+    url: "https://revofin.app/pos",
+    contains: ["Main register", "Scan barcode", "Subtotal", "Pay $73.44"],
+    scale: 4,
+  },
+  {
+    name: "revokonek-inbox",
+    url: "https://www.revokonek.com",
+    contains: ["Search conversations", "Acme Corp", "Reply to Sarah"],
+    scale: 3,
+  },
+  // The storefront and its categories load after the shell; stop above individual sellers' listings.
+  { name: "revomaket-home", url: "https://revomaket.com", clip: { x: 0, y: 0, width: 1425, height: 760 }, waitFor: "Electronics", scale: 2 },
+  {
+    name: "revomaket-home-mobile",
+    url: "https://revomaket.com",
+    clip: { x: 0, y: 0, width: 375, height: 640 },
+    viewport: { width: 390, height: 844 },
+    waitFor: "Services",
+    scale: 3,
+  },
+  {
+    name: "relasyonm-features",
+    url: "https://relasyonm.com",
+    viewport: { width: 1200, height: 750 },
+    scrollTo: "Votre amour, sécurisé et personnalisé",
+    dismiss: ".btn-dismiss",
+    clip: { x: 0, y: 0, width: 1200, height: 750 },
+    scale: 2,
+  },
+  {
+    name: "relasyonm-signin",
+    url: "https://relasyonm.com/login",
+    viewport: { width: 390, height: 844 },
+    dismiss: ".btn-dismiss",
+    clip: { x: 0, y: 0, width: 390, height: 640 },
+    waitFor: "Connexion",
+    scale: 3,
+  },
+  {
+    name: "cashlakay-wallet",
+    url: "https://app.cashlakay.com/wallet",
+    viewport: { width: 1200, height: 750 },
+    clip: { x: 0, y: 0, width: 1200, height: 750 },
+    waitFor: "Votre portefeuille numérique",
+    scale: 2,
+  },
+  {
+    name: "cashlakay-signin",
+    url: "https://app.cashlakay.com/login",
+    viewport: { width: 390, height: 844 },
+    clip: { x: 0, y: 90, width: 390, height: 664 },
+    waitFor: "Bon retour",
+    scale: 3,
+  },
+]
+
+/**
+ * Rechajem's own App Store screenshots, cropped (px of the 1206x2610 original) to the app
+ * content: no status bar, no in-app browser toolbar.
+ */
+const RECHAJEM_APP_ID = "6784482849"
+const RECHAJEM_SCREENS = [
+  { name: "rechajem-app-home", index: 1, top: 180, bottom: 2520 },
+  { name: "rechajem-app-countries", index: 2, top: 180, bottom: 2520 },
+  { name: "rechajem-app-amount", index: 6, top: 180, bottom: 2340 },
+]
 
 const WEBP_QUALITY = 85
 const RESIZED_WIDTH = 1200
@@ -175,6 +265,82 @@ async function writeHeroCrops(ids) {
   return entries
 }
 
+async function captureInterfaces(ids) {
+  const entries = {}
+  const browser = await chromium.launch({ channel: "chrome", headless: true })
+  try {
+    for (const item of INTERFACES.filter((i) => ids.some((id) => i.name.startsWith(id)))) {
+      const context = await browser.newContext({
+        viewport: item.viewport ?? { width: 1440, height: 900 },
+        deviceScaleFactor: item.scale,
+        locale: "en-US",
+        colorScheme: "light",
+        reducedMotion: "reduce",
+      })
+      const page = await context.newPage()
+      await page.goto(item.url, { waitUntil: "load", timeout: 45000 })
+      if (item.waitFor) await page.getByText(item.waitFor, { exact: true }).first().waitFor({ timeout: 45000 })
+      await page.waitForTimeout(SETTLE_MS)
+      await dismissOverlays(page)
+      if (item.dismiss) await page.locator(item.dismiss).click({ timeout: 5000 }).catch(() => {})
+      if (item.scrollTo) {
+        // Scroll like a visitor would, so sections that reveal on scroll are visible.
+        for (let step = 0; step < 6; step += 1) {
+          await page.mouse.wheel(0, 600)
+          await page.waitForTimeout(300)
+        }
+        await page.evaluate((text) => {
+          const heading = [...document.querySelectorAll("h1, h2, h3")].find((el) => el.textContent.trim() === text)
+          if (!heading) throw new Error(`Heading not found: ${text}`)
+          window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - 50)
+        }, item.scrollTo)
+        await page.waitForTimeout(SETTLE_MS)
+      }
+
+      let png
+      if (item.contains) {
+        const handle = await page.evaluateHandle(({ contains, hide }) => {
+          const smallest = (texts) =>
+            [...document.querySelectorAll("body *")]
+              .filter((el) => el.offsetWidth > 0 && texts.every((t) => el.innerText?.includes(t) || el.querySelector(`[placeholder*="${t}"]`)))
+              .pop()
+          for (const texts of hide ?? []) smallest(texts)?.style.setProperty("visibility", "hidden")
+          return smallest(contains)
+        }, item)
+        const element = handle.asElement()
+        if (!element) throw new Error(`${item.name}: interface not found on ${item.url}`)
+        await element.scrollIntoViewIfNeeded()
+        await page.waitForTimeout(SETTLE_MS)
+        png = await element.screenshot({ type: "png" })
+      } else {
+        png = await page.screenshot({ type: "png", clip: item.clip })
+      }
+      Object.assign(entries, await writeVariant(item.name, png))
+      console.log(JSON.stringify({ interface: item.name }))
+      await context.close()
+    }
+  } finally {
+    await browser.close()
+  }
+
+  if (ids.includes("rechajem")) {
+    const listing = await fetch(`https://itunes.apple.com/lookup?id=${RECHAJEM_APP_ID}`).then((r) => r.json())
+    const urls = listing.results[0].screenshotUrls
+    for (const { name, index, top, bottom } of RECHAJEM_SCREENS) {
+      const source = await fetch(urls[index].replace(/[^/]+$/, "1206x2622bb.png")).then((r) => r.arrayBuffer())
+      const { width } = await sharp(Buffer.from(source)).metadata()
+      const png = await sharp(Buffer.from(source))
+        .extract({ left: 0, top, width, height: bottom - top })
+        .resize(900)
+        .png()
+        .toBuffer()
+      Object.assign(entries, await writeVariant(name, png))
+      console.log(JSON.stringify({ interface: name }))
+    }
+  }
+  return entries
+}
+
 const LOGO_DIR = path.join(OUT_DIR, "logos")
 const LOGO_SIZE = 128
 
@@ -260,6 +426,12 @@ async function main() {
     return
   }
 
+  if (process.argv.includes("--interfaces")) {
+    const interfaces = await captureInterfaces(ids)
+    await writeManifest({ ...(await readExistingManifest()), ...interfaces })
+    return
+  }
+
   if (process.argv.includes("--crops-only")) {
     const manifest = { ...(await readExistingManifest()), ...(await writeHeroCrops(ids)) }
     await writeManifest(manifest)
@@ -273,7 +445,7 @@ async function main() {
 
   try {
     for (const product of PRODUCTS) {
-      if (only && !only.includes(product.id)) continue
+      if (product.interfacesOnly || (only && !only.includes(product.id))) continue
       const locales = [
         { locale: "en-US", suffix: "" },
         ...(product.extraLocales ?? []).map((locale) => ({ locale, suffix: `-${locale.toLowerCase().replace("-", "")}` })),

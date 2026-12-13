@@ -1,21 +1,26 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
+import { REVOSSO_LOGO_PATH } from "@/lib/brand"
 import { SITE_TITLE } from "@/lib/site"
 
 export const alt = SITE_TITLE
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-/** Dark theme tokens (see `--rv-*` in app/globals.css). */
+/** Light theme tokens (see `--rv-*` in app/globals.css). */
 const COLORS = {
-  bg: "#111729",
-  border: "#2B3448",
-  text: "#EEF1F7",
-  muted: "#A3ACBF",
-  accentFill: "#2F6BEA",
-  onAccent: "#FFFFFF",
+  tint: "#EAF4FF",
+  tintStrong: "#D4E6F8",
+  text: "#152A43",
+  muted: "#506279",
+  accent: "#2868AA",
 }
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logo = await readFile(join(process.cwd(), "public", REVOSSO_LOGO_PATH))
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
+
   return new ImageResponse(
     (
       <div
@@ -25,53 +30,26 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 80px",
-          background: COLORS.bg,
+          padding: "68px 80px",
+          background: `linear-gradient(168deg, ${COLORS.tint} 62%, ${COLORS.tintStrong} 62.1%)`,
           color: COLORS.text,
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 6,
-              background: COLORS.accentFill,
-              color: COLORS.onAccent,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 22,
-              fontWeight: 600,
-            }}
-          >
-            {"</>"}
-          </div>
-          <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: 5 }}>REVOSSO</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser */}
+          <img src={logoSrc} alt="" width={64} height={64} style={{ borderRadius: 12 }} />
+          <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>Revosso</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 20, color: COLORS.muted, fontWeight: 500, letterSpacing: 2, textTransform: "uppercase" }}>
-            Software company
-          </div>
-          <div style={{ fontSize: 62, fontWeight: 600, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
-            A software company that builds for clients, and runs its own.
-          </div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 700, lineHeight: 1.08, letterSpacing: -4 }}>
+          <div>We build digital products.</div>
+          <div style={{ color: COLORS.accent }}>And we make them work.</div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderTop: `1px solid ${COLORS.border}`,
-            paddingTop: 24,
-            fontSize: 22,
-            color: COLORS.muted,
-          }}
-        >
-          <div style={{ display: "flex" }}>Revofin · RevoMaket · Rechajem · Revokonek</div>
-          <div style={{ display: "flex" }}>revosso.com</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: COLORS.muted }}>
+          <div style={{ display: "flex" }}>Revofin, RevoMaket, Rechajem, Revokonek</div>
+          <div style={{ display: "flex", color: COLORS.text, fontWeight: 600 }}>revosso.com</div>
         </div>
       </div>
     ),

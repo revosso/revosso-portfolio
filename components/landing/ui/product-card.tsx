@@ -1,9 +1,9 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import type { Product } from "@/content/products"
 import type { LandingLocale } from "@/lib/landing-locale"
 import { cn } from "@/lib/utils"
-import { BrowserFrame, Screenshot } from "@/components/landing/ui/media"
 
 type ProductCardProps = {
   product: Product
@@ -11,22 +11,19 @@ type ProductCardProps = {
   learnMore: string
   /** "Learn more about {name}"; gives each link a unique accessible name. */
   learnMoreAbout: string
-  sizes: string
   headingLevel?: "h2" | "h3"
   className?: string
 }
 
 /** Whole card is one link to the product page; the visible "Learn more" is decorative. */
-export function ProductCard({ product, locale, learnMore, learnMoreAbout, sizes, headingLevel = "h3", className }: ProductCardProps) {
+export function ProductCard({ product, locale, learnMore, learnMoreAbout, headingLevel = "h3", className }: ProductCardProps) {
   const copy = product.copy[locale]
   const Heading = headingLevel
 
   return (
-    <article className={cn("group relative flex flex-col", className)}>
-      <BrowserFrame host={product.host} className="transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-        <Screenshot shot={product.shots.hero} alt={copy.alt.desktop} sizes={sizes} />
-      </BrowserFrame>
-      <Heading className="rv-h3 mt-5">
+    <article className={cn("group relative flex flex-col rounded-rv-frame border border-rv-border p-5 transition-colors hover:bg-rv-tint", className)}>
+      <Image src={product.logo} alt="" width={40} height={40} className="size-10 rounded-rv border border-rv-border bg-rv-logo-tile object-contain" />
+      <Heading className="rv-h3 mt-4">
         <Link
           href={`/products/${product.slug}`}
           aria-label={learnMoreAbout.replace("{name}", product.name)}

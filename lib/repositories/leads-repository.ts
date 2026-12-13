@@ -1,6 +1,6 @@
 import { db } from "../db"
 import { leads, type NewLead, type Lead } from "../schema"
-import { desc, eq } from "drizzle-orm"
+import { and, desc, eq, gt } from "drizzle-orm"
 
 
 /**

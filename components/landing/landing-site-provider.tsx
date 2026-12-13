@@ -32,6 +32,14 @@ export function LandingSiteProvider({ locale, children }: LandingSiteProviderPro
     })
   }, [resolvedTheme])
 
+  // The root layout is static and shared with the admin area, so it always says `lang="en"`.
+  useEffect(() => {
+    document.documentElement.lang = locale
+    return () => {
+      document.documentElement.lang = "en"
+    }
+  }, [locale])
+
   // Visitors who picked a language before the cookie existed only have it in localStorage.
   useEffect(() => {
     if (readLandingLocaleCookie()) return

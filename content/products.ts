@@ -1,19 +1,20 @@
 /**
- * Revosso's own products. Features, audiences and sub-products are taken from
+ * Revosso's own products. Software built for
+ * clients lives in `content/client-projects.ts`. Features, audiences and sub-products are taken from
  * each product's live site; nothing here is invented. Brand names stay untranslated.
  */
 import type { LandingLocale } from "@/lib/landing-locale"
 import type { PlatformScreenshotKey } from "@/lib/platform-screenshots"
 
-export type ProductSlug = "revofin" | "revomaket" | "rechajem" | "revokonek"
+export type ProductSlug = "revofin" | "revomaket" | "rechajem" | "revokonek" | "relasyonm"
 
 /** Mega-menu categories; labels are translated in `megaMenu.categories`. */
-export const PRODUCT_CATEGORIES = ["business", "commerce", "payments", "communication"] as const
+export const PRODUCT_CATEGORIES = ["business", "commerce", "payments", "communication", "community"] as const
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
 
 type ProductCopy = {
   tagline: string
-  /** Card text in the Products mega-menu (max two lines). */
+  /** Short description in the Products menu and the portfolio cards. */
   menuDescription: string
   overview: string
   /** Six items, from the live site. */
@@ -21,7 +22,8 @@ type ProductCopy = {
   audience: string[]
   /** Empty when the product site isn't limited to one language. */
   languageNote: string
-  alt: { desktop: string; mobile: string }
+  /** `desktop` is the live site. `preview` is the product's small view in the portfolio, when that shows an interface. */
+  alt: { desktop: string; preview?: string }
   seo: { title: string; description: string }
 }
 
@@ -43,11 +45,11 @@ export type Product = {
   logo: string
   status: "live"
   /** BCP 47 language(s) of the live site, for structured data. */
-  siteLanguage: string
+  siteLanguage: string | string[]
   /** schema.org `applicationCategory`. */
   schemaCategory: string
   operatingSystem: string
-  shots: { desktop: PlatformScreenshotKey; mobile: PlatformScreenshotKey; hero: PlatformScreenshotKey }
+  shots: { desktop: PlatformScreenshotKey; hero: PlatformScreenshotKey }
   subProducts?: SubProduct[]
   copy: Record<LandingLocale, ProductCopy>
 }
@@ -61,10 +63,10 @@ export const PRODUCTS: readonly Product[] = [
     category: "business",
     logo: "/platforms/logos/revofin.png",
     status: "live",
-    siteLanguage: "pt-BR",
+    siteLanguage: ["en", "fr", "pt-BR", "es"],
     schemaCategory: "BusinessApplication",
     operatingSystem: "Web",
-    shots: { desktop: "revofin-desktop", mobile: "revofin-mobile", hero: "revofin-hero" },
+    shots: { desktop: "revofin-desktop", hero: "revofin-hero" },
     subProducts: [
       {
         name: "Revofin Business",
@@ -115,11 +117,10 @@ export const PRODUCTS: readonly Product[] = [
           "A cash position showing what you are owed, what you owe and what needs attention",
         ],
         audience: ["Freelancers to factories", "Shops, restaurants and service businesses"],
-        languageNote: "The Revofin site is in Portuguese (Brazil).",
+        languageNote: "",
         alt: {
           desktop:
-            "Revofin homepage in Portuguese: the headline “Tudo o que você precisa para administrar seu negócio” next to a demo dashboard with overdue invoices, revenue, expenses and profit.",
-          mobile: "Revofin homepage on a phone, with sign-up buttons and a picker for the type of business.",
+            "Revofin homepage: the headline “Manage your business. All in one place.” next to a demo dashboard with available cash, revenue, expenses and profit.",
         },
         seo: {
           title: "Revofin: business management software",
@@ -141,11 +142,10 @@ export const PRODUCTS: readonly Product[] = [
           "Une position de trésorerie : ce qu’on vous doit, ce que vous devez et ce qui demande votre attention",
         ],
         audience: ["Des indépendants aux usines", "Commerces, restaurants et entreprises de services"],
-        languageNote: "Le site de Revofin est en portugais (Brésil).",
+        languageNote: "",
         alt: {
           desktop:
-            "Page d’accueil de Revofin en portugais : le titre « Tudo o que você precisa para administrar seu negócio » à côté d’un tableau de bord de démonstration avec factures en retard, chiffre d’affaires, dépenses et bénéfice.",
-          mobile: "Page d’accueil de Revofin sur téléphone, avec les boutons d’inscription et un choix du type d’activité.",
+            "Page d’accueil de Revofin en anglais : le titre « Manage your business. All in one place. » à côté d’un tableau de bord de démonstration avec trésorerie, chiffre d’affaires, dépenses et bénéfice.",
         },
         seo: {
           title: "Revofin : logiciel de gestion d’entreprise",
@@ -167,11 +167,10 @@ export const PRODUCTS: readonly Product[] = [
           "Uma posição de caixa com o que lhe devem, o que você deve e o que precisa de atenção",
         ],
         audience: ["Do autônomo à fábrica", "Lojas, restaurantes e empresas de serviços"],
-        languageNote: "O site do Revofin está em português (Brasil).",
+        languageNote: "",
         alt: {
           desktop:
-            "Página inicial do Revofin: o título “Tudo o que você precisa para administrar seu negócio” ao lado de um painel de demonstração com faturas vencidas, receita, despesas e lucro.",
-          mobile: "Página inicial do Revofin no celular, com os botões de cadastro e a escolha do tipo de negócio.",
+            "Página inicial do Revofin em inglês: o título “Manage your business. All in one place.” ao lado de um painel de demonstração com caixa, receita, despesas e lucro.",
         },
         seo: {
           title: "Revofin: software de gestão empresarial",
@@ -193,11 +192,10 @@ export const PRODUCTS: readonly Product[] = [
           "Una posición de caja con lo que te deben, lo que debes y lo que necesita atención",
         ],
         audience: ["Desde autónomos hasta fábricas", "Tiendas, restaurantes y empresas de servicios"],
-        languageNote: "El sitio de Revofin está en portugués (Brasil).",
+        languageNote: "",
         alt: {
           desktop:
-            "Página de inicio de Revofin en portugués: el titular «Tudo o que você precisa para administrar seu negócio» junto a un panel de demostración con facturas vencidas, ingresos, gastos y beneficio.",
-          mobile: "Página de inicio de Revofin en el móvil, con botones de registro y un selector del tipo de negocio.",
+            "Página de inicio de Revofin en inglés: el titular «Manage your business. All in one place.» junto a un panel de demostración con caja, ingresos, gastos y beneficio.",
         },
         seo: {
           title: "Revofin: software de gestión empresarial",
@@ -218,7 +216,7 @@ export const PRODUCTS: readonly Product[] = [
     siteLanguage: "en",
     schemaCategory: "ShoppingApplication",
     operatingSystem: "Web",
-    shots: { desktop: "revomaket-desktop", mobile: "revomaket-mobile", hero: "revomaket-hero" },
+    shots: { desktop: "revomaket-desktop", hero: "revomaket-hero" },
     copy: {
       en: {
         tagline: "A global marketplace connecting buyers with independent sellers worldwide.",
@@ -238,7 +236,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "RevoMaket homepage: the headline “Sell. Connect. Grow.” over product photos, a search bar, and category filters below.",
-          mobile: "RevoMaket homepage on a phone, with the “Explore products” button and the first category filters.",
+          preview: "The RevoMaket storefront, with its headline and an “Explore products” button.",
         },
         seo: {
           title: "RevoMaket: online marketplace for independent sellers",
@@ -264,7 +262,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Page d’accueil de RevoMaket : le titre « Sell. Connect. Grow. » sur des photos de produits, une barre de recherche et des filtres de catégories.",
-          mobile: "Page d’accueil de RevoMaket sur téléphone, avec le bouton « Explore products » et les premiers filtres de catégories.",
+          preview: "La vitrine de RevoMaket, avec son titre et un bouton « Explore products ».",
         },
         seo: {
           title: "RevoMaket : place de marché pour vendeurs indépendants",
@@ -290,7 +288,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página inicial do RevoMaket: o título “Sell. Connect. Grow.” sobre fotos de produtos, uma barra de busca e filtros de categoria.",
-          mobile: "Página inicial do RevoMaket no celular, com o botão “Explore products” e os primeiros filtros de categoria.",
+          preview: "A vitrine do RevoMaket, com o título e o botão “Explore products”.",
         },
         seo: {
           title: "RevoMaket: marketplace para vendedores independentes",
@@ -316,7 +314,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página de inicio de RevoMaket: el titular «Sell. Connect. Grow.» sobre fotos de productos, una barra de búsqueda y filtros de categoría.",
-          mobile: "Página de inicio de RevoMaket en el móvil, con el botón «Explore products» y los primeros filtros de categoría.",
+          preview: "El escaparate de RevoMaket, con su titular y un botón «Explore products».",
         },
         seo: {
           title: "RevoMaket: marketplace para vendedores independientes",
@@ -337,7 +335,7 @@ export const PRODUCTS: readonly Product[] = [
     siteLanguage: "en",
     schemaCategory: "FinanceApplication",
     operatingSystem: "Web, iOS, Android",
-    shots: { desktop: "rechajem-desktop", mobile: "rechajem-mobile", hero: "rechajem-hero" },
+    shots: { desktop: "rechajem-desktop", hero: "rechajem-hero" },
     copy: {
       en: {
         tagline: "Mobile top-up made easy.",
@@ -357,7 +355,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Rechajem homepage: the headline “Top-up any phone, anywhere in the world”, App Store and Google Play buttons, and a list of supported countries.",
-          mobile: "Rechajem homepage on a phone, with app download buttons and country shortcuts.",
+          preview: "The Rechajem app home screen, with the balance and the top-up shortcuts.",
         },
         seo: {
           title: "Rechajem: mobile top-up made easy",
@@ -383,7 +381,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Page d’accueil de Rechajem : le titre « Top-up any phone, anywhere in the world », les boutons App Store et Google Play et une liste de pays desservis.",
-          mobile: "Page d’accueil de Rechajem sur téléphone, avec les boutons de téléchargement et des raccourcis par pays.",
+          preview: "L’écran d’accueil de l’application Rechajem, avec le solde et les raccourcis de recharge.",
         },
         seo: {
           title: "Rechajem : la recharge mobile, simplement",
@@ -409,7 +407,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página inicial do Rechajem: o título “Top-up any phone, anywhere in the world”, botões da App Store e do Google Play e uma lista de países atendidos.",
-          mobile: "Página inicial do Rechajem no celular, com botões de download e atalhos por país.",
+          preview: "A tela inicial do aplicativo Rechajem, com o saldo e os atalhos de recarga.",
         },
         seo: {
           title: "Rechajem: recarga de celular sem complicação",
@@ -435,7 +433,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página de inicio de Rechajem: el titular «Top-up any phone, anywhere in the world», botones de App Store y Google Play y una lista de países disponibles.",
-          mobile: "Página de inicio de Rechajem en el móvil, con botones de descarga y accesos por país.",
+          preview: "La pantalla de inicio de la app Rechajem, con el saldo y los accesos de recarga.",
         },
         seo: {
           title: "Rechajem: recargas móviles sin complicaciones",
@@ -456,7 +454,7 @@ export const PRODUCTS: readonly Product[] = [
     siteLanguage: "en",
     schemaCategory: "CommunicationApplication",
     operatingSystem: "Web",
-    shots: { desktop: "revokonek-desktop", mobile: "revokonek-mobile", hero: "revokonek-hero" },
+    shots: { desktop: "revokonek-desktop", hero: "revokonek-hero" },
     copy: {
       en: {
         tagline: "A customer communication platform: every conversation in one shared inbox.",
@@ -476,7 +474,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Revokonek homepage: the headline “Manage every customer conversation from a single workspace” above a row of supported channels.",
-          mobile: "Revokonek homepage on a phone, with the headline, channel list and “Start free” button.",
+          preview: "The Revokonek shared inbox, with customer conversations listed next to an open chat.",
         },
         seo: {
           title: "Revokonek: customer communication platform",
@@ -502,7 +500,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Page d’accueil de Revokonek : le titre « Manage every customer conversation from a single workspace » au-dessus d’une rangée de canaux pris en charge.",
-          mobile: "Page d’accueil de Revokonek sur téléphone, avec le titre, la liste des canaux et le bouton « Start free ».",
+          preview: "La boîte de réception partagée de Revokonek, avec les conversations clients à côté d’un échange ouvert.",
         },
         seo: {
           title: "Revokonek : plateforme de communication client",
@@ -528,7 +526,7 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página inicial do Revokonek: o título “Manage every customer conversation from a single workspace” acima de uma fileira de canais suportados.",
-          mobile: "Página inicial do Revokonek no celular, com o título, a lista de canais e o botão “Start free”.",
+          preview: "A caixa de entrada compartilhada do Revokonek, com as conversas de clientes ao lado de um chat aberto.",
         },
         seo: {
           title: "Revokonek: plataforma de comunicação com clientes",
@@ -554,12 +552,140 @@ export const PRODUCTS: readonly Product[] = [
         alt: {
           desktop:
             "Página de inicio de Revokonek: el titular «Manage every customer conversation from a single workspace» sobre una fila de canales compatibles.",
-          mobile: "Página de inicio de Revokonek en el móvil, con el titular, la lista de canales y el botón «Start free».",
+          preview: "La bandeja compartida de Revokonek, con las conversaciones de clientes junto a un chat abierto.",
         },
         seo: {
           title: "Revokonek: plataforma de comunicación con clientes",
           description:
             "Revokonek reúne las conversaciones con clientes en una bandeja compartida, con asignaciones, notas internas, historial y métricas. Construido y operado por Revosso.",
+        },
+      },
+    },
+  },
+  {
+    slug: "relasyonm",
+    name: "Relasyonm",
+    url: "https://relasyonm.com/",
+    host: "relasyonm.com",
+    category: "community",
+    logo: "/platforms/logos/relasyonm.png",
+    status: "live",
+    siteLanguage: "fr",
+    schemaCategory: "SocialNetworkingApplication",
+    operatingSystem: "Web",
+    // The home page is not shown: its photos are AI-generated.
+    shots: { desktop: "relasyonm-features", hero: "relasyonm-features" },
+    copy: {
+      en: {
+        tagline: "A dating app for Haitians around the world.",
+        menuDescription: "A dating app for Haitian singles, at home and in the diaspora.",
+        overview:
+          "Relasyonm is a dating app for Haitian singles, in Haiti and in the diaspora. It matches people by their cultural preferences and interests, and gives them a private place to talk.",
+        features: [
+          "Meet Haitians in Haiti, the United States, Canada and elsewhere",
+          "Matching based on cultural preferences and interests",
+          "Private conversations",
+          "Profiles with name, gender and date of birth",
+          "Made for phones first, with an install option from the browser",
+          "Light and dark themes",
+        ],
+        audience: [
+          "Haitian singles in Haiti",
+          "The Haitian diaspora",
+        ],
+        languageNote: "Relasyonm’s interface is in French.",
+        alt: {
+          desktop:
+            "Relasyonm’s feature overview, in French: worldwide community, security, simple interface, matching, mobile use and lasting relationships.",
+        },
+        seo: {
+          title: "Relasyonm: dating app for Haitians worldwide",
+          description:
+            "Relasyonm is a dating app for Haitian singles, in Haiti and in the diaspora. Built and operated by Revosso.",
+        },
+      },
+      fr: {
+        tagline: "Une application de rencontre pour les Haïtiens du monde entier.",
+        menuDescription: "Une application de rencontre pour les célibataires haïtiens, au pays et dans la diaspora.",
+        overview:
+          "Relasyonm est une application de rencontre pour les célibataires haïtiens, en Haïti et dans la diaspora. Elle rapproche les personnes selon leurs préférences culturelles et leurs centres d’intérêt, et leur offre un espace privé pour discuter.",
+        features: [
+          "Rencontrez des Haïtiens en Haïti, aux États-Unis, au Canada et ailleurs",
+          "Des rencontres selon les préférences culturelles et les centres d’intérêt",
+          "Des conversations privées",
+          "Des profils avec nom, genre et date de naissance",
+          "Pensée d’abord pour le téléphone, avec installation depuis le navigateur",
+          "Thèmes clair et sombre",
+        ],
+        audience: [
+          "Célibataires en Haïti",
+          "Diaspora haïtienne",
+        ],
+        languageNote: "",
+        alt: {
+          desktop:
+            "La présentation de Relasyonm : communauté mondiale, sécurité, interface simple, mise en relation, usage mobile et relations durables.",
+        },
+        seo: {
+          title: "Relasyonm : application de rencontre haïtienne",
+          description:
+            "Relasyonm est une application de rencontre pour les célibataires haïtiens, en Haïti et dans la diaspora. Construite et exploitée par Revosso.",
+        },
+      },
+      "pt-BR": {
+        tagline: "Um aplicativo de namoro para haitianos no mundo todo.",
+        menuDescription: "Um aplicativo de namoro para solteiros haitianos, no país e na diáspora.",
+        overview:
+          "O Relasyonm é um aplicativo de namoro para solteiros haitianos, no Haiti e na diáspora. Ele aproxima as pessoas por preferências culturais e interesses e oferece um espaço privado para conversar.",
+        features: [
+          "Conheça haitianos no Haiti, nos Estados Unidos, no Canadá e em outros países",
+          "Combinações por preferências culturais e interesses",
+          "Conversas privadas",
+          "Perfis com nome, gênero e data de nascimento",
+          "Pensado primeiro para o celular, com instalação pelo navegador",
+          "Temas claro e escuro",
+        ],
+        audience: [
+          "Solteiros no Haiti",
+          "Diáspora haitiana",
+        ],
+        languageNote: "A interface do Relasyonm está em francês.",
+        alt: {
+          desktop:
+            "A apresentação do Relasyonm, em francês: comunidade mundial, segurança, interface simples, combinações, uso no celular e relações duradouras.",
+        },
+        seo: {
+          title: "Relasyonm: aplicativo de namoro para haitianos",
+          description:
+            "O Relasyonm é um aplicativo de namoro para solteiros haitianos, no Haiti e na diáspora. Construído e operado pela Revosso.",
+        },
+      },
+      es: {
+        tagline: "Una app de citas para haitianos de todo el mundo.",
+        menuDescription: "Una app de citas para solteros haitianos, en el país y en la diáspora.",
+        overview:
+          "Relasyonm es una app de citas para solteros haitianos, en Haití y en la diáspora. Conecta a las personas según sus preferencias culturales e intereses y les ofrece un espacio privado para conversar.",
+        features: [
+          "Conoce a haitianos en Haití, Estados Unidos, Canadá y otros países",
+          "Afinidad según preferencias culturales e intereses",
+          "Conversaciones privadas",
+          "Perfiles con nombre, género y fecha de nacimiento",
+          "Pensada primero para el móvil, con instalación desde el navegador",
+          "Temas claro y oscuro",
+        ],
+        audience: [
+          "Solteros en Haití",
+          "Diáspora haitiana",
+        ],
+        languageNote: "La interfaz de Relasyonm está en francés.",
+        alt: {
+          desktop:
+            "La presentación de Relasyonm, en francés: comunidad mundial, seguridad, interfaz sencilla, afinidad, uso móvil y relaciones duraderas.",
+        },
+        seo: {
+          title: "Relasyonm: app de citas para haitianos",
+          description:
+            "Relasyonm es una app de citas para solteros haitianos, en Haití y en la diáspora. Creada y operada por Revosso.",
         },
       },
     },

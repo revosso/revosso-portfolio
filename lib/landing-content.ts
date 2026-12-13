@@ -54,3 +54,6 @@ export const CONTACT_NEEDS = {
 } as const
 
 export type ContactNeed = keyof typeof CONTACT_NEEDS
+
+/** Window event that preselects a need in the contact form; `detail` is a `ContactNeed`. */
+export const CONTACT_NEED_EVENT = "revosso:contact-need"
