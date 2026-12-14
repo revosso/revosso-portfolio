@@ -132,8 +132,8 @@ export const landingEn = {
     },
   },
   clientProjects: {
-    title: "A client project",
-    intro: "An example of software we built for a client. The platform belongs to the client.",
+    title: "Client projects",
+    intro: "Software platforms built for clients, distinct from the products Revosso builds and operates.",
     tag: "Client project",
   },
   capabilities: {
