@@ -18,7 +18,7 @@ export function LandingFooter({ copy, services, a11y }: LandingFooterProps) {
   const columns = [
     {
       title: copy.servicesTitle,
-      links: SERVICE_IDS.map((id) => ({ label: services[id].name, href: "/#services" })),
+      links: SERVICE_IDS.map((id) => ({ label: services[id].name, href: "/services" })),
     },
     {
       title: copy.productsTitle,
