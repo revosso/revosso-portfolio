@@ -49,6 +49,44 @@ export default async function AboutPage() {
           </Container>
         </section>
 
+        <section aria-labelledby="identity-heading" className="rv-section bg-rv-tint">
+          <Container>
+            <SectionHeader
+              id="identity-heading"
+              eyebrow={page.identity.eyebrow}
+              title={page.identity.title}
+            />
+            <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-6">
+              <article className="rv-ink rounded-rv-frame p-6 sm:p-8 lg:p-10">
+                <p className="rv-eyebrow">{page.identity.missionLabel}</p>
+                <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.02em] sm:text-2xl">
+                  {page.identity.mission}
+                </p>
+              </article>
+              <article className="rounded-rv-frame border border-rv-border bg-rv-surface p-6 sm:p-8 lg:p-10">
+                <p className="rv-eyebrow">{page.identity.visionLabel}</p>
+                <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.02em] sm:text-2xl">
+                  {page.identity.vision}
+                </p>
+              </article>
+            </div>
+            <div className="mt-12 md:mt-16">
+              <h3 className="rv-h3">{page.identity.commitmentsTitle}</h3>
+              <dl className="mt-5 grid gap-x-10 md:grid-cols-2">
+                {page.identity.commitments.map((item, index) => (
+                  <div key={item.title} className="border-t border-rv-border py-5">
+                    <dt className="flex items-baseline gap-3 font-semibold">
+                      <span className="rv-eyebrow">{String(index + 1).padStart(2, "0")}</span>
+                      {item.title}
+                    </dt>
+                    <dd className="mt-2 text-rv-muted">{item.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Container>
+        </section>
+
         <section aria-labelledby="sides-heading" className="rv-section bg-rv-tint">
           <Container className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] md:items-center lg:gap-20">
             <Photo
