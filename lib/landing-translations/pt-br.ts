@@ -43,7 +43,7 @@ export const landingPtBR = {
     titleRun: "Desenvolvido, implantado e mantido.",
     subtitle: "A Revosso é uma empresa de tecnologia que desenvolve software sob medida, implanta e hospeda plataformas existentes e mantém esses sistemas ao longo do tempo. Também desenvolvemos e operamos nossos próprios produtos digitais.",
     primaryCta: "Iniciar um projeto",
-    secondaryCta: "Conhecer nossos produtos",
+    secondaryCta: "Conhecer nossos serviços",
     showcaseLabel: "Dois produtos construídos e operados pela Revosso: o painel do Revofin em um notebook e o aplicativo Rechajem em um celular.",
   },
   about: { factsLabel: "Dados da empresa", facts: { founded: "Fundação", team: "Equipe" } },
