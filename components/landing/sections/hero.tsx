@@ -9,7 +9,7 @@ type HeroSectionProps = {
   copy: LandingLocaleMessages["hero"]
 }
 
-export function HeroSection({ copy, categories }: HeroSectionProps) {
+export function HeroSection({ copy }: HeroSectionProps) {
   return (
     <>
       <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden bg-rv-tint">
