@@ -72,6 +72,26 @@ export default async function AboutPage() {
           </Container>
         </section>
 
+        <section aria-labelledby="engineering-heading" className="rv-section">
+          <Container>
+            <SectionHeader
+              id="engineering-heading"
+              eyebrow={page.engineering.eyebrow}
+              title={page.engineering.title}
+              intro={page.engineering.intro}
+            />
+            <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 lg:gap-6">
+              {page.engineering.items.map((item) => (
+                <article key={item.title} className="rounded-rv-frame border border-rv-border p-6 sm:p-8">
+                  <h3 className="rv-h3">{item.title}</h3>
+                  <p className="mt-3 text-rv-muted">{item.body}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-8 max-w-3xl text-rv-muted">{page.engineering.closing}</p>
+          </Container>
+        </section>
+
         <section aria-labelledby="about-services-heading" className="rv-section">
           <Container>
             <SectionHeader id="about-services-heading" title={page.servicesTitle} intro={copy.services.intro} />
