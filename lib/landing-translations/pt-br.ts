@@ -39,9 +39,9 @@ export const landingPtBR = {
     subProductsLabel: "Produtos {name}",
   },
   hero: {
-    titleBuild: "Criamos produtos digitais.",
-    titleRun: "E fazemos eles funcionarem.",
-    subtitle: "Do software sob medida a produtos que atendem empresas reais, desenhamos, construímos e operamos tecnologia que faz negócios avançarem.",
+    titleBuild: "Software para o seu negócio.",
+    titleRun: "Desenvolvido, implantado e mantido.",
+    subtitle: "A Revosso é uma empresa de tecnologia que desenvolve software sob medida, implanta e hospeda plataformas existentes e mantém esses sistemas ao longo do tempo. Também desenvolvemos e operamos nossos próprios produtos digitais.",
     primaryCta: "Iniciar um projeto",
     secondaryCta: "Conhecer nossos produtos",
     showcaseLabel: "Dois produtos construídos e operados pela Revosso: o painel do Revofin em um notebook e o aplicativo Rechajem em um celular.",
@@ -49,26 +49,20 @@ export const landingPtBR = {
   },
   about: { factsLabel: "Dados da empresa", facts: { founded: "Fundação", team: "Equipe" } },
   positioning: {
-    title: "Mais do que desenvolvimento de software. Construímos e operamos negócios digitais.",
-    clientsTitle: "Soluções de software",
-    clientsBody: "Ajudamos empresas a desenhar, construir e evoluir soluções digitais que resolvem problemas reais.",
-    clientsItems: [
-      "Plataformas sob medida",
-      "Aplicações de negócio",
-      "Integrações",
-      "Arquitetura de software",
-      "Soluções em nuvem",
-    ],
-    clientsLink: "Nossos serviços",
+    title: "Uma empresa de tecnologia para o software que seu negócio precisa — e para os produtos que criamos.",
+    clientsTitle: "Serviços de software para o seu negócio",
+    clientsBody: "Desenvolvemos software sob medida, implantamos e hospedamos plataformas que você já possui e fazemos a manutenção e a evolução dos sistemas essenciais para o seu negócio. Você pode começar com uma ideia ou trazer uma plataforma existente.",
+    clientsItems: ["Desenvolvimento sob medida", "Implantação e hospedagem", "Manutenção e suporte", "APIs e integrações", "Arquitetura e consultoria"],
+    clientsLink: "Conheça nossos serviços",
     clientsWorkLink: "Ver projetos de clientes",
     productsTitle: "Nossos próprios produtos",
-    productsBody: "Desenvolvemos e operamos produtos digitais pensados para necessidades reais do mercado.",
-    productsLink: "Conhecer nossos produtos",
-    bridge: "Uma só equipe faz as duas coisas. O que aprendemos operando nossos produtos vai para o software que construímos para você.",
+    productsBody: "Também desenvolvemos, hospedamos e operamos nossos próprios produtos digitais, atendendo usuários reais e necessidades do mercado.",
+    productsLink: "Conheça nossos produtos",
+    bridge: "Os serviços para clientes e nossos próprios produtos são duas frentes distintas da Revosso. A mesma equipe de engenharia constrói e opera ambos; a experiência com produtos reais fortalece o trabalho que fazemos para os clientes.",
   },
   services: {
-    title: "Engenharia que transforma ideias em software confiável.",
-    intro: "Para uma primeira versão ou para uma versão melhor do que você já usa.",
+    title: "Desenvolvemos, implantamos e mantemos seu software.",
+    intro: "De um novo software sob medida à implantação, hospedagem e manutenção de uma plataforma que sua empresa já utiliza.",
     features: {
       custom: {
         name: "Desenvolvimento de software sob medida",
@@ -88,7 +82,7 @@ export const landingPtBR = {
       },
       cloud: {
         name: "Nuvem e DevOps",
-        description: "Publicar vira rotina, em uma infraestrutura monitorada e com backup.",
+        description: "Implantamos e operamos seu software em uma infraestrutura monitorada e com backups, com publicações confiáveis e suporte contínuo.",
       },
       modernization: {
         name: "Modernização e consultoria técnica",
@@ -110,8 +104,8 @@ export const landingPtBR = {
       design: { name: "Design UI/UX", description: "Design de interface e de experiência para sites, plataformas e apps." },
       email: { name: "E-mail marketing", description: "Campanhas de e-mail e os modelos usados para enviá-las." },
       hosting: {
-        name: "Hospedagem, nuvem e manutenção",
-        description: "Hospedagem e configuração em nuvem, além de atualizações e correções depois do lançamento.",
+        name: "Hospedagem, implantação e manutenção de plataformas",
+        description: "Cuidamos da hospedagem em produção, infraestrutura, atualizações, correções e manutenção contínua de plataformas novas ou existentes.",
       },
     },
   },
@@ -384,7 +378,7 @@ export const landingPtBR = {
     },
   },
   footer: {
-    tagline: "Uma empresa de tecnologia. Construímos software para empresas e operamos nossos próprios produtos.",
+    tagline: "Uma empresa de tecnologia que desenvolve software sob medida, implanta e hospeda plataformas e oferece manutenção e suporte contínuos. Também operamos nossos próprios produtos.",
     productsTitle: "Produtos",
     servicesTitle: "Serviços",
     companyTitle: "Empresa",
@@ -441,9 +435,9 @@ export const landingPtBR = {
   },
   aboutPage: {
     eyebrow: "Sobre",
-    title: "Uma empresa de tecnologia que também opera seus próprios produtos",
+    title: "Desenvolvemos, implantamos e mantemos software para empresas — e operamos nossos próprios produtos.",
     intro:
-      "A Revosso é uma empresa de tecnologia. Construímos para clientes, e construímos e operamos nossos próprios produtos.",
+      "A Revosso ajuda empresas a desenvolver software sob medida, implantar e hospedar plataformas existentes e manter os sistemas dos quais dependem. Também desenvolvemos e operamos nossos próprios produtos digitais.",
     storyTitle: "Dois lados de uma mesma empresa",
     story: [
       "Para clientes, desenhamos e construímos sites, plataformas web, apps e integrações, e podemos hospedá-los e mantê-los depois do lançamento.",
