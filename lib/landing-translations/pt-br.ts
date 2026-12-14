@@ -49,22 +49,16 @@ export const landingPtBR = {
   },
   about: { factsLabel: "Dados da empresa", facts: { founded: "Fundação", team: "Equipe" } },
   positioning: {
-    title: "Mais do que desenvolvimento de software. Construímos e operamos negócios digitais.",
-    clientsTitle: "Soluções de software",
-    clientsBody: "Ajudamos empresas a desenhar, construir e evoluir soluções digitais que resolvem problemas reais.",
-    clientsItems: [
-      "Plataformas sob medida",
-      "Aplicações de negócio",
-      "Integrações",
-      "Arquitetura de software",
-      "Soluções em nuvem",
-    ],
+    title: "Software é o que entregamos. Engenharia é a disciplina por trás dele.",
+    clientsTitle: "Engenharia de software para empresas",
+    clientsBody: "Aplicamos fundamentos da ciência da computação, experiência profissional em desenvolvimento de software e visão sistêmica para projetar e evoluir soluções empresariais.",
+    clientsItems: ["Plataformas sob medida", "Aplicações de negócio", "Arquitetura de sistemas", "APIs e integrações", "Sistemas em nuvem"],
     clientsLink: "Nossos serviços",
     clientsWorkLink: "Ver projetos de clientes",
     productsTitle: "Nossos próprios produtos",
     productsBody: "Desenvolvemos e operamos produtos digitais pensados para necessidades reais do mercado.",
     productsLink: "Conhecer nossos produtos",
-    bridge: "Uma só equipe faz as duas coisas. O que aprendemos operando nossos produtos vai para o software que construímos para você.",
+    bridge: "Nosso trabalho parte de uma verdadeira disciplina de engenharia: entender o problema, raciocinar sobre o sistema, tomar decisões técnicas conscientes e assumir responsabilidade pelo software em produção.",
   },
   services: {
     title: "Engenharia que transforma ideias em software confiável.",
@@ -441,24 +435,23 @@ export const landingPtBR = {
   },
   aboutPage: {
     eyebrow: "Sobre",
-    title: "Uma empresa de tecnologia que também opera seus próprios produtos",
-    intro:
-      "A Revosso é uma empresa de tecnologia. Construímos para clientes, e construímos e operamos nossos próprios produtos.",
-    storyTitle: "Dois lados de uma mesma empresa",
+    title: "Uma empresa de tecnologia fundamentada em engenharia de software",
+    intro: "A Revosso reúne conhecimentos em ciência da computação, experiência profissional em engenharia de software e arquitetura de sistemas para projetar, desenvolver e operar produtos digitais e soluções empresariais.",
+    storyTitle: "Conhecimento de engenharia aplicado na prática",
     story: [
-      "Para clientes, desenhamos e construímos sites, plataformas web, apps e integrações, e podemos hospedá-los e mantê-los depois do lançamento.",
-      "Também operamos cinco produtos nossos: Revofin, RevoMaket, Rechajem, Revokonek e Relasyonm. Somos responsáveis por eles todos os dias, do primeiro desenho aos servidores onde rodam.",
+      "Nosso trabalho se apoia nos fundamentos da ciência da computação e nas disciplinas da engenharia profissional de software. Tratamos software como um sistema: entendemos requisitos, modelamos dados e regras de negócio, projetamos arquiteturas, avaliamos alternativas técnicas e validamos comportamentos — não apenas montamos telas ou conectamos ferramentas.",
+      "Aplicamos essa visão ao ciclo completo do software: desenvolvimento frontend e backend, APIs e integrações, bancos de dados, infraestrutura em nuvem, testes, segurança, implantação e operação contínua. Também desenvolvemos e operamos nossos próprios produtos, onde decisões técnicas encontram usuários reais, fluxos de trabalho reais e as exigências da produção."
     ],
-    sidesTitle: "Como os dois lados se alimentam",
+    sidesTitle: "Uma disciplina de engenharia aplicada",
     sides: [
       {
-        title: "Nossos produtos nos mantêm honestos",
-        body: "Operar software no ar significa lidar com usuários reais, quedas e pedidos de suporte. Essa experiência vai para cada projeto de cliente.",
+        title: "Pensamos no sistema como um todo",
+        body: "Uma interface funcional é apenas uma parte de um produto de software. Também consideramos dados, regras de negócio, integrações, controle de acesso, cenários de falha e necessidades operacionais."
       },
       {
-        title: "O trabalho com clientes nos amplia",
-        body: "Projetos de clientes nos levam a setores e problemas que nossos produtos não cobrem, e o que aprendemos volta para os nossos produtos.",
-      },
+        title: "Assumimos responsabilidade após o lançamento",
+        body: "Construir software não termina quando uma funcionalidade é entregue. Operar nossos próprios produtos nos mantém próximos da manutenção, dos incidentes, das necessidades que mudam e da evolução contínua de sistemas reais."
+      }
     ],
     factsTitle: "Dados da empresa",
     servicesTitle: "O que construímos",
@@ -469,9 +462,8 @@ export const landingPtBR = {
     contactBody: "Conte no que você está trabalhando, ou agende uma conversa grátis de 30 minutos.",
     contactLink: "Fale com a gente",
     seo: {
-      title: "Sobre",
-      description:
-        "A Revosso é uma empresa de tecnologia. Construímos para clientes e operamos nossos próprios produtos.",
+      title: "Sobre a Revosso",
+      description: "Conheça a base da Revosso em ciência da computação, engenharia profissional de software e arquitetura de sistemas, além da experiência no desenvolvimento e operação de produtos digitais."
     },
   },
   careers: {
