@@ -296,11 +296,10 @@ export const landingEn = {
     eyebrow: "FAQ",
     title: "Questions",
     items: [
-      // TODO(verify): confirm the fixed-scope / ongoing engagement wording.
       {
         question: "How much does a project cost?",
         answer:
-          "It depends on scope. After a free 30-minute call we propose a fixed scope or an ongoing engagement, so you know costs up front.",
+          "Pricing depends on scope, complexity and the level of ongoing support required. We discuss the expected work and costs with you before proposing next steps.",
       },
       {
         question: "How long does it take?",
@@ -314,10 +313,9 @@ export const landingEn = {
         question: "Will we own the code?",
         answer: "[Confirm: you own the IP and source code of what we build for you.]",
       },
-      // TODO(verify): confirm NDAs are signed before discovery calls.
       {
         question: "Do you sign NDAs?",
-        answer: "Yes. We are happy to sign one before we discuss your project.",
+        answer: "If your project requires an NDA, let us know before sharing confidential information so we can discuss the appropriate arrangements.",
       },
       {
         question: "Do you provide ongoing support?",
