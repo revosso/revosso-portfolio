@@ -45,7 +45,6 @@ export const landingPtBR = {
     primaryCta: "Iniciar um projeto",
     secondaryCta: "Conhecer nossos produtos",
     showcaseLabel: "Dois produtos construídos e operados pela Revosso: o painel do Revofin em um notebook e o aplicativo Rechajem em um celular.",
-    stripLabel: "Produtos que construímos e operamos",
   },
   about: { factsLabel: "Dados da empresa", facts: { founded: "Fundação", team: "Equipe" } },
   positioning: {
