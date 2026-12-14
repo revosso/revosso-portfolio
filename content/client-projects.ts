@@ -22,10 +22,10 @@ export type ClientProject = {
   name: string
   url: string
   host: string
-  logo: string
+  logo?: string
   /** RGB triplet of the client's brand color, light enough to read on navy. */
   accent: string
-  shot: PlatformScreenshotKey
+  shot?: PlatformScreenshotKey
   copy: Record<LandingLocale, ClientProjectCopy>
 }
 
@@ -64,7 +64,7 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
         alt: "La página de la billetera digital de CashLakay, en francés, con varias divisas, almacenamiento e historial de transacciones.",
       },
     },
-  },,
+  },
   {
     slug: "ana-depot",
     name: "Ana Dépôt",
