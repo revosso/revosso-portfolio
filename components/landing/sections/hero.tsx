@@ -36,9 +36,9 @@ export function HeroSection({ copy }: HeroSectionProps) {
                 {copy.primaryCta}
               </TrackedLink>
               <TrackedLink
-                href="/#platforms"
+                href="/services"
                 event="cta_click"
-                eventProps={{ section: "hero", cta: "see_products" }}
+                eventProps={{ section: "hero", cta: "explore_services" }}
                 className={buttonVariants({ variant: "outline", size: "lg", className: "whitespace-nowrap" })}
               >
                 {copy.secondaryCta}
