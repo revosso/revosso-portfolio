@@ -40,9 +40,9 @@ export const landingEn = {
     subProductsLabel: "{name} products",
   },
   hero: {
-    titleBuild: "We build digital products.",
-    titleRun: "And we make them work.",
-    subtitle: "From custom software to products serving real businesses, we design, build and operate technology that moves businesses forward.",
+    titleBuild: "Software for your business.",
+    titleRun: "Built, deployed and supported.",
+    subtitle: "Revosso is a technology company that builds custom software, deploys and hosts existing platforms, and maintains them over time. We also develop and operate our own digital products.",
     primaryCta: "Start a project",
     secondaryCta: "Explore our products",
     showcaseLabel: "Two products built and operated by Revosso: the Revofin dashboard on a laptop and the Rechajem app on a phone.",
@@ -50,20 +50,20 @@ export const landingEn = {
   },
   about: { factsLabel: "Company facts", facts: { founded: "Founded", team: "Team" } },
   positioning: {
-    title: "More than software development. We build and operate digital businesses.",
-    clientsTitle: "Software solutions",
-    clientsBody: "We help businesses design, build and evolve digital solutions that solve real problems.",
-    clientsItems: ["Custom platforms", "Business applications", "Integrations", "Software architecture", "Cloud solutions"],
-    clientsLink: "Our services",
+    title: "A technology company for the software you need — and the products we build.",
+    clientsTitle: "Software services for your business",
+    clientsBody: "We build custom software, deploy and host platforms you already have, and maintain and improve the systems your business relies on. Start with an idea or bring us an existing platform.",
+    clientsItems: ["Custom software development", "Deployment and hosting", "Maintenance and support", "APIs and integrations", "Architecture and consulting"],
+    clientsLink: "Explore our services",
     clientsWorkLink: "See client projects",
     productsTitle: "Our own products",
-    productsBody: "We develop and operate digital products designed to address real market needs.",
+    productsBody: "We also develop, host and operate our own digital products, serving real users and business needs.",
     productsLink: "Explore our products",
-    bridge: "One team does both. What we learn running our own products goes into the software we build for you.",
+    bridge: "Client services and our own products are two distinct parts of Revosso. Both are built and operated by the same engineering team, so the experience we gain from running real products strengthens the work we do for clients.",
   },
   services: {
-    title: "Engineering that turns ideas into reliable software.",
-    intro: "Whether you need a first version or a better version of what you already run.",
+    title: "Build, deploy and keep your software running.",
+    intro: "From a new custom build to deploying, hosting and maintaining a platform your business already uses.",
     features: {
       custom: {
         name: "Custom software development",
@@ -83,7 +83,7 @@ export const landingEn = {
       },
       cloud: {
         name: "Cloud and DevOps",
-        description: "Releases become routine, on infrastructure that is monitored and backed up.",
+        description: "We deploy and operate your software on monitored, backed-up infrastructure, with reliable releases and ongoing support.",
       },
       modernization: {
         name: "Modernization and technical consulting",
@@ -105,8 +105,8 @@ export const landingEn = {
       design: { name: "UI/UX design", description: "Interface and experience design for websites, platforms and apps." },
       email: { name: "Email marketing", description: "Email campaigns and the templates they are sent with." },
       hosting: {
-        name: "Hosting, cloud and maintenance",
-        description: "Hosting and cloud setup, plus ongoing updates and fixes after launch.",
+        name: "Platform hosting, deployment and maintenance",
+        description: "We take care of production hosting, infrastructure setup, updates, fixes and ongoing maintenance for new or existing platforms.",
       },
     },
   },
@@ -372,7 +372,7 @@ export const landingEn = {
     },
   },
   footer: {
-    tagline: "A technology company. We build software for businesses and operate our own products.",
+    tagline: "A technology company that builds custom software, deploys and hosts platforms, and provides ongoing maintenance and support. We also operate our own products.",
     productsTitle: "Products",
     servicesTitle: "Services",
     companyTitle: "Company",
@@ -429,9 +429,9 @@ export const landingEn = {
   },
   aboutPage: {
     eyebrow: "About",
-    title: "A technology company that also runs its own products",
+    title: "We build, deploy and support software for businesses — and operate our own products.",
     intro:
-      "Revosso is a technology company. We build for clients, and we build and operate our own products.",
+      "Revosso helps businesses build custom software, deploy and host existing platforms, and maintain the systems they rely on. We also develop and operate our own digital products.",
     storyTitle: "Two sides of one company",
     story: [
       "For clients, we design and build websites, web platforms, mobile apps and integrations, and we can host and maintain them after launch.",
