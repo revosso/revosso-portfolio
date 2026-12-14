@@ -307,7 +307,7 @@ export const landingPtBR = {
       {
         question: "Quanto custa um projeto?",
         answer:
-          "Depende do escopo. Depois de uma conversa gratuita de 30 minutos, propomos um escopo fechado ou uma parceria contínua, para que você conheça os custos com antecedência.",
+          "O preço depende do escopo, da complexidade e do nível de suporte contínuo necessário. Conversamos sobre o trabalho esperado e os custos antes de propor os próximos passos.",
       },
       {
         question: "Quanto tempo leva?",
@@ -323,7 +323,7 @@ export const landingPtBR = {
       },
       {
         question: "Vocês assinam NDA?",
-        answer: "Sim. Assinamos um NDA antes de conversar sobre o seu projeto, se você preferir.",
+        answer: "Se o seu projeto exigir um NDA, avise antes de compartilhar informações confidenciais para que possamos combinar os procedimentos adequados.",
       },
       {
         question: "Vocês oferecem suporte contínuo?",
