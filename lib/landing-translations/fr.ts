@@ -138,6 +138,34 @@ export const landingFr = {
     intro: "Des plateformes réalisées pour des clients, distinctes des produits que Revosso développe et exploite.",
     tag: "Projet client",
   },
+  servicesPage: {
+    scopeTitle: "Des façons concrètes de collaborer",
+    scopeIntro: "Choisissez l’accompagnement dont votre entreprise a besoin maintenant. Le périmètre, les responsabilités et le support continu sont définis selon votre plateforme et vos besoins opérationnels.",
+    deliverablesLabel: "Livrables habituels",
+    scopeNote: "Le périmètre exact, les responsabilités de chacun, l’hébergement, la couverture du support et les délais de réponse attendus sont précisés dans la proposition avant le début des travaux.",
+    families: [
+      {
+        title: "Développement logiciel sur mesure",
+        description: "Créer une application métier, une plateforme web, un produit SaaS ou une expérience mobile adaptée au fonctionnement de votre organisation.",
+        deliverables: ["Recueil des besoins et définition du périmètre", "Conception UX et architecture technique", "Développement, tests et mise en production", "Documentation et transfert"],
+      },
+      {
+        title: "Hébergement et exploitation de plateformes",
+        description: "Déployer et héberger une plateforme nouvelle ou existante, et accompagner la gestion de son infrastructure et de ses mises en production.",
+        deliverables: ["Évaluation de la plateforme et de l’infrastructure", "Configuration des environnements et du déploiement", "Processus de publication et de configuration", "Transfert opérationnel et responsabilités convenues"],
+      },
+      {
+        title: "Maintenance et support continu",
+        description: "Faire évoluer une plateforme existante grâce aux corrections, mises à jour, améliorations techniques et au support convenu selon vos besoins.",
+        deliverables: ["Évaluation initiale de la plateforme", "Carnet de maintenance priorisé", "Corrections, mises à jour et améliorations", "Notes de version et processus de support convenu"],
+      },
+      {
+        title: "Architecture et modernisation",
+        description: "Comprendre le système existant, traiter ses contraintes techniques et planifier son évolution sans imposer une réécriture risquée.",
+        deliverables: ["Évaluation de l’architecture et de l’état technique", "Analyse des risques et dépendances", "Recommandations d’architecture cible", "Feuille de route de modernisation par étapes"],
+      },
+    ],
+  },
   capabilities: {
     title: "Conçu pour la suite.",
     intro: "Un système ne se résume pas à ses écrans. Choisissez un enjeu pour voir quelles parties du système s’en occupent.",
