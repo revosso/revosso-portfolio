@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import Image from "next/image"
-import { ArrowUpRight, Check, ShoppingBag } from "lucide-react"
+import { ArrowUpRight, Check } from "lucide-react"
 import { CLIENT_PROJECTS } from "@/content/client-projects"
 import type { LandingLocale } from "@/lib/landing-locale"
 import type { LandingLocaleMessages } from "@/lib/landing-translations/types"
