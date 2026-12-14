@@ -243,8 +243,8 @@ export function SiteMenus({ labels, copy, products, services, newTabLabel, produ
 
   return (
     <>
-      {item("products", productsActive, copy.productsLabel, <ProductsPanel copy={copy} products={products} newTabLabel={newTabLabel} onNavigate={close} />)}
       {item("services", false, copy.servicesLabel, <ServicesPanel copy={copy} services={services} onNavigate={close} />)}
+      {item("products", productsActive, copy.productsLabel, <ProductsPanel copy={copy} products={products} newTabLabel={newTabLabel} onNavigate={close} />)
     </>
   )
 }
