@@ -45,7 +45,6 @@ export const landingFr = {
     primaryCta: "Démarrer un projet",
     secondaryCta: "Découvrir nos produits",
     showcaseLabel: "Deux produits construits et exploités par Revosso : le tableau de bord de Revofin sur un ordinateur portable et l’application Rechajem sur un téléphone.",
-    stripLabel: "Les produits que nous construisons et exploitons",
   },
   about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
   positioning: {
