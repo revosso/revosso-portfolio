@@ -310,7 +310,7 @@ export const landingFr = {
       {
         question: "Combien coûte un projet ?",
         answer:
-          "Cela dépend du périmètre. Après un appel gratuit de 30 minutes, nous proposons un périmètre fixe ou un accompagnement continu, pour que vous connaissiez les coûts à l’avance.",
+          "Le prix dépend du périmètre, de la complexité et du niveau d’accompagnement continu nécessaire. Nous discutons du travail attendu et des coûts avant de vous proposer les prochaines étapes.",
       },
       {
         question: "Combien de temps cela prend-il ?",
@@ -326,7 +326,7 @@ export const landingFr = {
       },
       {
         question: "Signez-vous des accords de confidentialité ?",
-        answer: "Oui. Nous signons volontiers un NDA avant de parler de votre projet.",
+        answer: "Si votre projet nécessite un accord de confidentialité, dites-le-nous avant de partager des informations sensibles afin que nous puissions convenir des modalités appropriées.",
       },
       {
         question: "Assurez-vous un suivi après le lancement ?",
