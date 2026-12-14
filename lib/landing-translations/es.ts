@@ -43,7 +43,7 @@ export const landingEs = {
     titleRun: "Desarrollado, desplegado y mantenido.",
     subtitle: "Revosso es una empresa tecnológica que desarrolla software a medida, despliega y aloja plataformas existentes y mantiene esos sistemas a lo largo del tiempo. También desarrollamos y operamos nuestros propios productos digitales.",
     primaryCta: "Iniciar un proyecto",
-    secondaryCta: "Explorar nuestros productos",
+    secondaryCta: "Explorar nuestros servicios",
     showcaseLabel: "Dos productos construidos y operados por Revosso: el panel de Revofin en un portátil y la app Rechajem en un teléfono.",
   },
   about: { factsLabel: "Datos de la empresa", facts: { founded: "Fundación", team: "Equipo" } },
