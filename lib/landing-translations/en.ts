@@ -346,7 +346,7 @@ export const landingEn = {
     needPlaceholder: "Select an option",
     needOptions: {
       newBuild: "New build",
-      fixExisting: "Fix an existing system",
+      fixExisting: "Take over, fix or maintain an existing platform",
       hostingOps: "Hosting and operations",
       notSure: "Not sure yet",
     },
