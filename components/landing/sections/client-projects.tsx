@@ -37,7 +37,13 @@ export function ClientProjectsSection({ copy, visitLabel, newTabLabel, locale }:
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3.5">
-                      {project.logo ? (\n                        <Image src={project.logo} alt="" width={48} height={48} className="size-11 rounded-rv object-contain" />\n                      ) : (\n                        <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-rv border border-rv-accent/40 bg-rv-accent/10 text-sm font-bold text-rv-accent">\n                          {project.name.split(" ").map((part) => part[0]).join("").slice(0, 2)}\n                        </span>\n                      )}
+                      {project.logo ? (
+                        <Image src={project.logo} alt="" width={48} height={48} className="size-11 rounded-rv object-contain" />
+                      ) : (
+                        <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-rv border border-rv-accent/40 bg-rv-accent/10 text-sm font-bold text-rv-accent">
+                          {project.name.split(" ").map((part) => part[0]).join("").slice(0, 2)}
+                        </span>
+                      )}
                       <h3 className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.035em] md:text-[2.25rem]">{project.name}</h3>
                       <p className="rounded-full border border-rv-accent/50 px-3 py-0.5 text-sm font-medium text-rv-accent">{copy.tag}</p>
                     </div>
@@ -63,9 +69,11 @@ export function ClientProjectsSection({ copy, visitLabel, newTabLabel, locale }:
                       <span className="sr-only">{newTabLabel}</span>
                     </TrackedLink>
                   </div>
-                  <LaptopFrame className="mx-auto w-full max-w-[30rem]">
-                    <Screenshot shot={project.shot} alt={item.alt} sizes="(min-width: 1024px) 410px, (min-width: 560px) 410px, 74vw" />
-                  </LaptopFrame>
+                  {project.shot ? (
+                    <LaptopFrame className="mx-auto w-full max-w-[30rem]">
+                      <Screenshot shot={project.shot} alt={item.alt} sizes="(min-width: 1024px) 410px, (min-width: 560px) 410px, 74vw" />
+                    </LaptopFrame>
+                  ) : null}
                 </article>
               </li>
             )
