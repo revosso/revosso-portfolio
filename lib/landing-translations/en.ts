@@ -50,16 +50,16 @@ export const landingEn = {
   },
   about: { factsLabel: "Company facts", facts: { founded: "Founded", team: "Team" } },
   positioning: {
-    title: "Software is what we deliver. Engineering is the discipline behind it.",
-    clientsTitle: "Software engineering for businesses",
-    clientsBody: "We bring computer science foundations, professional software development experience and systems thinking to the design and evolution of business software.",
-    clientsItems: ["Custom platforms", "Business applications", "System architecture", "APIs and integrations", "Cloud systems"],
+    title: "More than software development. We build and operate digital businesses.",
+    clientsTitle: "Software solutions",
+    clientsBody: "We help businesses design, build and evolve digital solutions that solve real problems.",
+    clientsItems: ["Custom platforms", "Business applications", "Integrations", "Software architecture", "Cloud solutions"],
     clientsLink: "Our services",
     clientsWorkLink: "See client projects",
     productsTitle: "Our own products",
     productsBody: "We develop and operate digital products designed to address real market needs.",
     productsLink: "Explore our products",
-    bridge: "Our work is grounded in engineering knowledge: understanding the problem, reasoning about the system, making deliberate technical decisions and taking responsibility for what runs in production.",
+    bridge: "One team does both. What we learn running our own products goes into the software we build for you.",
   },
   services: {
     title: "Engineering that turns ideas into reliable software.",
@@ -429,24 +429,35 @@ export const landingEn = {
   },
   aboutPage: {
     eyebrow: "About",
-    title: "A technology company grounded in software engineering",
-    intro: "Revosso brings together computer science knowledge, professional software engineering experience and system architecture to build and operate digital products and business solutions.",
-    storyTitle: "Engineering knowledge, applied in practice",
+    title: "A technology company that also runs its own products",
+    intro: "Revosso is a technology company. We build for clients, and we build and operate our own products.",
+    storyTitle: "Two sides of one company",
     story: [
-      "Our work draws on the foundations of computer science and the disciplines of professional software engineering. We approach software as a system: understanding requirements, modeling data and business rules, designing architecture, evaluating trade-offs and validating behavior—not simply assembling screens or connecting tools.",
-      "We apply that thinking across the full software lifecycle: frontend and backend development, APIs and integrations, databases, cloud infrastructure, testing, security, deployment and ongoing operation. We also build and operate our own products, where technical decisions meet real users, real workflows and the demands of production."
+      "For clients, we design and build websites, web platforms, mobile apps and integrations, and we can host and maintain them after launch.",
+      "We also run five products of our own: Revofin, RevoMaket, Rechajem, Revokonek and Relasyonm. We are responsible for them every day, from the first design to the servers they run on."
     ],
-    sidesTitle: "A practical engineering discipline",
+    sidesTitle: "How the two sides feed each other",
     sides: [
       {
-        title: "We reason about the whole system",
-        body: "A usable interface is only one part of a software product. We consider the data, business rules, integrations, access controls, failure modes and operational needs that make the complete system work."
+        title: "Our products keep us honest",
+        body: "Running live software means dealing with real users, outages and support requests. That experience goes into every client project."
       },
       {
-        title: "We remain accountable beyond launch",
-        body: "Building software does not end when a feature ships. Operating our own products keeps us close to maintenance, incidents, changing requirements and the continuous work of improving real systems."
+        title: "Client work keeps us broad",
+        body: "Client projects take us into industries and problems our own products don't cover, and what we learn comes back to our products."
       }
     ],
+    engineering: {
+      eyebrow: "Engineering foundations",
+      title: "The thinking behind the software",
+      intro: "Our work is informed by computer science foundations, professional software engineering practice and system architecture.",
+      items: [
+        { title: "Computer science foundations", body: "We draw on core concepts such as algorithms, data structures, data modeling and computational thinking to reason about software problems." },
+        { title: "Professional software engineering", body: "We apply structured practices across requirements, design, implementation, testing, security, delivery and maintenance." },
+        { title: "System architecture", body: "We consider how components, data, integrations and infrastructure fit together, including trade-offs, reliability and the needs of production." }
+      ],
+      closing: "This foundation supports the work we do for clients and the products we build and operate ourselves."
+    },
     factsTitle: "Company facts",
     servicesTitle: "What we build",
     careersTitle: "Work with us",
@@ -456,8 +467,8 @@ export const landingEn = {
     contactBody: "Tell us what you are working on, or book a free 30-minute call.",
     contactLink: "Contact us",
     seo: {
-      title: "About Revosso",
-      description: "Learn about Revosso's foundations in computer science, professional software engineering, system architecture and the development and operation of digital products."
+      title: "About",
+      description: "Revosso is a technology company. We build for clients and run our own products."
     },
   },
   careers: {
