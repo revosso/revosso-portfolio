@@ -46,7 +46,6 @@ export const landingEn = {
     primaryCta: "Start a project",
     secondaryCta: "Explore our products",
     showcaseLabel: "Two products built and operated by Revosso: the Revofin dashboard on a laptop and the Rechajem app on a phone.",
-    stripLabel: "Products we build and operate",
   },
   about: { factsLabel: "Company facts", facts: { founded: "Founded", team: "Team" } },
   positioning: {
