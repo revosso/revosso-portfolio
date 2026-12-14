@@ -143,21 +143,25 @@ export const landingEn = {
     scopeNote: "The exact scope, ownership boundaries, hosting responsibilities, support coverage and response expectations are defined in the proposal before work begins.",
     families: [
       {
+        anchors: ["custom", "apps", "integrations"],
         title: "Custom software development",
         description: "Build a new business application, web platform, SaaS product or mobile experience around the way your organization works.",
         deliverables: ["Requirements and project scope", "UX and technical architecture", "Implementation, testing and release", "Documentation and handover"],
       },
       {
+        anchors: ["cloud"],
         title: "Hosting and platform operations",
         description: "Deploy and host a new or existing platform, and help manage the infrastructure and release process it depends on.",
         deliverables: ["Platform and infrastructure assessment", "Environment and deployment setup", "Release and configuration process", "Operational handover and agreed run responsibilities"],
       },
       {
+        anchors: [],
         title: "Maintenance and ongoing support",
         description: "Keep an existing platform healthy through fixes, updates, technical improvements and support agreed for your needs.",
         deliverables: ["Initial platform assessment", "Prioritized maintenance backlog", "Bug fixes, updates and improvements", "Release notes and agreed support process"],
       },
       {
+        anchors: ["architecture", "modernization"],
         title: "Architecture and modernization",
         description: "Understand the system you already have, address technical constraints and plan improvements without defaulting to a risky rewrite.",
         deliverables: ["Architecture and technical assessment", "Risk and dependency review", "Target architecture recommendations", "Phased modernization roadmap"],
