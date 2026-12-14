@@ -44,7 +44,7 @@ export const landingEn = {
     titleRun: "Built, deployed and supported.",
     subtitle: "Revosso is a technology company that builds custom software, deploys and hosts existing platforms, and maintains them over time. We also develop and operate our own digital products.",
     primaryCta: "Start a project",
-    secondaryCta: "Explore our products",
+    secondaryCta: "Explore our services",
     showcaseLabel: "Two products built and operated by Revosso: the Revofin dashboard on a laptop and the Rechajem app on a phone.",
   },
   about: { factsLabel: "Company facts", facts: { founded: "Founded", team: "Team" } },
