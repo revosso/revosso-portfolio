@@ -430,34 +430,24 @@ export const landingEn = {
   aboutPage: {
     eyebrow: "About",
     title: "A technology company that also runs its own products",
-    intro: "Revosso is a technology company. We build for clients, and we build and operate our own products.",
+    intro:
+      "Revosso is a technology company. We build for clients, and we build and operate our own products.",
     storyTitle: "Two sides of one company",
     story: [
       "For clients, we design and build websites, web platforms, mobile apps and integrations, and we can host and maintain them after launch.",
-      "We also run five products of our own: Revofin, RevoMaket, Rechajem, Revokonek and Relasyonm. We are responsible for them every day, from the first design to the servers they run on."
+      "We also run five products of our own: Revofin, RevoMaket, Rechajem, Revokonek and Relasyonm. We are responsible for them every day, from the first design to the servers they run on.",
     ],
     sidesTitle: "How the two sides feed each other",
     sides: [
       {
         title: "Our products keep us honest",
-        body: "Running live software means dealing with real users, outages and support requests. That experience goes into every client project."
+        body: "Running live software means dealing with real users, outages and support requests. That experience goes into every client project.",
       },
       {
         title: "Client work keeps us broad",
-        body: "Client projects take us into industries and problems our own products don't cover, and what we learn comes back to our products."
-      }
+        body: "Client projects take us into industries and problems our own products don't cover, and what we learn comes back to our products.",
+      },
     ],
-    engineering: {
-      eyebrow: "Engineering foundations",
-      title: "The thinking behind the software",
-      intro: "Our work is informed by computer science foundations, professional software engineering practice and system architecture.",
-      items: [
-        { title: "Computer science foundations", body: "We draw on core concepts such as algorithms, data structures, data modeling and computational thinking to reason about software problems." },
-        { title: "Professional software engineering", body: "We apply structured practices across requirements, design, implementation, testing, security, delivery and maintenance." },
-        { title: "System architecture", body: "We consider how components, data, integrations and infrastructure fit together, including trade-offs, reliability and the needs of production." }
-      ],
-      closing: "This foundation supports the work we do for clients and the products we build and operate ourselves."
-    },
     factsTitle: "Company facts",
     servicesTitle: "What we build",
     careersTitle: "Work with us",
@@ -468,8 +458,20 @@ export const landingEn = {
     contactLink: "Contact us",
     seo: {
       title: "About",
-      description: "Revosso is a technology company. We build for clients and run our own products."
+      description:
+        "Revosso is a technology company. We build for clients and run our own products.",
     },
+  },
+  engineeringSection: {
+    eyebrow: "Our engineering foundation",
+    title: "Sound engineering behind every solution",
+    intro: "Our work is informed by computer science foundations and professional software engineering practice. We look beyond the interface to understand the systems, decisions and operational realities that make software dependable.",
+    items: [
+      { title: "Computer science foundations", body: "A grounding in the principles behind software: data, algorithms, computation and the structures used to solve complex problems." },
+      { title: "Software engineering practice", body: "A disciplined approach to requirements, design, implementation, testing, security and maintainability across the software lifecycle." },
+      { title: "System architecture", body: "The ability to reason about how components, services, data, integrations and infrastructure work together as one system." },
+      { title: "Production-minded delivery", body: "We consider deployment, observability, reliability, performance and ongoing evolution—not only whether a feature works on a developer's machine." }
+    ]
   },
   careers: {
     seo: {
