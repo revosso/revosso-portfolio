@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 
 export const SITE_NAME = "Revosso"
 
-export const SITE_TITLE = "Revosso | Custom software and digital products"
+export const SITE_TITLE = "Revosso | Software development, hosting and support"
 
 export const SITE_DESCRIPTION =
-  "Revosso is a technology company. We design, build and operate software for businesses, and run our own products: Revofin, RevoMaket, Rechajem and Revokonek."
+  "Revosso builds custom software, deploys and hosts existing platforms, and provides ongoing maintenance and support. We also develop and operate our own digital products."
 
 /** Page background per theme; drives the browser `theme-color`. Mirrors `--rv-bg`. */
 export const THEME_COLORS = { light: "#FFFFFF", dark: "#0C1828" } as const
