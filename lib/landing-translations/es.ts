@@ -49,22 +49,16 @@ export const landingEs = {
   },
   about: { factsLabel: "Datos de la empresa", facts: { founded: "Fundación", team: "Equipo" } },
   positioning: {
-    title: "Más que desarrollo de software. Construimos y operamos negocios digitales.",
-    clientsTitle: "Soluciones de software",
-    clientsBody: "Ayudamos a las empresas a diseñar, construir y hacer evolucionar soluciones digitales que resuelven problemas reales.",
-    clientsItems: [
-      "Plataformas a medida",
-      "Aplicaciones de negocio",
-      "Integraciones",
-      "Arquitectura de software",
-      "Soluciones en la nube",
-    ],
+    title: "El software es lo que entregamos. La ingeniería es la disciplina que lo sustenta.",
+    clientsTitle: "Ingeniería de software para empresas",
+    clientsBody: "Aplicamos fundamentos de ciencias de la computación, experiencia profesional en desarrollo de software y pensamiento sistémico para diseñar y evolucionar soluciones empresariales.",
+    clientsItems: ["Plataformas a medida", "Aplicaciones de negocio", "Arquitectura de sistemas", "APIs e integraciones", "Sistemas en la nube"],
     clientsLink: "Nuestros servicios",
     clientsWorkLink: "Ver proyectos de clientes",
     productsTitle: "Nuestros propios productos",
     productsBody: "Desarrollamos y operamos productos digitales pensados para necesidades reales del mercado.",
     productsLink: "Explorar nuestros productos",
-    bridge: "Un mismo equipo hace ambas cosas. Lo que aprendemos operando nuestros productos va al software que construimos para ti.",
+    bridge: "Nuestro trabajo parte de una verdadera disciplina de ingeniería: comprender el problema, razonar sobre el sistema, tomar decisiones técnicas fundamentadas y asumir la responsabilidad del software en producción.",
   },
   services: {
     title: "Ingeniería que convierte ideas en software fiable.",
@@ -444,24 +438,23 @@ export const landingEs = {
   },
   aboutPage: {
     eyebrow: "Nosotros",
-    title: "Una empresa de tecnología que también opera sus propios productos",
-    intro:
-      "Revosso es una empresa de tecnología. Construimos para clientes, y construimos y operamos nuestros propios productos.",
-    storyTitle: "Dos caras de una misma empresa",
+    title: "Una empresa tecnológica basada en la ingeniería de software",
+    intro: "Revosso reúne conocimientos de ciencias de la computación, experiencia profesional en ingeniería de software y arquitectura de sistemas para diseñar, desarrollar y operar productos digitales y soluciones empresariales.",
+    storyTitle: "Conocimientos de ingeniería aplicados en la práctica",
     story: [
-      "Para clientes, diseñamos y construimos sitios web, plataformas web, apps e integraciones, y podemos alojarlos y mantenerlos después del lanzamiento.",
-      "También operamos cinco productos propios: Revofin, RevoMaket, Rechajem, Revokonek y Relasyonm. Somos responsables de ellos cada día, desde el primer diseño hasta los servidores donde funcionan.",
+      "Nuestro trabajo se apoya en los fundamentos de las ciencias de la computación y en las disciplinas de la ingeniería profesional de software. Abordamos el software como un sistema: entendemos los requisitos, modelamos datos y reglas de negocio, diseñamos arquitecturas, evaluamos alternativas técnicas y validamos comportamientos; no nos limitamos a ensamblar pantallas o conectar herramientas.",
+      "Aplicamos esta perspectiva al ciclo de vida completo del software: desarrollo frontend y backend, APIs e integraciones, bases de datos, infraestructura en la nube, pruebas, seguridad, despliegue y operación continua. También desarrollamos y operamos nuestros propios productos, donde las decisiones técnicas se enfrentan a usuarios reales, procesos reales y las exigencias de producción."
     ],
-    sidesTitle: "Cómo se alimentan las dos caras",
+    sidesTitle: "Una disciplina de ingeniería aplicada",
     sides: [
       {
-        title: "Nuestros productos nos mantienen honestos",
-        body: "Operar software en producción significa lidiar con usuarios reales, caídas y solicitudes de soporte. Esa experiencia llega a cada proyecto de cliente.",
+        title: "Pensamos en el sistema completo",
+        body: "Una interfaz funcional es solo una parte de un producto de software. También tenemos en cuenta los datos, las reglas de negocio, las integraciones, los controles de acceso, los escenarios de fallo y las necesidades operativas que hacen funcionar el sistema completo."
       },
       {
-        title: "El trabajo con clientes nos amplía",
-        body: "Los proyectos de clientes nos llevan a sectores y problemas que nuestros productos no cubren, y lo que aprendemos vuelve a nuestros productos.",
-      },
+        title: "Asumimos responsabilidad después del lanzamiento",
+        body: "El desarrollo no termina cuando se entrega una funcionalidad. Operar nuestros propios productos nos mantiene cerca del mantenimiento, los incidentes, los requisitos cambiantes y la mejora continua de sistemas reales."
+      }
     ],
     factsTitle: "Datos de la empresa",
     servicesTitle: "Qué construimos",
@@ -472,9 +465,8 @@ export const landingEs = {
     contactBody: "Cuéntanos en qué estás trabajando, o reserva una llamada gratis de 30 minutos.",
     contactLink: "Contáctanos",
     seo: {
-      title: "Nosotros",
-      description:
-        "Revosso es una empresa de tecnología. Construimos para clientes y operamos nuestros propios productos.",
+      title: "Sobre Revosso",
+      description: "Conoce los fundamentos de Revosso en ciencias de la computación, ingeniería profesional de software y arquitectura de sistemas, y su experiencia desarrollando y operando productos digitales."
     },
   },
   careers: {
