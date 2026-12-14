@@ -39,36 +39,29 @@ export const landingPtBR = {
     subProductsLabel: "Produtos {name}",
   },
   hero: {
-    titleBuild: "Criamos produtos digitais.",
-    titleRun: "E fazemos eles funcionarem.",
-    subtitle: "Do software sob medida a produtos que atendem empresas reais, desenhamos, construímos e operamos tecnologia que faz negócios avançarem.",
+    titleBuild: "Software para o seu negócio.",
+    titleRun: "Desenvolvido, implantado e mantido.",
+    subtitle: "A Revosso é uma empresa de tecnologia que desenvolve software sob medida, implanta e hospeda plataformas existentes e mantém esses sistemas ao longo do tempo. Também desenvolvemos e operamos nossos próprios produtos digitais.",
     primaryCta: "Iniciar um projeto",
-    secondaryCta: "Conhecer nossos produtos",
+    secondaryCta: "Conhecer nossos serviços",
     showcaseLabel: "Dois produtos construídos e operados pela Revosso: o painel do Revofin em um notebook e o aplicativo Rechajem em um celular.",
-    stripLabel: "Produtos que construímos e operamos",
   },
   about: { factsLabel: "Dados da empresa", facts: { founded: "Fundação", team: "Equipe" } },
   positioning: {
-    title: "Mais do que desenvolvimento de software. Construímos e operamos negócios digitais.",
-    clientsTitle: "Soluções de software",
-    clientsBody: "Ajudamos empresas a desenhar, construir e evoluir soluções digitais que resolvem problemas reais.",
-    clientsItems: [
-      "Plataformas sob medida",
-      "Aplicações de negócio",
-      "Integrações",
-      "Arquitetura de software",
-      "Soluções em nuvem",
-    ],
-    clientsLink: "Nossos serviços",
+    title: "Uma empresa de tecnologia para o software que seu negócio precisa — e para os produtos que criamos.",
+    clientsTitle: "Serviços de software para o seu negócio",
+    clientsBody: "Desenvolvemos software sob medida, implantamos e hospedamos plataformas que você já possui e fazemos a manutenção e a evolução dos sistemas essenciais para o seu negócio. Você pode começar com uma ideia ou trazer uma plataforma existente.",
+    clientsItems: ["Desenvolvimento sob medida", "Implantação e hospedagem", "Manutenção e suporte", "APIs e integrações", "Arquitetura e consultoria"],
+    clientsLink: "Conheça nossos serviços",
     clientsWorkLink: "Ver projetos de clientes",
     productsTitle: "Nossos próprios produtos",
-    productsBody: "Desenvolvemos e operamos produtos digitais pensados para necessidades reais do mercado.",
-    productsLink: "Conhecer nossos produtos",
-    bridge: "Uma só equipe faz as duas coisas. O que aprendemos operando nossos produtos vai para o software que construímos para você.",
+    productsBody: "Também desenvolvemos, hospedamos e operamos nossos próprios produtos digitais, atendendo usuários reais e necessidades do mercado.",
+    productsLink: "Conheça nossos produtos",
+    bridge: "Os serviços para clientes e nossos próprios produtos são duas frentes distintas da Revosso. A mesma equipe de engenharia constrói e opera ambos; a experiência com produtos reais fortalece o trabalho que fazemos para os clientes.",
   },
   services: {
-    title: "Engenharia que transforma ideias em software confiável.",
-    intro: "Para uma primeira versão ou para uma versão melhor do que você já usa.",
+    title: "Desenvolvemos, implantamos e mantemos seu software.",
+    intro: "De um novo software sob medida à implantação, hospedagem e manutenção de uma plataforma que sua empresa já utiliza.",
     features: {
       custom: {
         name: "Desenvolvimento de software sob medida",
@@ -88,7 +81,7 @@ export const landingPtBR = {
       },
       cloud: {
         name: "Nuvem e DevOps",
-        description: "Publicar vira rotina, em uma infraestrutura monitorada e com backup.",
+        description: "Implantamos e operamos seu software em uma infraestrutura monitorada e com backups, com publicações confiáveis e suporte contínuo.",
       },
       modernization: {
         name: "Modernização e consultoria técnica",
@@ -110,8 +103,8 @@ export const landingPtBR = {
       design: { name: "Design UI/UX", description: "Design de interface e de experiência para sites, plataformas e apps." },
       email: { name: "E-mail marketing", description: "Campanhas de e-mail e os modelos usados para enviá-las." },
       hosting: {
-        name: "Hospedagem, nuvem e manutenção",
-        description: "Hospedagem e configuração em nuvem, além de atualizações e correções depois do lançamento.",
+        name: "Hospedagem, implantação e manutenção de plataformas",
+        description: "Cuidamos da hospedagem em produção, infraestrutura, atualizações, correções e manutenção contínua de plataformas novas ou existentes.",
       },
     },
   },
@@ -138,9 +131,41 @@ export const landingPtBR = {
     },
   },
   clientProjects: {
-    title: "Projetos de clientes selecionados",
-    intro: "Software que construímos para outras empresas. Esses produtos pertencem aos nossos clientes.",
+    title: "Projetos de clientes",
+    intro: "Plataformas desenvolvidas para clientes, distintas dos produtos que a Revosso cria e opera.",
     tag: "Projeto de cliente",
+  },
+  servicesPage: {
+    scopeTitle: "Formas de trabalharmos juntos",
+    scopeIntro: "Escolha o apoio de que sua empresa precisa agora. O escopo, as responsabilidades e o suporte contínuo são definidos de acordo com sua plataforma e suas necessidades operacionais.",
+    deliverablesLabel: "Entregas típicas",
+    scopeNote: "O escopo exato, os limites de responsabilidade, as atribuições de hospedagem, a cobertura do suporte e as expectativas de resposta são definidos na proposta antes do início do trabalho.",
+    families: [
+      {
+        anchors: ["custom", "apps", "integrations"],
+        title: "Desenvolvimento de software sob medida",
+        description: "Criar uma aplicação de negócio, plataforma web, produto SaaS ou experiência mobile alinhada à forma como sua organização trabalha.",
+        deliverables: ["Levantamento de requisitos e definição do escopo", "UX e arquitetura técnica", "Implementação, testes e publicação", "Documentação e transferência"],
+      },
+      {
+        anchors: ["cloud"],
+        title: "Hospedagem e operação de plataformas",
+        description: "Implantar e hospedar uma plataforma nova ou existente e ajudar a administrar a infraestrutura e o processo de publicação.",
+        deliverables: ["Avaliação da plataforma e infraestrutura", "Configuração de ambientes e implantação", "Processo de publicação e configuração", "Transferência operacional e responsabilidades acordadas"],
+      },
+      {
+        anchors: [],
+        title: "Manutenção e suporte contínuo",
+        description: "Manter uma plataforma existente saudável com correções, atualizações, melhorias técnicas e suporte acordado conforme sua necessidade.",
+        deliverables: ["Avaliação inicial da plataforma", "Backlog de manutenção priorizado", "Correções, atualizações e melhorias", "Notas de versão e processo de suporte acordado"],
+      },
+      {
+        anchors: ["architecture", "modernization"],
+        title: "Arquitetura e modernização",
+        description: "Entender o sistema atual, tratar limitações técnicas e planejar melhorias sem partir automaticamente para uma reescrita arriscada.",
+        deliverables: ["Avaliação técnica e de arquitetura", "Análise de riscos e dependências", "Recomendações de arquitetura futura", "Roteiro de modernização em etapas"],
+      },
+    ],
   },
   capabilities: {
     title: "Feito para o que vem depois.",
@@ -314,7 +339,7 @@ export const landingPtBR = {
       {
         question: "Quanto custa um projeto?",
         answer:
-          "Depende do escopo. Depois de uma conversa gratuita de 30 minutos, propomos um escopo fechado ou uma parceria contínua, para que você conheça os custos com antecedência.",
+          "O preço depende do escopo, da complexidade e do nível de suporte contínuo necessário. Conversamos sobre o trabalho esperado e os custos antes de propor os próximos passos.",
       },
       {
         question: "Quanto tempo leva?",
@@ -330,7 +355,7 @@ export const landingPtBR = {
       },
       {
         question: "Vocês assinam NDA?",
-        answer: "Sim. Assinamos um NDA antes de conversar sobre o seu projeto, se você preferir.",
+        answer: "Se o seu projeto exigir um NDA, avise antes de compartilhar informações confidenciais para que possamos combinar os procedimentos adequados.",
       },
       {
         question: "Vocês oferecem suporte contínuo?",
@@ -361,7 +386,7 @@ export const landingPtBR = {
     needPlaceholder: "Selecione uma opção",
     needOptions: {
       newBuild: "Um projeto novo",
-      fixExisting: "Um sistema existente",
+      fixExisting: "Assumir, corrigir ou manter uma plataforma existente",
       hostingOps: "Hospedagem e operação",
       notSure: "Ainda não sei",
     },
@@ -384,7 +409,7 @@ export const landingPtBR = {
     },
   },
   footer: {
-    tagline: "Uma empresa de tecnologia. Construímos software para empresas e operamos nossos próprios produtos.",
+    tagline: "Uma empresa de tecnologia que desenvolve software sob medida, implanta e hospeda plataformas e oferece manutenção e suporte contínuos. Também operamos nossos próprios produtos.",
     productsTitle: "Produtos",
     servicesTitle: "Serviços",
     companyTitle: "Empresa",
@@ -441,9 +466,9 @@ export const landingPtBR = {
   },
   aboutPage: {
     eyebrow: "Sobre",
-    title: "Uma empresa de tecnologia que também opera seus próprios produtos",
+    title: "Desenvolvemos, implantamos e mantemos software para empresas — e operamos nossos próprios produtos.",
     intro:
-      "A Revosso é uma empresa de tecnologia. Construímos para clientes, e construímos e operamos nossos próprios produtos.",
+      "A Revosso ajuda empresas a desenvolver software sob medida, implantar e hospedar plataformas existentes e manter os sistemas dos quais dependem. Também desenvolvemos e operamos nossos próprios produtos digitais.",
     storyTitle: "Dois lados de uma mesma empresa",
     story: [
       "Para clientes, desenhamos e construímos sites, plataformas web, apps e integrações, e podemos hospedá-los e mantê-los depois do lançamento.",
@@ -460,6 +485,21 @@ export const landingPtBR = {
         body: "Projetos de clientes nos levam a setores e problemas que nossos produtos não cobrem, e o que aprendemos volta para os nossos produtos.",
       },
     ],
+    identity: {
+      eyebrow: "Propósito e direção",
+      title: "Por que a Revosso existe e aonde queremos chegar",
+      missionLabel: "Nossa missão",
+      mission: "Ajudar empresas a transformar necessidades reais em soluções digitais confiáveis — desenvolvendo o software de que precisam e cuidando dele à medida que evolui.",
+      visionLabel: "Nossa visão",
+      vision: "Ser uma parceira de tecnologia confiável para organizações que querem usar software com segurança e confiança, da primeira ideia aos sistemas essenciais do dia a dia.",
+      commitmentsTitle: "O que orienta nosso trabalho",
+      commitments: [
+        { title: "Entender antes de construir", body: "Começar pelas pessoas, pelos objetivos do negócio e pelo problema real — não por uma tendência tecnológica." },
+        { title: "Assumir responsabilidade depois do lançamento", body: "Tratar implantação, manutenção, suporte e melhoria contínua como parte do ciclo de vida do software." },
+        { title: "Trabalhar com transparência", body: "Explicar decisões, escopo, andamento e riscos para que os clientes possam decidir com clareza." },
+        { title: "Construir para o longo prazo", body: "Priorizar soluções seguras, sustentáveis e confiáveis, que possam evoluir junto com a organização." },
+      ],
+    },
     factsTitle: "Dados da empresa",
     servicesTitle: "O que construímos",
     careersTitle: "Trabalhe com a gente",
@@ -473,6 +513,17 @@ export const landingPtBR = {
       description:
         "A Revosso é uma empresa de tecnologia. Construímos para clientes e operamos nossos próprios produtos.",
     },
+  },
+  engineeringSection: {
+    eyebrow: "Nossa base em engenharia",
+    title: "Engenharia sólida por trás de cada solução",
+    intro: "Nosso trabalho é orientado pelos fundamentos da ciência da computação e pelas práticas profissionais de engenharia de software. Olhamos além da interface para compreender os sistemas, as decisões e as realidades operacionais que tornam um software confiável.",
+    items: [
+      { title: "Fundamentos da ciência da computação", body: "Conhecimento dos princípios por trás do software: dados, algoritmos, computação e estruturas usadas para resolver problemas complexos." },
+      { title: "Práticas de engenharia de software", body: "Uma abordagem disciplinada de requisitos, design, implementação, testes, segurança e manutenibilidade durante todo o ciclo de vida do software." },
+      { title: "Arquitetura de sistemas", body: "A capacidade de entender como componentes, serviços, dados, integrações e infraestrutura funcionam juntos como um sistema." },
+      { title: "Entrega orientada à produção", body: "Consideramos implantação, observabilidade, confiabilidade, desempenho e evolução contínua — não apenas se uma funcionalidade funciona na máquina de desenvolvimento." }
+    ]
   },
   careers: {
     seo: {

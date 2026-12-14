@@ -40,30 +40,29 @@ export const landingEn = {
     subProductsLabel: "{name} products",
   },
   hero: {
-    titleBuild: "We build digital products.",
-    titleRun: "And we make them work.",
-    subtitle: "From custom software to products serving real businesses, we design, build and operate technology that moves businesses forward.",
+    titleBuild: "Software for your business.",
+    titleRun: "Built, deployed and supported.",
+    subtitle: "Revosso is a technology company that builds custom software, deploys and hosts existing platforms, and maintains them over time. We also develop and operate our own digital products.",
     primaryCta: "Start a project",
-    secondaryCta: "Explore our products",
+    secondaryCta: "Explore our services",
     showcaseLabel: "Two products built and operated by Revosso: the Revofin dashboard on a laptop and the Rechajem app on a phone.",
-    stripLabel: "Products we build and operate",
   },
   about: { factsLabel: "Company facts", facts: { founded: "Founded", team: "Team" } },
   positioning: {
-    title: "More than software development. We build and operate digital businesses.",
-    clientsTitle: "Software solutions",
-    clientsBody: "We help businesses design, build and evolve digital solutions that solve real problems.",
-    clientsItems: ["Custom platforms", "Business applications", "Integrations", "Software architecture", "Cloud solutions"],
-    clientsLink: "Our services",
+    title: "A technology company for the software you need — and the products we build.",
+    clientsTitle: "Software services for your business",
+    clientsBody: "We build custom software, deploy and host platforms you already have, and maintain and improve the systems your business relies on. Start with an idea or bring us an existing platform.",
+    clientsItems: ["Custom software development", "Deployment and hosting", "Maintenance and support", "APIs and integrations", "Architecture and consulting"],
+    clientsLink: "Explore our services",
     clientsWorkLink: "See client projects",
     productsTitle: "Our own products",
-    productsBody: "We develop and operate digital products designed to address real market needs.",
+    productsBody: "We also develop, host and operate our own digital products, serving real users and business needs.",
     productsLink: "Explore our products",
-    bridge: "One team does both. What we learn running our own products goes into the software we build for you.",
+    bridge: "Client services and our own products are two distinct parts of Revosso. Both are built and operated by the same engineering team, so the experience we gain from running real products strengthens the work we do for clients.",
   },
   services: {
-    title: "Engineering that turns ideas into reliable software.",
-    intro: "Whether you need a first version or a better version of what you already run.",
+    title: "Build, deploy and keep your software running.",
+    intro: "From a new custom build to deploying, hosting and maintaining a platform your business already uses.",
     features: {
       custom: {
         name: "Custom software development",
@@ -83,7 +82,7 @@ export const landingEn = {
       },
       cloud: {
         name: "Cloud and DevOps",
-        description: "Releases become routine, on infrastructure that is monitored and backed up.",
+        description: "We deploy and operate your software on monitored, backed-up infrastructure, with reliable releases and ongoing support.",
       },
       modernization: {
         name: "Modernization and technical consulting",
@@ -105,8 +104,8 @@ export const landingEn = {
       design: { name: "UI/UX design", description: "Interface and experience design for websites, platforms and apps." },
       email: { name: "Email marketing", description: "Email campaigns and the templates they are sent with." },
       hosting: {
-        name: "Hosting, cloud and maintenance",
-        description: "Hosting and cloud setup, plus ongoing updates and fixes after launch.",
+        name: "Platform hosting, deployment and maintenance",
+        description: "We take care of production hosting, infrastructure setup, updates, fixes and ongoing maintenance for new or existing platforms.",
       },
     },
   },
@@ -133,9 +132,41 @@ export const landingEn = {
     },
   },
   clientProjects: {
-    title: "Selected client projects",
-    intro: "Software we have built for other businesses. These products belong to our clients.",
+    title: "Client projects",
+    intro: "Software platforms built for clients, distinct from the products Revosso builds and operates.",
     tag: "Client project",
+  },
+  servicesPage: {
+    scopeTitle: "Ways we can work together",
+    scopeIntro: "Choose the help your business needs now. The scope, responsibilities and ongoing support are agreed around your platform and operating requirements.",
+    deliverablesLabel: "Typical deliverables",
+    scopeNote: "The exact scope, ownership boundaries, hosting responsibilities, support coverage and response expectations are defined in the proposal before work begins.",
+    families: [
+      {
+        anchors: ["custom", "apps", "integrations"],
+        title: "Custom software development",
+        description: "Build a new business application, web platform, SaaS product or mobile experience around the way your organization works.",
+        deliverables: ["Requirements and project scope", "UX and technical architecture", "Implementation, testing and release", "Documentation and handover"],
+      },
+      {
+        anchors: ["cloud"],
+        title: "Hosting and platform operations",
+        description: "Deploy and host a new or existing platform, and help manage the infrastructure and release process it depends on.",
+        deliverables: ["Platform and infrastructure assessment", "Environment and deployment setup", "Release and configuration process", "Operational handover and agreed run responsibilities"],
+      },
+      {
+        anchors: [],
+        title: "Maintenance and ongoing support",
+        description: "Keep an existing platform healthy through fixes, updates, technical improvements and support agreed for your needs.",
+        deliverables: ["Initial platform assessment", "Prioritized maintenance backlog", "Bug fixes, updates and improvements", "Release notes and agreed support process"],
+      },
+      {
+        anchors: ["architecture", "modernization"],
+        title: "Architecture and modernization",
+        description: "Understand the system you already have, address technical constraints and plan improvements without defaulting to a risky rewrite.",
+        deliverables: ["Architecture and technical assessment", "Risk and dependency review", "Target architecture recommendations", "Phased modernization roadmap"],
+      },
+    ],
   },
   capabilities: {
     title: "Built for what comes next.",
@@ -297,11 +328,10 @@ export const landingEn = {
     eyebrow: "FAQ",
     title: "Questions",
     items: [
-      // TODO(verify): confirm the fixed-scope / ongoing engagement wording.
       {
         question: "How much does a project cost?",
         answer:
-          "It depends on scope. After a free 30-minute call we propose a fixed scope or an ongoing engagement, so you know costs up front.",
+          "Pricing depends on scope, complexity and the level of ongoing support required. We discuss the expected work and costs with you before proposing next steps.",
       },
       {
         question: "How long does it take?",
@@ -315,10 +345,9 @@ export const landingEn = {
         question: "Will we own the code?",
         answer: "[Confirm: you own the IP and source code of what we build for you.]",
       },
-      // TODO(verify): confirm NDAs are signed before discovery calls.
       {
         question: "Do you sign NDAs?",
-        answer: "Yes. We are happy to sign one before we discuss your project.",
+        answer: "If your project requires an NDA, let us know before sharing confidential information so we can discuss the appropriate arrangements.",
       },
       {
         question: "Do you provide ongoing support?",
@@ -349,7 +378,7 @@ export const landingEn = {
     needPlaceholder: "Select an option",
     needOptions: {
       newBuild: "New build",
-      fixExisting: "Fix an existing system",
+      fixExisting: "Take over, fix or maintain an existing platform",
       hostingOps: "Hosting and operations",
       notSure: "Not sure yet",
     },
@@ -372,7 +401,7 @@ export const landingEn = {
     },
   },
   footer: {
-    tagline: "A technology company. We build software for businesses and operate our own products.",
+    tagline: "A technology company that builds custom software, deploys and hosts platforms, and provides ongoing maintenance and support. We also operate our own products.",
     productsTitle: "Products",
     servicesTitle: "Services",
     companyTitle: "Company",
@@ -429,9 +458,9 @@ export const landingEn = {
   },
   aboutPage: {
     eyebrow: "About",
-    title: "A technology company that also runs its own products",
+    title: "We build, deploy and support software for businesses — and operate our own products.",
     intro:
-      "Revosso is a technology company. We build for clients, and we build and operate our own products.",
+      "Revosso helps businesses build custom software, deploy and host existing platforms, and maintain the systems they rely on. We also develop and operate our own digital products.",
     storyTitle: "Two sides of one company",
     story: [
       "For clients, we design and build websites, web platforms, mobile apps and integrations, and we can host and maintain them after launch.",
@@ -448,6 +477,21 @@ export const landingEn = {
         body: "Client projects take us into industries and problems our own products don't cover, and what we learn comes back to our products.",
       },
     ],
+    identity: {
+      eyebrow: "Purpose and direction",
+      title: "Why Revosso exists — and where we are going",
+      missionLabel: "Our mission",
+      mission: "Help businesses turn meaningful needs into dependable digital solutions — by building the software they need and taking care of it as it evolves.",
+      visionLabel: "Our vision",
+      vision: "Become a trusted technology partner for organizations that want to use software with confidence: from the first idea to the systems they rely on every day.",
+      commitmentsTitle: "What guides our work",
+      commitments: [
+        { title: "Understand before building", body: "Start with the people, business goals and real problem — not with a technology trend." },
+        { title: "Take responsibility beyond launch", body: "Treat deployment, maintenance, support and continuous improvement as part of the software lifecycle." },
+        { title: "Make the work clear", body: "Explain trade-offs, scope, progress and risks so clients can make informed decisions." },
+        { title: "Build for the long term", body: "Favor secure, maintainable and dependable solutions that can evolve with the organization." },
+      ],
+    },
     factsTitle: "Company facts",
     servicesTitle: "What we build",
     careersTitle: "Work with us",
@@ -461,6 +505,17 @@ export const landingEn = {
       description:
         "Revosso is a technology company. We build for clients and run our own products.",
     },
+  },
+  engineeringSection: {
+    eyebrow: "Our engineering foundation",
+    title: "Sound engineering behind every solution",
+    intro: "Our work is informed by computer science foundations and professional software engineering practice. We look beyond the interface to understand the systems, decisions and operational realities that make software dependable.",
+    items: [
+      { title: "Computer science foundations", body: "A grounding in the principles behind software: data, algorithms, computation and the structures used to solve complex problems." },
+      { title: "Software engineering practice", body: "A disciplined approach to requirements, design, implementation, testing, security and maintainability across the software lifecycle." },
+      { title: "System architecture", body: "The ability to reason about how components, services, data, integrations and infrastructure work together as one system." },
+      { title: "Production-minded delivery", body: "We consider deployment, observability, reliability, performance and ongoing evolution—not only whether a feature works on a developer's machine." }
+    ]
   },
   careers: {
     seo: {

@@ -243,8 +243,8 @@ export function SiteMenus({ labels, copy, products, services, newTabLabel, produ
 
   return (
     <>
+      {item("services", pathname === "/services", copy.servicesLabel, <ServicesPanel copy={copy} services={services} onNavigate={close} />)}
       {item("products", productsActive, copy.productsLabel, <ProductsPanel copy={copy} products={products} newTabLabel={newTabLabel} onNavigate={close} />)}
-      {item("services", false, copy.servicesLabel, <ServicesPanel copy={copy} services={services} onNavigate={close} />)}
     </>
   )
 }
@@ -350,7 +350,7 @@ function ServicesPanel({ copy, services, onNavigate }: { copy: SiteMenuCopy; ser
           return (
             <li key={id}>
               <Link
-                href={`/#service-${id}`}
+                href={`/services#service-${id}`}
                 data-menu-item=""
                 onClick={onNavigate}
                 className="group/service flex h-full gap-4 rounded-rv-frame p-4 transition-colors hover:bg-rv-tint focus-visible:bg-rv-tint"
@@ -374,7 +374,7 @@ function ServicesPanel({ copy, services, onNavigate }: { copy: SiteMenuCopy; ser
             {services.clientsLink}
             <ArrowRight className="size-4" aria-hidden="true" strokeWidth={2} />
           </Link>
-          <Link href="/#services" onClick={onNavigate} className={footerLinkClass}>
+          <Link href="/services" onClick={onNavigate} className={footerLinkClass}>
             {copy.allServices}
             <ArrowRight className="size-4" aria-hidden="true" strokeWidth={2} />
           </Link>

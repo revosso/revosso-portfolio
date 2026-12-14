@@ -39,36 +39,29 @@ export const landingFr = {
     subProductsLabel: "Produits {name}",
   },
   hero: {
-    titleBuild: "Nous créons des produits numériques.",
-    titleRun: "Et nous les faisons fonctionner.",
-    subtitle: "Du logiciel sur mesure aux produits utilisés par de vraies entreprises, nous concevons, construisons et exploitons la technologie qui fait avancer les entreprises.",
+    titleBuild: "Des logiciels pour votre entreprise.",
+    titleRun: "Conçus, déployés et maintenus.",
+    subtitle: "Revosso est une entreprise technologique qui conçoit des logiciels sur mesure, déploie et héberge des plateformes existantes, puis en assure la maintenance. Nous développons et exploitons également nos propres produits numériques.",
     primaryCta: "Démarrer un projet",
-    secondaryCta: "Découvrir nos produits",
+    secondaryCta: "Découvrir nos services",
     showcaseLabel: "Deux produits construits et exploités par Revosso : le tableau de bord de Revofin sur un ordinateur portable et l’application Rechajem sur un téléphone.",
-    stripLabel: "Les produits que nous construisons et exploitons",
   },
   about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
   positioning: {
-    title: "Plus que du développement logiciel. Nous construisons et exploitons des activités numériques.",
-    clientsTitle: "Solutions logicielles",
-    clientsBody: "Nous aidons les entreprises à concevoir, construire et faire évoluer des solutions numériques qui règlent de vrais problèmes.",
-    clientsItems: [
-      "Plateformes sur mesure",
-      "Applications métier",
-      "Intégrations",
-      "Architecture logicielle",
-      "Solutions cloud",
-    ],
-    clientsLink: "Nos services",
+    title: "Une entreprise technologique pour vos logiciels et ses propres produits.",
+    clientsTitle: "Des services logiciels pour votre entreprise",
+    clientsBody: "Nous créons des logiciels sur mesure, déployons et hébergeons les plateformes que vous possédez déjà, puis assurons leur maintenance et leur amélioration. Vous pouvez partir d’une idée ou nous confier une plateforme existante.",
+    clientsItems: ["Développement sur mesure", "Déploiement et hébergement", "Maintenance et support", "API et intégrations", "Architecture et conseil"],
+    clientsLink: "Découvrir nos services",
     clientsWorkLink: "Voir les projets clients",
     productsTitle: "Nos propres produits",
-    productsBody: "Nous développons et exploitons des produits numériques pensés pour de vrais besoins du marché.",
+    productsBody: "Nous développons, hébergeons et exploitons aussi nos propres produits numériques, utilisés par de vrais clients et répondant à des besoins concrets.",
     productsLink: "Découvrir nos produits",
-    bridge: "Une seule équipe fait les deux. Ce que nous apprenons en exploitant nos produits profite aux logiciels que nous construisons pour vous.",
+    bridge: "Les services aux clients et nos propres produits sont deux activités complémentaires de Revosso. La même équipe d’ingénierie les construit et les exploite ; l’expérience acquise sur nos produits renforce le travail réalisé pour nos clients.",
   },
   services: {
-    title: "Une ingénierie qui transforme les idées en logiciels fiables.",
-    intro: "Pour une première version, ou pour une meilleure version de ce que vous utilisez déjà.",
+    title: "Construire, déployer et faire fonctionner vos logiciels.",
+    intro: "Du développement sur mesure au déploiement, à l’hébergement et à la maintenance d’une plateforme que vous utilisez déjà.",
     features: {
       custom: {
         name: "Développement de logiciels sur mesure",
@@ -88,7 +81,7 @@ export const landingFr = {
       },
       cloud: {
         name: "Cloud et DevOps",
-        description: "Les mises en production deviennent routinières, sur une infrastructure supervisée et sauvegardée.",
+        description: "Nous déployons et exploitons vos logiciels sur une infrastructure supervisée et sauvegardée, avec des mises en production fiables et un support continu.",
       },
       modernization: {
         name: "Modernisation et conseil technique",
@@ -113,8 +106,8 @@ export const landingFr = {
       design: { name: "Design UI/UX", description: "Conception d’interfaces et d’expériences pour sites, plateformes et applications." },
       email: { name: "E-mail marketing", description: "Campagnes e-mail et modèles utilisés pour les envoyer." },
       hosting: {
-        name: "Hébergement, cloud et maintenance",
-        description: "Hébergement et configuration cloud, puis mises à jour et corrections après le lancement.",
+        name: "Hébergement, déploiement et maintenance de plateformes",
+        description: "Nous prenons en charge l’hébergement en production, l’infrastructure, les mises à jour, les corrections et la maintenance continue de plateformes nouvelles ou existantes.",
       },
     },
   },
@@ -141,9 +134,41 @@ export const landingFr = {
     },
   },
   clientProjects: {
-    title: "Projets clients sélectionnés",
-    intro: "Des logiciels que nous avons construits pour d’autres entreprises. Ces produits appartiennent à nos clients.",
+    title: "Projets clients",
+    intro: "Des plateformes réalisées pour des clients, distinctes des produits que Revosso développe et exploite.",
     tag: "Projet client",
+  },
+  servicesPage: {
+    scopeTitle: "Des façons concrètes de collaborer",
+    scopeIntro: "Choisissez l’accompagnement dont votre entreprise a besoin maintenant. Le périmètre, les responsabilités et le support continu sont définis selon votre plateforme et vos besoins opérationnels.",
+    deliverablesLabel: "Livrables habituels",
+    scopeNote: "Le périmètre exact, les responsabilités de chacun, l’hébergement, la couverture du support et les délais de réponse attendus sont précisés dans la proposition avant le début des travaux.",
+    families: [
+      {
+        anchors: ["custom", "apps", "integrations"],
+        title: "Développement logiciel sur mesure",
+        description: "Créer une application métier, une plateforme web, un produit SaaS ou une expérience mobile adaptée au fonctionnement de votre organisation.",
+        deliverables: ["Recueil des besoins et définition du périmètre", "Conception UX et architecture technique", "Développement, tests et mise en production", "Documentation et transfert"],
+      },
+      {
+        anchors: ["cloud"],
+        title: "Hébergement et exploitation de plateformes",
+        description: "Déployer et héberger une plateforme nouvelle ou existante, et accompagner la gestion de son infrastructure et de ses mises en production.",
+        deliverables: ["Évaluation de la plateforme et de l’infrastructure", "Configuration des environnements et du déploiement", "Processus de publication et de configuration", "Transfert opérationnel et responsabilités convenues"],
+      },
+      {
+        anchors: [],
+        title: "Maintenance et support continu",
+        description: "Faire évoluer une plateforme existante grâce aux corrections, mises à jour, améliorations techniques et au support convenu selon vos besoins.",
+        deliverables: ["Évaluation initiale de la plateforme", "Carnet de maintenance priorisé", "Corrections, mises à jour et améliorations", "Notes de version et processus de support convenu"],
+      },
+      {
+        anchors: ["architecture", "modernization"],
+        title: "Architecture et modernisation",
+        description: "Comprendre le système existant, traiter ses contraintes techniques et planifier son évolution sans imposer une réécriture risquée.",
+        deliverables: ["Évaluation de l’architecture et de l’état technique", "Analyse des risques et dépendances", "Recommandations d’architecture cible", "Feuille de route de modernisation par étapes"],
+      },
+    ],
   },
   capabilities: {
     title: "Conçu pour la suite.",
@@ -317,7 +342,7 @@ export const landingFr = {
       {
         question: "Combien coûte un projet ?",
         answer:
-          "Cela dépend du périmètre. Après un appel gratuit de 30 minutes, nous proposons un périmètre fixe ou un accompagnement continu, pour que vous connaissiez les coûts à l’avance.",
+          "Le prix dépend du périmètre, de la complexité et du niveau d’accompagnement continu nécessaire. Nous discutons du travail attendu et des coûts avant de vous proposer les prochaines étapes.",
       },
       {
         question: "Combien de temps cela prend-il ?",
@@ -333,7 +358,7 @@ export const landingFr = {
       },
       {
         question: "Signez-vous des accords de confidentialité ?",
-        answer: "Oui. Nous signons volontiers un NDA avant de parler de votre projet.",
+        answer: "Si votre projet nécessite un accord de confidentialité, dites-le-nous avant de partager des informations sensibles afin que nous puissions convenir des modalités appropriées.",
       },
       {
         question: "Assurez-vous un suivi après le lancement ?",
@@ -364,7 +389,7 @@ export const landingFr = {
     needPlaceholder: "Choisissez une option",
     needOptions: {
       newBuild: "Un nouveau projet",
-      fixExisting: "Un système existant à reprendre",
+      fixExisting: "Reprise, correction ou maintenance d’une plateforme existante",
       hostingOps: "Hébergement et exploitation",
       notSure: "Je ne sais pas encore",
     },
@@ -387,7 +412,7 @@ export const landingFr = {
     },
   },
   footer: {
-    tagline: "Une entreprise technologique. Nous construisons des logiciels pour les entreprises et exploitons nos propres produits.",
+    tagline: "Une entreprise technologique qui développe des logiciels sur mesure, déploie et héberge des plateformes, et assure leur maintenance et leur support. Nous exploitons aussi nos propres produits.",
     productsTitle: "Produits",
     servicesTitle: "Services",
     companyTitle: "Entreprise",
@@ -444,9 +469,9 @@ export const landingFr = {
   },
   aboutPage: {
     eyebrow: "À propos",
-    title: "Une entreprise technologique qui exploite aussi ses propres produits",
+    title: "Nous développons, déployons et maintenons des logiciels pour les entreprises — et exploitons nos propres produits.",
     intro:
-      "Revosso est une entreprise technologique. Nous construisons pour nos clients, et nous construisons et exploitons nos propres produits.",
+      "Revosso aide les entreprises à créer des logiciels sur mesure, à déployer et héberger des plateformes existantes, puis à maintenir les systèmes dont elles dépendent. Nous développons et exploitons également nos propres produits numériques.",
     storyTitle: "Deux facettes d’une même entreprise",
     story: [
       "Pour nos clients, nous concevons et construisons des sites web, des plateformes web, des applications mobiles et des intégrations, et nous pouvons les héberger et les maintenir après le lancement.",
@@ -463,6 +488,21 @@ export const landingFr = {
         body: "Les projets clients nous emmènent vers des secteurs et des problèmes que nos produits ne couvrent pas, et ce que nous apprenons revient à nos produits.",
       },
     ],
+    identity: {
+      eyebrow: "Raison d’être et ambition",
+      title: "Pourquoi Revosso existe et où nous voulons aller",
+      missionLabel: "Notre mission",
+      mission: "Aider les entreprises à transformer leurs besoins concrets en solutions numériques fiables : concevoir les logiciels dont elles ont besoin et les accompagner dans leur évolution.",
+      visionLabel: "Notre vision",
+      vision: "Devenir un partenaire technologique de confiance pour les organisations qui veulent s’appuyer sereinement sur les logiciels, de la première idée aux systèmes essentiels à leur activité.",
+      commitmentsTitle: "Ce qui guide notre travail",
+      commitments: [
+        { title: "Comprendre avant de construire", body: "Partir des personnes, des objectifs de l’entreprise et du problème réel, pas d’une tendance technologique." },
+        { title: "Assumer la responsabilité après le lancement", body: "Considérer le déploiement, la maintenance, le support et l’amélioration continue comme des étapes du cycle de vie logiciel." },
+        { title: "Rendre le travail transparent", body: "Expliquer les choix, le périmètre, l’avancement et les risques pour permettre des décisions éclairées." },
+        { title: "Construire pour durer", body: "Privilégier des solutions sécurisées, maintenables et fiables, capables d’évoluer avec l’organisation." },
+      ],
+    },
     factsTitle: "L’entreprise en bref",
     servicesTitle: "Ce que nous construisons",
     careersTitle: "Travailler avec nous",
@@ -476,6 +516,17 @@ export const landingFr = {
       description:
         "Revosso est une entreprise technologique. Nous construisons pour nos clients et exploitons nos propres produits.",
     },
+  },
+  engineeringSection: {
+    eyebrow: "Notre fondation en ingénierie",
+    title: "Une ingénierie rigoureuse derrière chaque solution",
+    intro: "Notre travail s’appuie sur les fondements des sciences informatiques et les pratiques professionnelles de l’ingénierie logicielle. Nous regardons au-delà de l’interface pour comprendre les systèmes, les décisions et les réalités opérationnelles qui rendent un logiciel fiable.",
+    items: [
+      { title: "Fondements des sciences informatiques", body: "Une maîtrise des principes qui sous-tendent les logiciels : données, algorithmes, calcul et structures permettant de résoudre des problèmes complexes." },
+      { title: "Pratiques d’ingénierie logicielle", body: "Une démarche rigoureuse couvrant les besoins, la conception, le développement, les tests, la sécurité et la maintenabilité sur tout le cycle de vie logiciel." },
+      { title: "Architecture des systèmes", body: "La capacité de raisonner sur la façon dont les composants, services, données, intégrations et infrastructures fonctionnent ensemble." },
+      { title: "Livraison pensée pour la production", body: "Nous considérons le déploiement, l’observabilité, la fiabilité, la performance et l’évolution continue — pas seulement le fonctionnement d’une fonctionnalité sur le poste d’un développeur." }
+    ]
   },
   careers: {
     seo: {

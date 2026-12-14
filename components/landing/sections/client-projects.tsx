@@ -18,7 +18,7 @@ type ClientProjectsSectionProps = {
 
 /**
  * Software that belongs to clients. Navy, so it never reads as one more Revosso product. One
- * panel per entry in `CLIENT_PROJECTS`: what the platform is and offers, and one view of it.
+ * panel per entry in `CLIENT_PROJECTS`: what the platform is and offers, with a screenshot when available.
  */
 export function ClientProjectsSection({ copy, visitLabel, newTabLabel, locale }: ClientProjectsSectionProps) {
   return (
@@ -33,11 +33,17 @@ export function ClientProjectsSection({ copy, visitLabel, newTabLabel, locale }:
               <li key={project.slug} style={{ "--rv-ink-accent": project.accent } as CSSProperties} className="rv-ink rounded-rv-frame">
                 <article
                   aria-label={project.name}
-                  className="grid grid-cols-[minmax(0,1fr)] gap-10 p-6 sm:p-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:p-12"
+                  className={`grid grid-cols-[minmax(0,1fr)] gap-10 p-6 sm:p-8 lg:items-center lg:gap-16 lg:p-12 ${project.shot ? "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : ""}`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3.5">
-                      <Image src={project.logo} alt="" width={48} height={48} className="size-11 rounded-rv object-contain" />
+                      {project.logo ? (
+                        <Image src={project.logo} alt="" width={48} height={48} className="size-11 rounded-rv object-contain" />
+                      ) : (
+                        <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-rv border border-rv-accent/40 bg-rv-accent/10 text-sm font-bold text-rv-accent">
+                          {project.name.split(" ").map((part) => part[0]).join("").slice(0, 2)}
+                        </span>
+                      )}
                       <h3 className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.035em] md:text-[2.25rem]">{project.name}</h3>
                       <p className="rounded-full border border-rv-accent/50 px-3 py-0.5 text-sm font-medium text-rv-accent">{copy.tag}</p>
                     </div>
@@ -63,9 +69,11 @@ export function ClientProjectsSection({ copy, visitLabel, newTabLabel, locale }:
                       <span className="sr-only">{newTabLabel}</span>
                     </TrackedLink>
                   </div>
-                  <LaptopFrame className="mx-auto w-full max-w-[30rem]">
-                    <Screenshot shot={project.shot} alt={item.alt} sizes="(min-width: 1024px) 410px, (min-width: 560px) 410px, 74vw" />
-                  </LaptopFrame>
+                  {project.shot ? (
+                    <LaptopFrame className="mx-auto w-full max-w-[30rem]">
+                      <Screenshot shot={project.shot} alt={item.alt} sizes="(min-width: 1024px) 410px, (min-width: 560px) 410px, 74vw" />
+                    </LaptopFrame>
+                  ) : null}
                 </article>
               </li>
             )

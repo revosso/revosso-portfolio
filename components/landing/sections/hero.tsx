@@ -1,7 +1,4 @@
-import Image from "next/image"
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { PRODUCTS } from "@/content/products"
 import type { LandingLocaleMessages } from "@/lib/landing-translations/types"
 import { buttonVariants } from "@/components/landing/ui/button"
 import { Container } from "@/components/landing/ui/primitives"
@@ -10,10 +7,9 @@ import { HeroShowcase } from "@/components/landing/sections/hero-showcase"
 
 type HeroSectionProps = {
   copy: LandingLocaleMessages["hero"]
-  categories: LandingLocaleMessages["megaMenu"]["categories"]
 }
 
-export function HeroSection({ copy, categories }: HeroSectionProps) {
+export function HeroSection({ copy }: HeroSectionProps) {
   return (
     <>
       <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden bg-rv-tint">
@@ -40,9 +36,9 @@ export function HeroSection({ copy, categories }: HeroSectionProps) {
                 {copy.primaryCta}
               </TrackedLink>
               <TrackedLink
-                href="/#platforms"
+                href="/services"
                 event="cta_click"
-                eventProps={{ section: "hero", cta: "see_products" }}
+                eventProps={{ section: "hero", cta: "explore_services" }}
                 className={buttonVariants({ variant: "outline", size: "lg", className: "whitespace-nowrap" })}
               >
                 {copy.secondaryCta}
@@ -55,28 +51,6 @@ export function HeroSection({ copy, categories }: HeroSectionProps) {
         </Container>
       </section>
 
-      <nav aria-label={copy.stripLabel} className="border-b border-rv-border">
-        <Container>
-          <ul className="grid grid-cols-2 gap-x-4 py-3 sm:grid-cols-3 lg:grid-cols-5 lg:py-4">
-            {PRODUCTS.map((product) => (
-              <li key={product.slug}>
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="group flex min-h-16 items-start gap-3 rounded-rv py-2"
-                >
-                  <Image src={product.logo} alt="" width={40} height={40} className="size-9 shrink-0 rounded-rv bg-white object-contain md:size-10" />
-                  <span className="min-w-0">
-                    <span className="block font-display text-base font-bold tracking-tight transition-colors group-hover:text-rv-accent md:text-lg">
-                      {product.name}
-                    </span>
-                    <span className="block text-[13px] leading-snug text-rv-muted md:text-sm">{categories[product.category]}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </nav>
     </>
   )
 }

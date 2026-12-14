@@ -212,6 +212,36 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
 
               <nav aria-label={a11y.primaryNav} className="mt-2">
                 <Accordion.Root type="single" collapsible className="border-t border-rv-border">
+                  <DrawerSection value="services" label={nav.services}>
+                    <ul>
+                      {services.items.map(({ id, name, description }) => {
+                        const Icon = SERVICE_ICONS[id]
+                        return (
+                          <li key={id}>
+                            <Link href={`/services#service-${id}`} onClick={(e) => handleDrawerLinkClick(e, `/services#service-${id}`)} className="flex gap-4 py-3">
+                              <Icon className="mt-0.5 size-5 shrink-0 text-rv-accent" aria-hidden="true" strokeWidth={1.75} />
+                              <span>
+                                <span className="block font-display text-[17px] font-bold leading-tight tracking-[-0.02em]">{name}</span>
+                                <span className="mt-1 block text-[15px] leading-snug text-rv-muted">{description}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                    <p className="mt-2 text-[15px] text-rv-muted">
+                      {services.alsoTitle} <span className="ml-1 font-medium text-rv-text">{services.also.join(", ")}</span>
+                    </p>
+                    <Link
+                      href="/services"
+                      onClick={(e) => handleDrawerLinkClick(e, "/services")}
+                      className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-4 w-full")}
+                    >
+                      {megaMenu.allServices}
+                      <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+                    </Link>
+                  </DrawerSection>
+
                   <DrawerSection value="products" label={nav.products}>
                     <ul className="divide-y divide-rv-border">
                       {products.map((product) => (
@@ -250,36 +280,6 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
                     </ul>
                     <Link href="/products" onClick={() => setMenuOpen(false)} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-3 w-full")}>
                       {megaMenu.exploreAll}
-                      <ArrowRight aria-hidden="true" strokeWidth={1.75} />
-                    </Link>
-                  </DrawerSection>
-
-                  <DrawerSection value="services" label={nav.services}>
-                    <ul>
-                      {services.items.map(({ id, name, description }) => {
-                        const Icon = SERVICE_ICONS[id]
-                        return (
-                          <li key={id}>
-                            <Link href={`/#service-${id}`} onClick={(e) => handleDrawerLinkClick(e, `/#service-${id}`)} className="flex gap-4 py-3">
-                              <Icon className="mt-0.5 size-5 shrink-0 text-rv-accent" aria-hidden="true" strokeWidth={1.75} />
-                              <span>
-                                <span className="block font-display text-[17px] font-bold leading-tight tracking-[-0.02em]">{name}</span>
-                                <span className="mt-1 block text-[15px] leading-snug text-rv-muted">{description}</span>
-                              </span>
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                    <p className="mt-2 text-[15px] text-rv-muted">
-                      {services.alsoTitle} <span className="ml-1 font-medium text-rv-text">{services.also.join(", ")}</span>
-                    </p>
-                    <Link
-                      href="/#services"
-                      onClick={(e) => handleDrawerLinkClick(e, "/#services")}
-                      className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-4 w-full")}
-                    >
-                      {megaMenu.allServices}
                       <ArrowRight aria-hidden="true" strokeWidth={1.75} />
                     </Link>
                   </DrawerSection>

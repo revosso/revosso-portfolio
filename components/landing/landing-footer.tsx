@@ -17,12 +17,12 @@ const linkClass = "inline-flex min-h-11 items-center text-rv-muted transition-co
 export function LandingFooter({ copy, services, a11y }: LandingFooterProps) {
   const columns = [
     {
-      title: copy.productsTitle,
-      links: PRODUCTS.map((product) => ({ label: product.name, href: `/products/${product.slug}` })),
+      title: copy.servicesTitle,
+      links: SERVICE_IDS.map((id) => ({ label: services[id].name, href: "/services" })),
     },
     {
-      title: copy.servicesTitle,
-      links: SERVICE_IDS.map((id) => ({ label: services[id].name, href: "/#services" })),
+      title: copy.productsTitle,
+      links: PRODUCTS.map((product) => ({ label: product.name, href: `/products/${product.slug}` })),
     },
     {
       title: copy.companyTitle,
