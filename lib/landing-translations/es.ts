@@ -138,6 +138,34 @@ export const landingEs = {
     intro: "Plataformas desarrolladas para clientes, distintas de los productos que Revosso crea y opera.",
     tag: "Proyecto de cliente",
   },
+  servicesPage: {
+    scopeTitle: "Formas de trabajar juntos",
+    scopeIntro: "Elige el apoyo que tu empresa necesita ahora. El alcance, las responsabilidades y el soporte continuo se acuerdan según tu plataforma y tus necesidades operativas.",
+    deliverablesLabel: "Entregables habituales",
+    scopeNote: "El alcance exacto, los límites de responsabilidad, las tareas de alojamiento, la cobertura de soporte y las expectativas de respuesta se definen en la propuesta antes de comenzar.",
+    families: [
+      {
+        title: "Desarrollo de software a medida",
+        description: "Crear una aplicación empresarial, plataforma web, producto SaaS o experiencia móvil adaptada a la forma de trabajar de tu organización.",
+        deliverables: ["Requisitos y definición del alcance", "UX y arquitectura técnica", "Implementación, pruebas y lanzamiento", "Documentación y transferencia"],
+      },
+      {
+        title: "Alojamiento y operación de plataformas",
+        description: "Desplegar y alojar una plataforma nueva o existente, y ayudar a gestionar la infraestructura y el proceso de publicación.",
+        deliverables: ["Evaluación de la plataforma y la infraestructura", "Configuración de entornos y despliegue", "Proceso de publicación y configuración", "Transferencia operativa y responsabilidades acordadas"],
+      },
+      {
+        title: "Mantenimiento y soporte continuo",
+        description: "Mantener una plataforma existente mediante correcciones, actualizaciones, mejoras técnicas y el soporte acordado según tus necesidades.",
+        deliverables: ["Evaluación inicial de la plataforma", "Lista priorizada de mantenimiento", "Correcciones, actualizaciones y mejoras", "Notas de versión y proceso de soporte acordado"],
+      },
+      {
+        title: "Arquitectura y modernización",
+        description: "Entender el sistema actual, abordar sus limitaciones técnicas y planificar mejoras sin recurrir automáticamente a una reescritura arriesgada.",
+        deliverables: ["Evaluación técnica y de arquitectura", "Análisis de riesgos y dependencias", "Recomendaciones de arquitectura objetivo", "Hoja de ruta de modernización por etapas"],
+      },
+    ],
+  },
   capabilities: {
     title: "Hecho para lo que viene.",
     intro: "Un sistema es más que sus pantallas. Elige un aspecto para ver qué partes del sistema se ocupan de él.",
