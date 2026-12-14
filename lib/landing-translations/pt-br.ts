@@ -131,8 +131,8 @@ export const landingPtBR = {
     },
   },
   clientProjects: {
-    title: "Um projeto de cliente",
-    intro: "Um exemplo de software desenvolvido para um cliente. A plataforma pertence ao cliente.",
+    title: "Projetos de clientes",
+    intro: "Plataformas desenvolvidas para clientes, distintas dos produtos que a Revosso cria e opera.",
     tag: "Projeto de cliente",
   },
   capabilities: {
