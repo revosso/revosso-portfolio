@@ -233,8 +233,8 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
                       {services.alsoTitle} <span className="ml-1 font-medium text-rv-text">{services.also.join(", ")}</span>
                     </p>
                     <Link
-                      href="/#services"
-                      onClick={(e) => handleDrawerLinkClick(e, "/#services")}
+                      href="/services"
+                      onClick={(e) => handleDrawerLinkClick(e, "/services")}
                       className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-4 w-full")}
                     >
                       {megaMenu.allServices}
