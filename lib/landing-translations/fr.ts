@@ -43,7 +43,7 @@ export const landingFr = {
     titleRun: "Conçus, déployés et maintenus.",
     subtitle: "Revosso est une entreprise technologique qui conçoit des logiciels sur mesure, déploie et héberge des plateformes existantes, puis en assure la maintenance. Nous développons et exploitons également nos propres produits numériques.",
     primaryCta: "Démarrer un projet",
-    secondaryCta: "Découvrir nos produits",
+    secondaryCta: "Découvrir nos services",
     showcaseLabel: "Deux produits construits et exploités par Revosso : le tableau de bord de Revofin sur un ordinateur portable et l’application Rechajem sur un téléphone.",
   },
   about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
