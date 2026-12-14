@@ -132,8 +132,8 @@ export const landingEn = {
     },
   },
   clientProjects: {
-    title: "Selected client projects",
-    intro: "Software we have built for other businesses. These products belong to our clients.",
+    title: "A client project",
+    intro: "An example of software we built for a client. The platform belongs to the client.",
     tag: "Client project",
   },
   capabilities: {
