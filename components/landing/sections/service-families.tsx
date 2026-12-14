@@ -11,7 +11,8 @@ export function ServiceFamiliesSection({ copy }: { copy: ServicesPageCopy }) {
         <SectionHeader id="service-families-heading" title={copy.scopeTitle} intro={copy.scopeIntro} />
         <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
           {copy.families.map((family, index) => (
-            <article key={family.title} className="relative rounded-rv-frame border border-rv-border bg-rv-surface p-6 sm:p-8">\n              {family.anchors.map((anchor) => <span key={anchor} id={`service-${anchor}`} className="absolute -top-28" aria-hidden="true" />)}
+            <article key={family.title} className="relative rounded-rv-frame border border-rv-border bg-rv-surface p-6 sm:p-8">
+              {family.anchors.map((anchor) => <span key={anchor} id={`service-${anchor}`} className="absolute -top-28" aria-hidden="true" />)}
               <p className="rv-eyebrow">0{index + 1}</p>
               <h3 className="rv-h3 mt-3">{family.title}</h3>
               <p className="mt-3 text-rv-muted">{family.description}</p>
