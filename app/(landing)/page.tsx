@@ -59,19 +59,19 @@ export default async function LandingPage() {
       <main id="main-content" className="flex-1">
         <HeroSection copy={copy.hero} categories={copy.megaMenu.categories} />
         <PositioningSection copy={copy.positioning} />
-        <ProductPortfolioSection
-          copy={copy.products}
-          categories={copy.megaMenu.categories}
-          newTabLabel={copy.a11y.opensInNewTab}
-          locale={locale}
-        />
+        <ServicesSection copy={copy.services} />
         <ClientProjectsSection
           copy={copy.clientProjects}
           visitLabel={copy.products.visit}
           newTabLabel={copy.a11y.opensInNewTab}
           locale={locale}
         />
-        <ServicesSection copy={copy.services} />
+        <ProductPortfolioSection
+          copy={copy.products}
+          categories={copy.megaMenu.categories}
+          newTabLabel={copy.a11y.opensInNewTab}
+          locale={locale}
+        />
         <CapabilitiesSection copy={copy.capabilities} />
         <ProcessSection copy={copy.process} />
         <WhyRevossoSection copy={copy.why} />
