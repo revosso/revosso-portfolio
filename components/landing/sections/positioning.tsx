@@ -23,7 +23,7 @@ export function PositioningSection({ copy }: { copy: LandingLocaleMessages["posi
             className="rv-ink"
             links={
               <>
-                <SideLink href="/#services">{copy.clientsLink}</SideLink>
+                <SideLink href="/services">{copy.clientsLink}</SideLink>
                 <SideLink href="/#client-projects">{copy.clientsWorkLink}</SideLink>
               </>
             }
