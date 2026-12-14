@@ -39,9 +39,9 @@ export const landingFr = {
     subProductsLabel: "Produits {name}",
   },
   hero: {
-    titleBuild: "Nous créons des produits numériques.",
-    titleRun: "Et nous les faisons fonctionner.",
-    subtitle: "Du logiciel sur mesure aux produits utilisés par de vraies entreprises, nous concevons, construisons et exploitons la technologie qui fait avancer les entreprises.",
+    titleBuild: "Des logiciels pour votre entreprise.",
+    titleRun: "Conçus, déployés et maintenus.",
+    subtitle: "Revosso est une entreprise technologique qui conçoit des logiciels sur mesure, déploie et héberge des plateformes existantes, puis en assure la maintenance. Nous développons et exploitons également nos propres produits numériques.",
     primaryCta: "Démarrer un projet",
     secondaryCta: "Découvrir nos produits",
     showcaseLabel: "Deux produits construits et exploités par Revosso : le tableau de bord de Revofin sur un ordinateur portable et l’application Rechajem sur un téléphone.",
@@ -49,26 +49,20 @@ export const landingFr = {
   },
   about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
   positioning: {
-    title: "Plus que du développement logiciel. Nous construisons et exploitons des activités numériques.",
-    clientsTitle: "Solutions logicielles",
-    clientsBody: "Nous aidons les entreprises à concevoir, construire et faire évoluer des solutions numériques qui règlent de vrais problèmes.",
-    clientsItems: [
-      "Plateformes sur mesure",
-      "Applications métier",
-      "Intégrations",
-      "Architecture logicielle",
-      "Solutions cloud",
-    ],
-    clientsLink: "Nos services",
+    title: "Une entreprise technologique pour vos logiciels et ses propres produits.",
+    clientsTitle: "Des services logiciels pour votre entreprise",
+    clientsBody: "Nous créons des logiciels sur mesure, déployons et hébergeons les plateformes que vous possédez déjà, puis assurons leur maintenance et leur amélioration. Vous pouvez partir d’une idée ou nous confier une plateforme existante.",
+    clientsItems: ["Développement sur mesure", "Déploiement et hébergement", "Maintenance et support", "API et intégrations", "Architecture et conseil"],
+    clientsLink: "Découvrir nos services",
     clientsWorkLink: "Voir les projets clients",
     productsTitle: "Nos propres produits",
-    productsBody: "Nous développons et exploitons des produits numériques pensés pour de vrais besoins du marché.",
+    productsBody: "Nous développons, hébergeons et exploitons aussi nos propres produits numériques, utilisés par de vrais clients et répondant à des besoins concrets.",
     productsLink: "Découvrir nos produits",
-    bridge: "Une seule équipe fait les deux. Ce que nous apprenons en exploitant nos produits profite aux logiciels que nous construisons pour vous.",
+    bridge: "Les services aux clients et nos propres produits sont deux activités complémentaires de Revosso. La même équipe d’ingénierie les construit et les exploite ; l’expérience acquise sur nos produits renforce le travail réalisé pour nos clients.",
   },
   services: {
-    title: "Une ingénierie qui transforme les idées en logiciels fiables.",
-    intro: "Pour une première version, ou pour une meilleure version de ce que vous utilisez déjà.",
+    title: "Construire, déployer et faire fonctionner vos logiciels.",
+    intro: "Du développement sur mesure au déploiement, à l’hébergement et à la maintenance d’une plateforme que vous utilisez déjà.",
     features: {
       custom: {
         name: "Développement de logiciels sur mesure",
@@ -88,7 +82,7 @@ export const landingFr = {
       },
       cloud: {
         name: "Cloud et DevOps",
-        description: "Les mises en production deviennent routinières, sur une infrastructure supervisée et sauvegardée.",
+        description: "Nous déployons et exploitons vos logiciels sur une infrastructure supervisée et sauvegardée, avec des mises en production fiables et un support continu.",
       },
       modernization: {
         name: "Modernisation et conseil technique",
@@ -113,8 +107,8 @@ export const landingFr = {
       design: { name: "Design UI/UX", description: "Conception d’interfaces et d’expériences pour sites, plateformes et applications." },
       email: { name: "E-mail marketing", description: "Campagnes e-mail et modèles utilisés pour les envoyer." },
       hosting: {
-        name: "Hébergement, cloud et maintenance",
-        description: "Hébergement et configuration cloud, puis mises à jour et corrections après le lancement.",
+        name: "Hébergement, déploiement et maintenance de plateformes",
+        description: "Nous prenons en charge l’hébergement en production, l’infrastructure, les mises à jour, les corrections et la maintenance continue de plateformes nouvelles ou existantes.",
       },
     },
   },
@@ -387,7 +381,7 @@ export const landingFr = {
     },
   },
   footer: {
-    tagline: "Une entreprise technologique. Nous construisons des logiciels pour les entreprises et exploitons nos propres produits.",
+    tagline: "Une entreprise technologique qui développe des logiciels sur mesure, déploie et héberge des plateformes, et assure leur maintenance et leur support. Nous exploitons aussi nos propres produits.",
     productsTitle: "Produits",
     servicesTitle: "Services",
     companyTitle: "Entreprise",
@@ -444,9 +438,9 @@ export const landingFr = {
   },
   aboutPage: {
     eyebrow: "À propos",
-    title: "Une entreprise technologique qui exploite aussi ses propres produits",
+    title: "Nous développons, déployons et maintenons des logiciels pour les entreprises — et exploitons nos propres produits.",
     intro:
-      "Revosso est une entreprise technologique. Nous construisons pour nos clients, et nous construisons et exploitons nos propres produits.",
+      "Revosso aide les entreprises à créer des logiciels sur mesure, à déployer et héberger des plateformes existantes, puis à maintenir les systèmes dont elles dépendent. Nous développons et exploitons également nos propres produits numériques.",
     storyTitle: "Deux facettes d’une même entreprise",
     story: [
       "Pour nos clients, nous concevons et construisons des sites web, des plateformes web, des applications mobiles et des intégrations, et nous pouvons les héberger et les maintenir après le lancement.",
