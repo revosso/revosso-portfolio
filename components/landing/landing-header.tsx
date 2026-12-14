@@ -218,7 +218,7 @@ export function LandingHeader({ nav, a11y, megaMenu, locale, products, services 
                         const Icon = SERVICE_ICONS[id]
                         return (
                           <li key={id}>
-                            <Link href={`/#service-${id}`} onClick={(e) => handleDrawerLinkClick(e, `/#service-${id}`)} className="flex gap-4 py-3">
+                            <Link href={`/services#service-${id}`} onClick={(e) => handleDrawerLinkClick(e, `/services#service-${id}`)} className="flex gap-4 py-3">
                               <Icon className="mt-0.5 size-5 shrink-0 text-rv-accent" aria-hidden="true" strokeWidth={1.75} />
                               <span>
                                 <span className="block font-display text-[17px] font-bold leading-tight tracking-[-0.02em]">{name}</span>
