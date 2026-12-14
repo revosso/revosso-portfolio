@@ -49,22 +49,16 @@ export const landingFr = {
   },
   about: { factsLabel: "Informations sur l’entreprise", facts: { founded: "Création", team: "Équipe" } },
   positioning: {
-    title: "Plus que du développement logiciel. Nous construisons et exploitons des activités numériques.",
-    clientsTitle: "Solutions logicielles",
-    clientsBody: "Nous aidons les entreprises à concevoir, construire et faire évoluer des solutions numériques qui règlent de vrais problèmes.",
-    clientsItems: [
-      "Plateformes sur mesure",
-      "Applications métier",
-      "Intégrations",
-      "Architecture logicielle",
-      "Solutions cloud",
-    ],
+    title: "Le logiciel est notre livrable. L’ingénierie est notre discipline.",
+    clientsTitle: "Ingénierie logicielle pour les entreprises",
+    clientsBody: "Nous mobilisons les fondements des sciences informatiques, une expérience professionnelle en développement logiciel et une vision globale des systèmes pour concevoir et faire évoluer des logiciels métier.",
+    clientsItems: ["Plateformes sur mesure", "Applications métier", "Architecture des systèmes", "API et intégrations", "Systèmes infonuagiques"],
     clientsLink: "Nos services",
     clientsWorkLink: "Voir les projets clients",
     productsTitle: "Nos propres produits",
     productsBody: "Nous développons et exploitons des produits numériques pensés pour de vrais besoins du marché.",
     productsLink: "Découvrir nos produits",
-    bridge: "Une seule équipe fait les deux. Ce que nous apprenons en exploitant nos produits profite aux logiciels que nous construisons pour vous.",
+    bridge: "Notre travail repose sur une véritable démarche d’ingénierie : comprendre le problème, raisonner sur le système, prendre des décisions techniques réfléchies et assumer la responsabilité des logiciels en production.",
   },
   services: {
     title: "Une ingénierie qui transforme les idées en logiciels fiables.",
@@ -444,24 +438,23 @@ export const landingFr = {
   },
   aboutPage: {
     eyebrow: "À propos",
-    title: "Une entreprise technologique qui exploite aussi ses propres produits",
-    intro:
-      "Revosso est une entreprise technologique. Nous construisons pour nos clients, et nous construisons et exploitons nos propres produits.",
-    storyTitle: "Deux facettes d’une même entreprise",
+    title: "Une entreprise technologique fondée sur l’ingénierie logicielle",
+    intro: "Revosso réunit des connaissances en sciences informatiques, une expérience professionnelle en ingénierie logicielle et une expertise en architecture des systèmes pour concevoir, développer et exploiter des produits numériques et des solutions métier.",
+    storyTitle: "Des connaissances en ingénierie appliquées concrètement",
     story: [
-      "Pour nos clients, nous concevons et construisons des sites web, des plateformes web, des applications mobiles et des intégrations, et nous pouvons les héberger et les maintenir après le lancement.",
-      "Nous exploitons aussi cinq produits à nous : Revofin, RevoMaket, Rechajem, Revokonek et Relasyonm. Nous en sommes responsables chaque jour, de la première maquette aux serveurs qui les font tourner.",
+      "Notre travail s’appuie sur les fondements des sciences informatiques et sur les disciplines de l’ingénierie logicielle professionnelle. Nous abordons un logiciel comme un système : comprendre les besoins, modéliser les données et les règles métier, concevoir l’architecture, évaluer les compromis techniques et valider les comportements — pas simplement assembler des écrans ou connecter des outils.",
+      "Nous appliquons cette démarche à tout le cycle de vie logiciel : développement frontend et backend, API et intégrations, bases de données, infrastructure cloud, tests, sécurité, déploiement et exploitation continue. Nous développons et exploitons également nos propres produits, où les décisions techniques se confrontent aux utilisateurs, aux processus métier et aux exigences de la production."
     ],
-    sidesTitle: "Comment les deux facettes se nourrissent",
+    sidesTitle: "Une discipline d’ingénierie ancrée dans la pratique",
     sides: [
       {
-        title: "Nos produits nous gardent honnêtes",
-        body: "Exploiter un logiciel en ligne, c’est gérer de vrais utilisateurs, des pannes et des demandes de support. Cette expérience nourrit chaque projet client.",
+        title: "Nous raisonnons à l’échelle du système",
+        body: "Une interface utilisable n’est qu’une partie d’un produit logiciel. Nous prenons aussi en compte les données, les règles métier, les intégrations, les contrôles d’accès, les scénarios de panne et les besoins d’exploitation qui permettent à l’ensemble de fonctionner."
       },
       {
-        title: "Le travail client nous ouvre",
-        body: "Les projets clients nous emmènent vers des secteurs et des problèmes que nos produits ne couvrent pas, et ce que nous apprenons revient à nos produits.",
-      },
+        title: "Nous assumons nos responsabilités après le lancement",
+        body: "Le développement ne s’arrête pas à la livraison d’une fonctionnalité. L’exploitation de nos propres produits nous confronte à la maintenance, aux incidents, à l’évolution des besoins et à l’amélioration continue de systèmes réels."
+      }
     ],
     factsTitle: "L’entreprise en bref",
     servicesTitle: "Ce que nous construisons",
@@ -472,9 +465,8 @@ export const landingFr = {
     contactBody: "Dites-nous sur quoi vous travaillez, ou réservez un appel gratuit de 30 minutes.",
     contactLink: "Nous contacter",
     seo: {
-      title: "À propos",
-      description:
-        "Revosso est une entreprise technologique. Nous construisons pour nos clients et exploitons nos propres produits.",
+      title: "À propos de Revosso",
+      description: "Découvrez les fondements de Revosso en sciences informatiques, en ingénierie logicielle professionnelle et en architecture des systèmes, ainsi que son expérience dans le développement et l’exploitation de produits numériques."
     },
   },
   careers: {
