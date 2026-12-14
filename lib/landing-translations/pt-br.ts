@@ -52,7 +52,13 @@ export const landingPtBR = {
     title: "Mais do que desenvolvimento de software. Construímos e operamos negócios digitais.",
     clientsTitle: "Soluções de software",
     clientsBody: "Ajudamos empresas a desenhar, construir e evoluir soluções digitais que resolvem problemas reais.",
-    clientsItems: ["Plataformas sob medida", "Aplicações de negócio", "Integrações", "Arquitetura de software", "Soluções em nuvem"],
+    clientsItems: [
+      "Plataformas sob medida",
+      "Aplicações de negócio",
+      "Integrações",
+      "Arquitetura de software",
+      "Soluções em nuvem",
+    ],
     clientsLink: "Nossos serviços",
     clientsWorkLink: "Ver projetos de clientes",
     productsTitle: "Nossos próprios produtos",
@@ -436,34 +442,24 @@ export const landingPtBR = {
   aboutPage: {
     eyebrow: "Sobre",
     title: "Uma empresa de tecnologia que também opera seus próprios produtos",
-    intro: "A Revosso é uma empresa de tecnologia. Construímos para clientes, e construímos e operamos nossos próprios produtos.",
+    intro:
+      "A Revosso é uma empresa de tecnologia. Construímos para clientes, e construímos e operamos nossos próprios produtos.",
     storyTitle: "Dois lados de uma mesma empresa",
     story: [
       "Para clientes, desenhamos e construímos sites, plataformas web, apps e integrações, e podemos hospedá-los e mantê-los depois do lançamento.",
-      "Também operamos cinco produtos nossos: Revofin, RevoMaket, Rechajem, Revokonek e Relasyonm. Somos responsáveis por eles todos os dias, do primeiro desenho aos servidores onde rodam."
+      "Também operamos cinco produtos nossos: Revofin, RevoMaket, Rechajem, Revokonek e Relasyonm. Somos responsáveis por eles todos os dias, do primeiro desenho aos servidores onde rodam.",
     ],
     sidesTitle: "Como os dois lados se alimentam",
     sides: [
       {
         title: "Nossos produtos nos mantêm honestos",
-        body: "Operar software no ar significa lidar com usuários reais, quedas e pedidos de suporte. Essa experiência vai para cada projeto de cliente."
+        body: "Operar software no ar significa lidar com usuários reais, quedas e pedidos de suporte. Essa experiência vai para cada projeto de cliente.",
       },
       {
         title: "O trabalho com clientes nos amplia",
-        body: "Projetos de clientes nos levam a setores e problemas que nossos produtos não cobrem, e o que aprendemos volta para os nossos produtos."
-      }
+        body: "Projetos de clientes nos levam a setores e problemas que nossos produtos não cobrem, e o que aprendemos volta para os nossos produtos.",
+      },
     ],
-    engineering: {
-      eyebrow: "Fundamentos de engenharia",
-      title: "O pensamento por trás do software",
-      intro: "Nosso trabalho é orientado por fundamentos da ciência da computação, práticas profissionais de engenharia de software e arquitetura de sistemas.",
-      items: [
-        { title: "Fundamentos da ciência da computação", body: "Usamos conceitos essenciais como algoritmos, estruturas de dados, modelagem de dados e pensamento computacional para analisar problemas de software." },
-        { title: "Engenharia profissional de software", body: "Aplicamos práticas estruturadas em todas as etapas: requisitos, design, implementação, testes, segurança, entrega e manutenção." },
-        { title: "Arquitetura de sistemas", body: "Consideramos como componentes, dados, integrações e infraestrutura se conectam, incluindo trade-offs, confiabilidade e necessidades de produção." }
-      ],
-      closing: "Essa base sustenta tanto o trabalho que realizamos para clientes quanto os produtos que desenvolvemos e operamos."
-    },
     factsTitle: "Dados da empresa",
     servicesTitle: "O que construímos",
     careersTitle: "Trabalhe com a gente",
@@ -474,8 +470,20 @@ export const landingPtBR = {
     contactLink: "Fale com a gente",
     seo: {
       title: "Sobre",
-      description: "A Revosso é uma empresa de tecnologia. Construímos para clientes e operamos nossos próprios produtos."
+      description:
+        "A Revosso é uma empresa de tecnologia. Construímos para clientes e operamos nossos próprios produtos.",
     },
+  },
+  engineeringSection: {
+    eyebrow: "Nossa base em engenharia",
+    title: "Engenharia sólida por trás de cada solução",
+    intro: "Nosso trabalho é orientado pelos fundamentos da ciência da computação e pelas práticas profissionais de engenharia de software. Olhamos além da interface para compreender os sistemas, as decisões e as realidades operacionais que tornam um software confiável.",
+    items: [
+      { title: "Fundamentos da ciência da computação", body: "Conhecimento dos princípios por trás do software: dados, algoritmos, computação e estruturas usadas para resolver problemas complexos." },
+      { title: "Práticas de engenharia de software", body: "Uma abordagem disciplinada de requisitos, design, implementação, testes, segurança e manutenibilidade durante todo o ciclo de vida do software." },
+      { title: "Arquitetura de sistemas", body: "A capacidade de entender como componentes, serviços, dados, integrações e infraestrutura funcionam juntos como um sistema." },
+      { title: "Entrega orientada à produção", body: "Consideramos implantação, observabilidade, confiabilidade, desempenho e evolução contínua — não apenas se uma funcionalidade funciona na máquina de desenvolvimento." }
+    ]
   },
   careers: {
     seo: {
