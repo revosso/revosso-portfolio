@@ -3,7 +3,7 @@ import { translations } from "@/lib/landing-data"
 import { getLandingLocale } from "@/lib/landing-locale.server"
 import { socialMetadata } from "@/lib/site"
 import { LandingSiteShell } from "@/components/landing/landing-site-shell"
-import { ServicesSection } from "@/components/landing/sections/services"
+import { ServiceFamiliesSection } from "@/components/landing/sections/service-families"
 import { ProcessSection } from "@/components/landing/sections/process"
 import { EngagementSection } from "@/components/landing/sections/engagement"
 import { FinalCtaSection } from "@/components/landing/sections/final-cta"
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
             />
           </Container>
         </section>
-        <ServicesSection copy={copy.services} />
+        <ServiceFamiliesSection copy={copy.servicesPage} />
         <ProcessSection copy={copy.process} />
         <EngagementSection copy={copy.engagement} />
         <FinalCtaSection copy={copy.finalCta} formCopy={copy.contactForm} a11y={copy.a11y} locale={locale} />
