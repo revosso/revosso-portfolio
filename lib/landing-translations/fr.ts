@@ -357,7 +357,7 @@ export const landingFr = {
     needPlaceholder: "Choisissez une option",
     needOptions: {
       newBuild: "Un nouveau projet",
-      fixExisting: "Un système existant à reprendre",
+      fixExisting: "Reprise, correction ou maintenance d’une plateforme existante",
       hostingOps: "Hébergement et exploitation",
       notSure: "Je ne sais pas encore",
     },
