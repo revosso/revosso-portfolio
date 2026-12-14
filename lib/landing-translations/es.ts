@@ -310,7 +310,7 @@ export const landingEs = {
       {
         question: "¿Cuánto cuesta un proyecto?",
         answer:
-          "Depende del alcance. Tras una llamada gratuita de 30 minutos proponemos un alcance cerrado o una colaboración continua, para que conozcas los costes de antemano.",
+          "El precio depende del alcance, la complejidad y el nivel de soporte continuo necesario. Hablamos del trabajo previsto y de los costes antes de proponer los siguientes pasos.",
       },
       {
         question: "¿Cuánto tiempo lleva?",
@@ -326,7 +326,7 @@ export const landingEs = {
       },
       {
         question: "¿Firmáis acuerdos de confidencialidad?",
-        answer: "Sí. Firmamos un NDA antes de hablar de tu proyecto, si lo prefieres.",
+        answer: "Si tu proyecto requiere un acuerdo de confidencialidad, avísanos antes de compartir información confidencial para que podamos acordar las condiciones adecuadas.",
       },
       {
         question: "¿Ofrecéis soporte continuo?",
