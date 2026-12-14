@@ -64,5 +64,38 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
         alt: "La página de la billetera digital de CashLakay, en francés, con varias divisas, almacenamiento e historial de transacciones.",
       },
     },
+  },,
+  {
+    slug: "ana-depot",
+    name: "Ana Dépôt",
+    url: "https://anadepot.com/",
+    host: "anadepot.com",
+    accent: "218 112 82",
+    copy: {
+      en: {
+        tagline: "An online storefront for everyday shopping.",
+        description: "A commerce experience where customers can browse products, add items to a cart and complete checkout, with pickup and reservation options.",
+        features: ["Product catalogue and category browsing", "Shopping cart and checkout", "Pickup and reservation options"],
+        alt: "Ana Dépôt online storefront.",
+      },
+      fr: {
+        tagline: "Une boutique en ligne pour les achats du quotidien.",
+        description: "Une expérience de commerce en ligne qui permet de parcourir les produits, de remplir un panier et de passer à la commande, avec des options de retrait et de réservation.",
+        features: ["Catalogue de produits et navigation par catégories", "Panier et commande", "Options de retrait et de réservation"],
+        alt: "Boutique en ligne Ana Dépôt.",
+      },
+      "pt-BR": {
+        tagline: "Uma loja online para as compras do dia a dia.",
+        description: "Uma experiência de comércio online para explorar produtos, adicionar itens ao carrinho e finalizar o pedido, com opções de retirada e reserva.",
+        features: ["Catálogo de produtos e navegação por categorias", "Carrinho e finalização do pedido", "Opções de retirada e reserva"],
+        alt: "Loja online Ana Dépôt.",
+      },
+      es: {
+        tagline: "Una tienda en línea para las compras cotidianas.",
+        description: "Una experiencia de comercio en línea para explorar productos, añadir artículos al carrito y finalizar la compra, con opciones de recogida y reserva.",
+        features: ["Catálogo de productos y navegación por categorías", "Carrito y proceso de compra", "Opciones de recogida y reserva"],
+        alt: "Tienda en línea Ana Dépôt.",
+      },
+    },
   },
 ]
