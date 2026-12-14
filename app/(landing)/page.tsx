@@ -57,7 +57,7 @@ export default async function LandingPage() {
   return (
     <LandingSiteShell>
       <main id="main-content" className="flex-1">
-        <HeroSection copy={copy.hero} categories={copy.megaMenu.categories} />
+        <HeroSection copy={copy.hero} />
         <PositioningSection copy={copy.positioning} />
         <ServicesSection copy={copy.services} />
         <ClientProjectsSection
