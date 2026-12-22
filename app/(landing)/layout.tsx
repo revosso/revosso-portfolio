@@ -2,6 +2,7 @@ import type React from "react"
 import type { Viewport } from "next"
 import Script from "next/script"
 import { ThemeProvider } from "@/components/theme-provider"
+import { PostHogAnalytics } from "@/components/landing/posthog-analytics"
 import { THEME_COLORS } from "@/lib/site"
 import { getWebchatConfig } from "@/lib/webchat"
 
@@ -22,6 +23,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       {children}
+      <PostHogAnalytics />
       {webchat ? (
         <Script id="revokonek-webchat" src={webchat.src} data-public-key={webchat.publicKey} strategy="lazyOnload" />
       ) : null}
