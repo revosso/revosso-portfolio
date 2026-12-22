@@ -156,6 +156,33 @@ SMTP_FROM=contact@revosso.com
 NOTIFICATION_EMAIL=contact@revosso.com
 ```
 
+Optional, product analytics (public by design, read at build time):
+
+```env
+NEXT_PUBLIC_POSTHOG_PROJECT_KEY=   # the PostHog project key every Revosso product shares (phc_...)
+NEXT_PUBLIC_POSTHOG_HOST=          # https://eu.i.posthog.com for an EU project; US by default
+NEXT_PUBLIC_POSTHOG_ENABLED=       # production builds send unless "false"; next dev only when "true"
+NEXT_PUBLIC_APP_ENV=               # "dev" for a deployed build that is not production
+NEXT_PUBLIC_APP_VERSION=           # the release (a commit or tag)
+```
+
+### Product analytics (PostHog)
+
+The public site sends page views and its own events (`lib/analytics.ts`) to PostHog, in the one project every Revosso
+product shares (PostHog's Free plan has one); the admin dashboard sends nothing. `components/landing/posthog-analytics.tsx`
+subscribes to the site's `revosso:track` events, so components call `track()` and never PostHog.
+
+- Every event carries `product: revosso`, `environment` (`prod` or `dev`), `app_version` and `platform: web`, set last so
+  nothing replaces them. The Website dashboard filters on `product = revosso` and `environment = prod`.
+- Events: `$pageview` (the address without query string or fragment), `revosso.cta_clicked`, `revosso.platform_clicked`,
+  `revosso.faq_opened`, `revosso.contact_submitted` (`status`, `need`; never the form's content). Properties are short
+  codes, numbers and booleans only.
+- Visitors stay anonymous: nobody is identified, no person profile is made, and nothing is kept in the browser (memory
+  persistence, no cookie), so a reload is a new visitor. No autocapture, recordings, surveys or feature flags; the SDK
+  loads in its own chunk, only when analytics is on.
+- `next build` is `prod` and sends when the key is set, unless `NEXT_PUBLIC_POSTHOG_ENABLED=false`; `next dev` is `dev`
+  and sends only with `NEXT_PUBLIC_POSTHOG_ENABLED=true`. Tests never send. The logic is in `lib/posthog.ts`.
+
 ### Local Development
 
 1. Install dependencies:
