@@ -22,9 +22,16 @@ export function PostHogAnalytics() {
       if (config.keyGiven) console.warn(`[analytics] PostHog is off: ${config.reason}.`)
       return
     }
-    client.current ??= import("posthog-js/dist/module.slim")
-      .then(({ default: posthog }) => {
-        posthog.init(config.key, postHogOptions(config))
+    client.current ??= Promise.all([
+      import("posthog-js/dist/module.slim"),
+      import("posthog-js/dist/extension-bundles"),
+      import("posthog-js/dist/web-vitals"),
+    ])
+      .then(([{ default: posthog }, { AnalyticsExtensions }]) => {
+        posthog.init(config.key, {
+          ...postHogOptions(config),
+          extensionClasses: { webVitalsAutocapture: AnalyticsExtensions.webVitalsAutocapture },
+        })
         posthog.register(standardProperties(config))
         return posthog
       })

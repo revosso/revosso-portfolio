@@ -53,6 +53,9 @@ describe("site analytics events", () => {
     expect(postHogOptions(config)).toMatchObject({
       persistence: "memory", person_profiles: "identified_only", autocapture: false, capture_pageview: false,
       disable_session_recording: true, advanced_disable_flags: true, disable_external_dependency_loading: true,
+      capture_dead_clicks: false, capture_heatmaps: false,
+      // Web Vitals, without attribution or network timings.
+      capture_performance: { web_vitals: true, web_vitals_attribution: false, network_timing: false },
     })
     expect(standardProperties(config)).toEqual({ product: "revosso", environment: "prod", app_version: "82095ce", platform: "web" })
   })
@@ -78,5 +81,20 @@ describe("site analytics events", () => {
     expect(result.properties).toMatchObject({ ...standard, $current_url: "https://revosso.com/products/revofin" })
     expect(result.$set_once!.$initial_referrer).toBe("https://www.google.com/search")
     expect(pathOnly("/about?x=1")).toBe("/about")
+  })
+
+  it("drops query strings from the address in each Web Vitals metric and keeps no attribution", () => {
+    const standard = { product: "revosso", environment: "prod", app_version: "82095ce", platform: "web" }
+    const page = "https://revosso.com/contact?email=a@b.c#form"
+    const result = privateAnalytics({
+      uuid: "1", event: "$web_vitals",
+      properties: {
+        $current_url: page,
+        $web_vitals_FCP_event: { name: "FCP", value: 900, $current_url: page, navigationURL: page, attribution: { timeToFirstByte: 1 } },
+      },
+    } as unknown as CaptureResult, standard)!
+    expect(result.properties.$web_vitals_FCP_event).toEqual({
+      name: "FCP", value: 900, $current_url: "https://revosso.com/contact", navigationURL: "https://revosso.com/contact",
+    })
   })
 })

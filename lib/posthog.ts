@@ -77,8 +77,14 @@ export function standardProperties(config: Extract<SiteAnalyticsConfig, { on: tr
   return { product: PRODUCT, environment: config.environment, app_version: config.appVersion, platform: "web" }
 }
 
-/** Anonymous, nothing kept in the browser, and nothing PostHog would capture or load on its own. */
-/** The slim build's init options, which is what the site loads. */
+/** The four Core Web Vitals, without attribution (which names page elements) and without network timings. */
+export const WEB_VITALS = { web_vitals: true, web_vitals_attribution: false, network_timing: false } as const
+
+/**
+ * The slim build's init options, which is what the site loads: anonymous, nothing kept in the browser, nothing PostHog
+ * would capture or load on its own, except Web Vitals (CLS, FCP, LCP, INP: one event per page), whose extension the
+ * component adds with its measuring code bundled.
+ */
 type SlimOptions = Parameters<typeof import("posthog-js/dist/module.slim").default.init>[1]
 
 export function postHogOptions(config: Extract<SiteAnalyticsConfig, { on: true }>): SlimOptions {
@@ -92,7 +98,7 @@ export function postHogOptions(config: Extract<SiteAnalyticsConfig, { on: true }
     rageclick: false,
     capture_dead_clicks: false,
     capture_heatmaps: false,
-    capture_performance: false,
+    capture_performance: WEB_VITALS,
     capture_exceptions: false,
     disable_session_recording: true,
     disable_surveys: true,
@@ -160,6 +166,14 @@ export function privateAnalytics(result: CaptureResult | null, standard: Record<
       if (typeof bag[key] === "string") bag[key] = pathOnly(bag[key] as string)
     }
     delete bag.$search_engine
+  }
+  // Each Web Vitals metric repeats the page's address.
+  for (const [key, metric] of Object.entries(result.properties ?? {})) {
+    if (!key.startsWith("$web_vitals_") || !metric || typeof metric !== "object") continue
+    for (const field of ["$current_url", "navigationURL"]) {
+      if (typeof metric[field] === "string") metric[field] = pathOnly(metric[field])
+    }
+    delete metric.attribution
   }
   return result
 }

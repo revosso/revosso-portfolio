@@ -178,8 +178,9 @@ subscribes to the site's `revosso:track` events, so components call `track()` an
   `revosso.faq_opened`, `revosso.contact_submitted` (`status`, `need`; never the form's content). Properties are short
   codes, numbers and booleans only.
 - Visitors stay anonymous: nobody is identified, no person profile is made, and nothing is kept in the browser (memory
-  persistence, no cookie), so a reload is a new visitor. No autocapture, recordings, surveys or feature flags; the SDK
-  loads in its own chunk, only when analytics is on.
+  persistence, no cookie), so a reload is a new visitor. `$web_vitals` (CLS, FCP, LCP, INP, once per page) from the
+  SDK's bundled extension. No autocapture, recordings, surveys or feature flags, whatever the project settings say;
+  the SDK loads in its own chunk, only when analytics is on.
 - `next build` is `prod` and sends when the key is set, unless `NEXT_PUBLIC_POSTHOG_ENABLED=false`; `next dev` is `dev`
   and sends only with `NEXT_PUBLIC_POSTHOG_ENABLED=true`. Tests never send. The logic is in `lib/posthog.ts`.
 
